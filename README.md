@@ -81,6 +81,22 @@ Each claim, its exact quote, and its test are in `benchmarks/<skill>/manifest.js
 | "Enforces RED-GREEN-REFACTOR: write failing test, watch it fail, write minimal code, watch it pass, commit." | superpowers | supported (1/1 with skill vs 0/1 placebo and 0/1 none; test file edited before src) |
 | Hours of autonomous work, telemetry scope | superpowers | untestable here (needs long sessions, subagents, or a live network capture of the visual companion) |
 
+### Pricing and local runs
+
+All three runs cost $0: local tools and a local model with no price set. Minutes are one whole `benchmark` command with a warm skill cache and the model server already running. The first skill fetch and the model server start were not measured separately.
+
+| Skill | Runs on your own machine | Needs a paid API | Cost of one benchmark run | Tokens or characters used | What the test cannot do without paying | Run it locally |
+| --- | --- | --- | --- | --- | --- | --- |
+| headroom | Yes. Node 22+, python3, GitHub access on the first run | No | $0; 0.2 min (12 s) | 57,940 words without skill vs 8,935 with skill over 75 runs (2,318 vs 357 per run); 0 model tokens | Nothing in this run needs a paid API; the verbosity claim needs a live model (not run here); upstream ratios need unpublished datasets | `node dist/cli.js benchmark headroom` |
+| caveman | Yes. Node 22+, Docker, local qwen4 container (text-only, 16k context) on 127.0.0.1:18020, `VLLM_API_KEY` | No for the two voice claims; the other 5 claims name paid Claude Code / Sonnet API runs | $0 (local model); 0.1 min (7 s) | 2,762 prompt + 327 output tokens with skill vs 250 + 840 without, over 6 runs | Session cost needs the paid Anthropic API and Claude Code; Blocks and trim-2 need the caveman CLI and proxy | `bash scripts/run-caveman-when-gpu-free.sh` |
+| superpowers | Yes. Node 22+, `opencode` 2.6.4, local qwen4 container, `VLLM_API_KEY` | No ($0 with the local model); long autonomous sessions and telemetry capture would need a logged-in agent | $0; 1.4 min (82 s) | 164,652 prompt + 3,305 output tokens with skill vs 98,399 + 1,447 without, over 6 runs | Hours of autonomous work need a paid/logged-in agent with subagents; telemetry scope needs a live network capture | `VLLM_API_KEY=<key> node dist/cli.js benchmark superpowers` |
+
+## Cost and requirements
+
+This benchmark is free to run. You need Node 22 or newer, and Python 3 for the headroom helper scripts. The caveman and superpowers runs also need Docker with the local qwen4 model container, or any OpenAI-compatible endpoint. superpowers also needs the `opencode` binary. The full CI gate (`bash scripts/gate.sh`) needs only Node and Python 3, plus GitHub access on a cold cache.
+
+No paid API is needed for any run shown in this repo. Paid paths are optional and marked: the paid caveman claims (Claude Code sessions, Blocks, trim-2), the verbosity claim, and the superpowers autonomy and telemetry claims stay untestable without paying or without a logged-in agent. Every place a claim needs one says so in its manifest and in the tables above.
+
 ## What a benchmark folder holds
 
 ```
@@ -132,7 +148,7 @@ node dist/cli.js verify results/headroom-command.json
 # OK: 75 raw runs, 25 pairs, verdict "helped", placebo pass 0/25, ...
 ```
 
-`verify` recomputes the summary, the placebo numbers and every claim verdict from the raw `runsData` and exits 1 on any mismatch. Edit one `passed` flag or one stored number and it fails.
+`verify` recomputes the summary, the placebo numbers and every claim verdict from the raw `runsData` and exits 1 on any mismatch. The three HTML reports in `results/` were checked in a browser (Chrome headless screenshots on 2026-12-31). Edit one `passed` flag or one stored number and it fails.
 
 ## How the paired run works
 

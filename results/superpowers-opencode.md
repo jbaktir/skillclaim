@@ -13,11 +13,11 @@ Source: https://github.com/obra/superpowers @ `522986dabe61efd8bee711a6ffe30df67
 
 ## Pass rate
 
-| Task | Pairs | Pass none | Pass placebo | Pass skill | Skill vs none | Skill vs placebo | 95% CI |
+| Task | Pairs | Pass none | Pass placebo | Pass skill | Skill vs none | Skill vs placebo | 95% CI (skill vs none) |
 | --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
-| 01-auto-trigger | 1 | 0/1 | 0/1 | 0/1 | 0.0% | 0.0% [-79.3%, 79.3%] | [-79.3%, 79.3%] |
-| 02-tdd | 1 | 0/1 | 0/1 | 1/1 | +100.0% | +100.0% [-12.2%, 100.0%] | [-12.2%, 100.0%] |
-| ALL | 2 | 0/2 | 0/2 | 1/2 | +50.0% | +50.0% [-27.3%, 90.5%] | [-27.3%, 90.5%] |
+| 01-auto-trigger | 1 | 0/1 | 0/1 | 0/1 | 0.0% | 0.0% | [-79.3%, 79.3%] |
+| 02-tdd | 1 | 0/1 | 0/1 | 1/1 | +100.0% | +100.0% | [-12.2%, 100.0%] |
+| ALL | 2 | 0/2 | 0/2 | 1/2 | +50.0% | +50.0% | [-27.3%, 90.5%] |
 
 Placebo control: an empty skill folder (no SKILL.md, no scripts) ran with the same prompt and tasks. Placebo pass rate 0.0% (0/2); skill vs placebo diff +50.0% [-27.3%, 90.5%], interval including zero.
 

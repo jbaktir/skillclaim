@@ -13,14 +13,14 @@ Source: https://github.com/roman-ryzenadvanced/headroom-skill @ `118466d7737ebc4
 
 ## Pass rate
 
-| Task | Pairs | Pass none | Pass placebo | Pass skill | Skill vs none | Skill vs placebo | 95% CI |
+| Task | Pairs | Pass none | Pass placebo | Pass skill | Skill vs none | Skill vs placebo | 95% CI (skill vs none) |
 | --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
-| 01-log-compress | 5 | 0/5 | 0/5 | 0/5 | 0.0% | 0.0% [-43.4%, 43.4%] | [-43.4%, 43.4%] |
-| 02-search-compress | 5 | 0/5 | 0/5 | 5/5 | +100.0% | +100.0% [38.6%, 100.0%] | [38.6%, 100.0%] |
-| 03-json-compress | 5 | 0/5 | 0/5 | 5/5 | +100.0% | +100.0% [38.6%, 100.0%] | [38.6%, 100.0%] |
-| 04-code-compress | 5 | 0/5 | 0/5 | 5/5 | +100.0% | +100.0% [38.6%, 100.0%] | [38.6%, 100.0%] |
-| 05-context-window | 5 | 0/5 | 0/5 | 5/5 | +100.0% | +100.0% [38.6%, 100.0%] | [38.6%, 100.0%] |
-| ALL | 25 | 0/25 | 0/25 | 20/25 | +80.0% | +80.0% [56.7%, 91.1%] | [56.7%, 91.1%] |
+| 01-log-compress | 5 | 0/5 | 0/5 | 0/5 | 0.0% | 0.0% | [-43.4%, 43.4%] |
+| 02-search-compress | 5 | 0/5 | 0/5 | 5/5 | +100.0% | +100.0% | [38.6%, 100.0%] |
+| 03-json-compress | 5 | 0/5 | 0/5 | 5/5 | +100.0% | +100.0% | [38.6%, 100.0%] |
+| 04-code-compress | 5 | 0/5 | 0/5 | 5/5 | +100.0% | +100.0% | [38.6%, 100.0%] |
+| 05-context-window | 5 | 0/5 | 0/5 | 5/5 | +100.0% | +100.0% | [38.6%, 100.0%] |
+| ALL | 25 | 0/25 | 0/25 | 20/25 | +80.0% | +80.0% | [56.7%, 91.1%] |
 
 Placebo control: an empty skill folder (no SKILL.md, no scripts) ran with the same prompt and tasks. Placebo pass rate 0.0% (0/25); skill vs placebo diff +80.0% [56.7%, 91.1%], interval above zero.
 

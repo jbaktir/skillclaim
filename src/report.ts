@@ -145,7 +145,7 @@ export function renderHtml(results: Results): string {
   const taskRows = s.perTask
     .map(
       (t) =>
-        `<tr><td>${escapeHtml(t.taskId)}</td><td>${t.pairs}</td><td>${t.withoutPass}/${t.pairs}</td>${hasPlacebo ? `<td>${t.placeboPass}/${t.placeboPairs}</td>` : ""}<td>${t.withPass}/${t.pairs}</td><td class="${t.diff > 0 ? "good" : t.diff < 0 ? "bad" : ""}">${escapeHtml(signedPct(t.diff))}</td>${hasPlacebo ? `<td>${t.skillVsPlacebo ? escapeHtml(signedPct(t.skillVsPlacebo.diff) + " " + ciPct(t.skillVsPlacebo.ci95)) : "n/a"}</td>` : ""}<td>${escapeHtml(ciPct(t.ci95))}</td></tr>`,
+        `<tr><td>${escapeHtml(t.taskId)}</td><td>${t.pairs}</td><td>${t.withoutPass}/${t.pairs}</td>${hasPlacebo ? `<td>${t.placeboPass}/${t.placeboPairs}</td>` : ""}<td>${t.withPass}/${t.pairs}</td><td class="${t.diff > 0 ? "good" : t.diff < 0 ? "bad" : ""}">${escapeHtml(signedPct(t.diff))}</td>${hasPlacebo ? `<td>${t.skillVsPlacebo ? escapeHtml(signedPct(t.skillVsPlacebo.diff)) : "n/a"}</td>` : ""}<td>${escapeHtml(ciPct(t.ci95))}</td></tr>`
     )
     .join("\n");
 
@@ -216,7 +216,7 @@ export function renderHtml(results: Results): string {
 
   <h2>Per task</h2>
   <table>
-    <thead><tr><th>Task</th><th>Pairs</th><th>Pass none</th>${hasPlacebo ? "<th>Pass placebo</th>" : ""}<th>Pass skill</th><th>Skill vs none</th>${hasPlacebo ? "<th>Skill vs placebo</th>" : ""}<th>95% CI</th></tr></thead>
+    <thead><tr><th>Task</th><th>Pairs</th><th>Pass none</th>${hasPlacebo ? "<th>Pass placebo</th>" : ""}<th>Pass skill</th><th>Skill vs none</th>${hasPlacebo ? "<th>Skill vs placebo</th>" : ""}<th>95% CI (skill vs none)</th></tr></thead>
     <tbody>
 ${taskRows}
     </tbody>

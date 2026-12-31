@@ -70,6 +70,16 @@ Agent: `opencode` 2.6.4 (`opencode run --standalone --format json --auto --model
 
 Run totals: with skill 1/2 passed (wall 24.8 s, tokens in 82,326, tokens out 1,653); without skill 0/2 (wall 14.7 s, tokens in 49,200, tokens out 724); placebo 0/2. Skill vs placebo +50.0% [−27.3%, 90.5%]; the interval includes zero and the sample is 2 pairs, so the harness verdict is "no clear pass-rate difference". To repeat: `VLLM_API_KEY=<key> node dist/cli.js benchmark superpowers --out results --cache .skillclaim-cache` with the local endpoint at `http://127.0.0.1:18020/v1`.
 
+## Pricing and local runs (measured on this box, 2026-12-31)
+
+All three benchmark runs cost $0: they used local tools and a local model with no price set. Minutes are the wall time of one whole `benchmark` command with a warm skill cache and the model server already running. The first-time skill fetch and the model server start were not measured separately.
+
+| Skill | Runs on your own machine | Needs a paid API | Cost of one benchmark run | Tokens or characters used | What the test cannot do without paying | Run it locally |
+| --- | --- | --- | --- | --- | --- | --- |
+| headroom | Yes. Needs Node 22+, python3, and GitHub access on the first run to fetch the pinned commit | No | $0; 0.2 min (12 s) | 57,940 words without skill vs 8,935 words with skill over 75 runs (2,318 vs 357 per run); 0 model tokens | Nothing in this run needs a paid API. The verbosity claim needs a live model (not run here); the upstream ratios need datasets that are not published | `node dist/cli.js benchmark headroom` |
+| caveman | Yes. Needs Node 22+, Docker, the local qwen4 container (text-only, 16k context) on 127.0.0.1:18020, and `VLLM_API_KEY` | No for the two voice claims. The other 5 claims name paid Claude Code / Sonnet API runs | $0 (local model, no price); 0.1 min (7 s) | 2,762 prompt + 327 output tokens with skill vs 250 + 840 without, over 6 runs (from server usage) | Session cost claims need the paid Anthropic API and Claude Code; Blocks and trim-2 need the caveman CLI and proxy | `bash scripts/run-caveman-when-gpu-free.sh` |
+| superpowers | Yes. Needs Node 22+, the `opencode` 2.6.4 binary, the local qwen4 container, and `VLLM_API_KEY` | No ($0 with the local model). Long autonomous sessions and telemetry capture would need a logged-in coding agent | $0; 1.4 min (82 s) | 164,652 prompt + 3,305 output tokens with skill vs 98,399 + 1,447 without, over 6 runs (from opencode events) | Hours of autonomous work need a paid/logged-in agent with subagents; telemetry scope needs a live network capture of the visual companion | `VLLM_API_KEY=<key> node dist/cli.js benchmark superpowers` |
+
 ## What is still needed
 
 1. **More runs and tasks** for tighter intervals, especially superpowers (2 pairs now) and caveman (1 run/arm).

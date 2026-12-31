@@ -13,11 +13,11 @@ Source: https://github.com/JuliusBrussee/caveman @ `95227c7c981aa64e97c2398cb3d7
 
 ## Pass rate
 
-| Task | Pairs | Pass none | Pass placebo | Pass skill | Skill vs none | Skill vs placebo | 95% CI |
+| Task | Pairs | Pass none | Pass placebo | Pass skill | Skill vs none | Skill vs placebo | 95% CI (skill vs none) |
 | --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
-| 01-explain-failure | 1 | 0/1 | 0/1 | 0/1 | 0.0% | 0.0% [-79.3%, 79.3%] | [-79.3%, 79.3%] |
-| 02-fix-sql | 1 | 1/1 | 1/1 | 1/1 | 0.0% | 0.0% [-79.3%, 79.3%] | [-79.3%, 79.3%] |
-| ALL | 2 | 1/2 | 1/2 | 1/2 | 0.0% | 0.0% [0.0%, 0.0%] | [0.0%, 0.0%] |
+| 01-explain-failure | 1 | 0/1 | 0/1 | 0/1 | 0.0% | 0.0% | [-79.3%, 79.3%] |
+| 02-fix-sql | 1 | 1/1 | 1/1 | 1/1 | 0.0% | 0.0% | [-79.3%, 79.3%] |
+| ALL | 2 | 1/2 | 1/2 | 1/2 | 0.0% | 0.0% | [0.0%, 0.0%] |
 
 Placebo control: an empty skill folder (no SKILL.md, no scripts) ran with the same prompt and tasks. Placebo pass rate 50.0% (1/2); skill vs placebo diff 0.0% [0.0%, 0.0%], interval including zero.
 

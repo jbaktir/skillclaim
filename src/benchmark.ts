@@ -215,13 +215,13 @@ export function renderSummaryMarkdown(results: Results, manifest?: BenchmarkMani
   lines.push("## Pass rate");
   lines.push("");
   const hasPlacebo = !!s.placebo;
-  lines.push(`| Task | Pairs | Pass none |${hasPlacebo ? " Pass placebo |" : ""} Pass skill | Skill vs none |${hasPlacebo ? " Skill vs placebo |" : ""} 95% CI |`);
+  lines.push(`| Task | Pairs | Pass none |${hasPlacebo ? " Pass placebo |" : ""} Pass skill | Skill vs none |${hasPlacebo ? " Skill vs placebo |" : ""} 95% CI (skill vs none) |`);
   lines.push(`| --- | ---: | ---: |${hasPlacebo ? " ---: |" : ""} ---: | ---: |${hasPlacebo ? " --- |" : ""} --- |`);
   const ci = (v: [number, number] | null) => (v ? `[${pct(v[0])}, ${pct(v[1])}]` : "n/a");
   for (const t of s.perTask) {
-    lines.push(`| ${t.taskId} | ${t.pairs} | ${t.withoutPass}/${t.pairs} |${hasPlacebo ? ` ${t.placeboPass}/${t.placeboPairs} |` : ""} ${t.withPass}/${t.pairs} | ${signed(t.diff * 100)} |${hasPlacebo ? ` ${t.skillVsPlacebo ? `${signed(t.skillVsPlacebo.diff * 100)} ${ci(t.skillVsPlacebo.ci95)}` : "n/a"} |` : ""} ${ci(t.ci95)} |`);
+    lines.push(`| ${t.taskId} | ${t.pairs} | ${t.withoutPass}/${t.pairs} |${hasPlacebo ? ` ${t.placeboPass}/${t.placeboPairs} |` : ""} ${t.withPass}/${t.pairs} | ${signed(t.diff * 100)} |${hasPlacebo ? ` ${t.skillVsPlacebo ? signed(t.skillVsPlacebo.diff * 100) : "n/a"} |` : ""} ${ci(t.ci95)} |`);
   }
-  lines.push(`| ALL | ${s.pairs} | ${s.passes.withoutSkill}/${s.pairs} |${hasPlacebo ? ` ${s.placebo!.passes}/${s.placebo!.pairs} |` : ""} ${s.passes.withSkill}/${s.pairs} | ${signed(s.passRate.diff * 100)} |${hasPlacebo ? ` ${signed(s.placebo!.skillVsPlacebo.diff * 100)} ${ci(s.placebo!.skillVsPlacebo.ci95)} |` : ""} ${ci(s.passRate.ci95)} |`);
+  lines.push(`| ALL | ${s.pairs} | ${s.passes.withoutSkill}/${s.pairs} |${hasPlacebo ? ` ${s.placebo!.passes}/${s.placebo!.pairs} |` : ""} ${s.passes.withSkill}/${s.pairs} | ${signed(s.passRate.diff * 100)} |${hasPlacebo ? ` ${signed(s.placebo!.skillVsPlacebo.diff * 100)} |` : ""} ${ci(s.passRate.ci95)} |`);
   lines.push("");
   if (hasPlacebo) {
     lines.push(`Placebo control: an empty skill folder (no SKILL.md, no scripts) ran with the same prompt and tasks. Placebo pass rate ${pct(s.placebo!.passRate)} (${s.placebo!.passes}/${s.placebo!.pairs}); skill vs placebo diff ${signed(s.placebo!.skillVsPlacebo.diff * 100)} ${ci(s.placebo!.skillVsPlacebo.ci95)}, interval ${s.placebo!.skillVsPlacebo.ci95 && s.placebo!.skillVsPlacebo.ci95[0] > 0 ? "above" : s.placebo!.skillVsPlacebo.ci95 && s.placebo!.skillVsPlacebo.ci95[1] < 0 ? "below" : "including"} zero.`);
