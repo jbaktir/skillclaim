@@ -16,7 +16,7 @@ test("valid optional values are kept", () => {
       promptMode: "none",
       skillLayout: "skills-dir",
       placebo: false,
-      runs: 5,
+      runs: 7,
       seed: 7,
       timeoutMs: 1000,
       checkTimeoutMs: 500,
@@ -28,7 +28,7 @@ test("valid optional values are kept", () => {
   assert.equal(cfg.promptMode, "none");
   assert.equal(cfg.skillLayout, "skills-dir");
   assert.equal(cfg.placebo, false);
-  assert.equal(cfg.runs, 5);
+  assert.equal(cfg.runs, 7);
   assert.equal(cfg.seed, 7);
   assert.equal(cfg.timeoutMs, 1000);
   assert.equal(cfg.checkTimeoutMs, 500);
@@ -49,7 +49,7 @@ test("each bad optional value warns once and falls back", () => {
   const cases: Array<[keyof typeof RUN_DEFAULTS, unknown, unknown]> = [
     ["skillLayout", "tree", "single"],
     ["placebo", "yes", true],
-    ["runs", 0, 1],
+    ["runs", 0, 5],
     ["seed", "abc", 42],
     ["timeoutMs", -5, 300000],
     ["checkTimeoutMs", "fast", 60000],

@@ -10,6 +10,9 @@ Source: https://github.com/Tarquinen/opencode-dynamic-context-pruning @ `4ceee97
 - Node: v22.23.2, machine: ubuntu, linux 7.0.0-56-generic x64, CPU: AMD Ryzen 9 3900X 12-Core Processor
 - Design: 1 run(s) per arm per task, arms: skill, placebo, none, seed 42, 3 task(s), 3 pairs
 - Reproduce: `VLLM_API_KEY=<local endpoint key> node dist/cli.js benchmark dcp --out results --cache .skillclaim-cache`
+- Plugin loaded (skill arm): 100.0% (3/3 loaded, 0 unknown)
+- Prompt leak check: 3/3 task prompts checked against answer terms, clean
+- Pre-registration: manifest sha256 `bcd24e4fcf3bae2d7d06799adf62c88b6a31d2afbcf959432c849911a746c51f` (benchmarks/dcp/manifest.json)
 
 ## Pass rate
 
@@ -20,7 +23,7 @@ Source: https://github.com/Tarquinen/opencode-dynamic-context-pruning @ `4ceee97
 | 03-history | 1 | 1/1 | 1/1 | 1/1 | 0.0% | 0.0% | [-79.3%, 79.3%] |
 | ALL | 3 | 1/3 | 1/3 | 1/3 | 0.0% | 0.0% | [-18.7%, 18.7%] |
 
-Placebo control: an empty skill folder (no SKILL.md, no scripts) ran with the same prompt and tasks. Placebo pass rate 33.3% (1/3); skill vs placebo diff 0.0% [-18.7%, 18.7%], interval including zero.
+Placebo control: same harness and prompt without the tool or plugin ran with the same prompt and tasks. Placebo pass rate 33.3% (1/3); skill vs placebo diff 0.0% [-18.7%, 18.7%], interval including zero.
 
 Harness verdict (pass-rate lift with skill vs without): no clear pass-rate difference. The 95% interval for the pass-rate difference includes zero.
 
@@ -49,13 +52,13 @@ Harness verdict (pass-rate lift with skill vs without): no clear pass-rate diffe
 
 ## Claim verdicts
 
-| Claim | Verdict | Measured | Expected | Quote |
-| --- | --- | --- | --- | --- |
-| dcp-dedup | not_supported | 0 | >= 1 (tol 0) | "Identifies repeated tool calls (same tool, same arguments) and keeps only the most recent output." |
-| dcp-placeholders | not_supported | 0 | >= 1 (tol 0) | "DCP replaces pruned content with placeholders before sending requests to your LLM." |
-| dcp-purge-errors | not_supported | 0 | >= 1 (tol 0) | "Prunes inputs from errored tool calls after a configurable number of turns. Error messages are preserved; only" |
-| dcp-history-unchanged | supported | 1 | >= 1 (tol 0) | "Your session history is never modified" |
-| dcp-token-savings | untestable | - | untestable here | "Automatically reduces token usage in OpenCode by managing conversation context." |
+| Claim | Verdict | Measured | Expected | n | Quote |
+| --- | --- | --- | --- | ---: | --- |
+| dcp-dedup | not_supported | 0 | >= 1 (tol 0) | n=3 | "Identifies repeated tool calls (same tool, same arguments) and keeps only the most recent output." |
+| dcp-placeholders | not_supported | 0 | >= 1 (tol 0) | n=3 | "DCP replaces pruned content with placeholders before sending requests to your LLM." |
+| dcp-purge-errors | not_supported | 0 | >= 1 (tol 0) | n=3 | "Prunes inputs from errored tool calls after a configurable number of turns. Error messages are preserved; only" |
+| dcp-history-unchanged | supported | 1 | >= 1 (tol 0) | n=3 | "Your session history is never modified" |
+| dcp-token-savings | untestable | - | untestable here | n=- | "Automatically reduces token usage in OpenCode by managing conversation context." |
 
 - **dcp-dedup** (not_supported): Measured 0 compared with expected >= 1 (tolerance 0).
 - **dcp-placeholders** (not_supported): Measured 0 compared with expected >= 1 (tolerance 0).

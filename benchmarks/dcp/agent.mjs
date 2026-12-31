@@ -185,7 +185,7 @@ const meta = {
   tool: withSkill ? "dcp" : "raw",
   plugin: withSkill,
   pluginLoaded,
-  skillTriggered: withSkill && pluginLoaded,
+  loaded: withSkill && pluginLoaded,
   agentExit: res.code,
   requests: requests.length,
   steps: toolCalls.length,
@@ -209,6 +209,6 @@ const meta = {
 writeFileSync(path.join(workdir, "meta.json"), JSON.stringify(meta, null, 2));
 writeFileSync(path.join(workdir, "requests.json"), JSON.stringify(requests, null, 2));
 if (res.code !== 0) process.stderr.write(res.err.slice(-500) + "\n");
-console.log(`SKILLCLAIM_USAGE ${JSON.stringify({ tokensIn: meta.tokensIn ?? 0, tokensOut: meta.tokensOut ?? 0, costUsd: 0, skillTriggered: meta.skillTriggered })}`);
+console.log(`SKILLCLAIM_USAGE ${JSON.stringify({ tokensIn: meta.tokensIn ?? 0, tokensOut: meta.tokensOut ?? 0, costUsd: 0, loaded: meta.loaded })}`);
 rmSync(home, { recursive: true, force: true });
 if (res.code !== 0) process.exit(1);

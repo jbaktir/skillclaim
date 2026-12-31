@@ -26,6 +26,8 @@ export interface AgentResponse {
   error?: string;
   /** Did the agent load the skill (or turn on the tool)? null = not known. */
   skillTriggered?: boolean | null;
+  /** Did the tool/plugin load (for tool benchmarks where trigger means load)? null = not known. */
+  loaded?: boolean | null;
 }
 
 export interface AgentAdapter {
@@ -60,12 +62,24 @@ export interface RunResult {
   error?: string;
   /** Did the agent actually load the skill in this run? null = unknown. */
   skillTriggered?: boolean | null;
+  /** Did the tool/plugin load in this run? Used for DCP, where trigger only means loaded. */
+  loaded?: boolean | null;
+  /** Token (word) count of the instruction text installed for this run's arm. */
+  promptTokens?: number;
 }
 
 export interface TriggerSummary {
   skillRuns: number;
   triggered: number;
   notTriggered: number;
+  unknown: number;
+  rate: number | null;
+}
+
+export interface LoadSummary {
+  skillRuns: number;
+  loaded: number;
+  notLoaded: number;
   unknown: number;
   rate: number | null;
 }
@@ -149,6 +163,10 @@ export interface Summary {
   placebo: PlaceboSummary | null;
   /** Trigger rate over the skill arm (new runs; null when no run reported it). */
   triggers?: TriggerSummary | null;
+  /** Load rate over the skill arm for tool benchmarks (DCP: plugin loaded, not a skill trigger). */
+  loads?: LoadSummary | null;
+  /** Word count of the installed instruction text per arm (length-matched placebo check). */
+  promptTokens?: { skill: number; placebo: number; none: number } | null;
   /** Prompt leak check over the task prompts (new runs; null when not recorded). */
   promptLeak?: PromptLeakSummary | null;
   perTask: TaskSummary[];
@@ -231,7 +249,7 @@ export interface ClaimDef {
   test?: ClaimTest;
 }
 
-export type ClaimVerdict = "supported" | "not_supported" | "untestable";
+export type ClaimVerdict = "supported" | "not_supported" | "untestable" | "inconclusive";
 
 export interface ClaimResult {
   id: string;
@@ -247,6 +265,10 @@ export interface ClaimResult {
   minPassRateWith?: number;
   observedPassRateWith?: number | null;
   pairs?: number;
+  /** Number of distinct tasks in the claim scope (new rules). */
+  tasks?: number;
+  /** Bootstrap 95% interval on the pass-rate difference (or metric reduction) for the claim scope. */
+  ci95?: [number, number] | null;
   reason?: string;
 }
 
@@ -260,6 +282,8 @@ export interface ClaimBlock {
 export interface Results {
   tool: "skillclaim";
   schema: 2;
+  /** 2 = edition 2 rules: length-matched placebo, bootstrap interval, inconclusive when weak. Old files lack it. */
+  edition?: 2;
   version: string;
   generatedAt: string;
   environment: Environment;

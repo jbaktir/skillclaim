@@ -224,6 +224,8 @@ export function renderSummaryMarkdown(results: Results, manifest?: BenchmarkMani
   lines.push(`- Design: ${e.runs} run(s) per arm per task, arms: ${(e.arms ?? ["skill", "none"]).join(", ")}, seed ${e.seed}, ${results.tasks.length} task(s), ${s.pairs} pairs`);
   if (manifest) lines.push(`- Reproduce: \`${manifest.reproduce}\``);
   if (s.triggers) lines.push(`- Trigger rate (skill arm): ${(s.triggers.rate === null ? "n/a" : pct(s.triggers.rate))} (${s.triggers.triggered}/${s.triggers.skillRuns} triggered, ${s.triggers.unknown} unknown)`);
+  if (s.loads) lines.push(`- Plugin loaded (skill arm): ${(s.loads.rate === null ? "n/a" : pct(s.loads.rate))} (${s.loads.loaded}/${s.loads.skillRuns} loaded, ${s.loads.unknown} unknown)`);
+  if (s.promptTokens) lines.push(`- Prompt tokens (instruction words per arm): skill ${s.promptTokens.skill}, placebo ${s.promptTokens.placebo}, none ${s.promptTokens.none}`);
   if (s.promptLeak) lines.push(`- Prompt leak check: ${s.promptLeak.checked}/${s.promptLeak.tasks} task prompts checked against answer terms, ${s.promptLeak.clean ? "clean" : `leaks in ${s.promptLeak.leakedTasks.join(", ")}`}`);
   if (results.preregistration) lines.push(`- Pre-registration: manifest sha256 \`${results.preregistration.manifestSha256}\` (${results.preregistration.manifestPath})`);
   lines.push("");
@@ -239,7 +241,10 @@ export function renderSummaryMarkdown(results: Results, manifest?: BenchmarkMani
   lines.push(`| ALL | ${s.pairs} | ${s.passes.withoutSkill}/${s.pairs} |${hasPlacebo ? ` ${s.placebo!.passes}/${s.placebo!.pairs} |` : ""} ${s.passes.withSkill}/${s.pairs} | ${signed(s.passRate.diff * 100)} |${hasPlacebo ? ` ${signed(s.placebo!.skillVsPlacebo.diff * 100)} |` : ""} ${ci(s.passRate.ci95)} |`);
   lines.push("");
   if (hasPlacebo) {
-    lines.push(`Placebo control: an empty skill folder (no SKILL.md, no scripts) ran with the same prompt and tasks. Placebo pass rate ${pct(s.placebo!.passRate)} (${s.placebo!.passes}/${s.placebo!.pairs}); skill vs placebo diff ${signed(s.placebo!.skillVsPlacebo.diff * 100)} ${ci(s.placebo!.skillVsPlacebo.ci95)}, interval ${s.placebo!.skillVsPlacebo.ci95 && s.placebo!.skillVsPlacebo.ci95[0] > 0 ? "above" : s.placebo!.skillVsPlacebo.ci95 && s.placebo!.skillVsPlacebo.ci95[1] < 0 ? "below" : "including"} zero.`);
+    const placeboKind = e.skillLayout === "none"
+      ? "same harness and prompt without the tool or plugin"
+      : "a length-matched neutral instruction text (same instruction word count, no skill content or scripts)";
+    lines.push(`Placebo control: ${placeboKind} ran with the same prompt and tasks. Placebo pass rate ${pct(s.placebo!.passRate)} (${s.placebo!.passes}/${s.placebo!.pairs}); skill vs placebo diff ${signed(s.placebo!.skillVsPlacebo.diff * 100)} ${ci(s.placebo!.skillVsPlacebo.ci95)}, interval ${s.placebo!.skillVsPlacebo.ci95 && s.placebo!.skillVsPlacebo.ci95[0] > 0 ? "above" : s.placebo!.skillVsPlacebo.ci95 && s.placebo!.skillVsPlacebo.ci95[1] < 0 ? "below" : "including"} zero.`);
     lines.push("");
   }
   const completedRuns = results.runsData.filter((r) => r.agentExitCode === 0);
@@ -281,13 +286,13 @@ export function renderSummaryMarkdown(results: Results, manifest?: BenchmarkMani
   if (results.claim) {
     lines.push("## Claim verdicts");
     lines.push("");
-    lines.push("| Claim | Verdict | Measured | Expected | Quote |");
-    lines.push("| --- | --- | --- | --- | --- |");
+    lines.push("| Claim | Verdict | Measured | Expected | n | Quote |");
+    lines.push("| --- | --- | --- | --- | ---: | --- |");
     for (const v of results.claim.verdicts) {
       const measured = v.observed === null || v.observed === undefined ? "-" : String(v.observed);
       const expected = v.op ? `${v.op} ${v.expected} (tol ${v.tolerance ?? 0})` : v.reason ? "untestable here" : "-";
       const quote = v.quote.replaceAll("|", "\\|").replace(/\s+/g, " ").slice(0, 110);
-      lines.push(`| ${v.id} | ${v.verdict} | ${measured} | ${expected} | "${quote}" |`);
+      lines.push(`| ${v.id} | ${v.verdict} | ${measured} | ${expected} | n=${v.pairs ?? "-"} | "${quote}" |`);
     }
     lines.push("");
     for (const v of results.claim.verdicts) {

@@ -87,8 +87,8 @@
       "tokensIn": 19527,
       "tokensOut": 104,
       "costUsd": 0,
-      "skillTriggered": false,
-      "error": "check exited with code 1: check failed: last request still has 2 copies of the read output"
+      "error": "check exited with code 1: check failed: last request still has 2 copies of the read output",
+      "loaded": false
     },
     {
       "taskId": "01-dedup",
@@ -104,8 +104,8 @@
       "tokensIn": 42148,
       "tokensOut": 1057,
       "costUsd": 0,
-      "skillTriggered": true,
-      "error": "check exited with code 1: check failed: last request still has 4 copies of the read output"
+      "error": "check exited with code 1: check failed: last request still has 4 copies of the read output",
+      "loaded": true
     },
     {
       "taskId": "01-dedup",
@@ -121,8 +121,8 @@
       "tokensIn": 26226,
       "tokensOut": 157,
       "costUsd": 0,
-      "skillTriggered": false,
-      "error": "check exited with code 1: check failed: last request still has 3 copies of the read output"
+      "error": "check exited with code 1: check failed: last request still has 3 copies of the read output",
+      "loaded": false
     },
     {
       "taskId": "02-purge-error",
@@ -138,8 +138,8 @@
       "tokensIn": 50153,
       "tokensOut": 509,
       "costUsd": 0,
-      "skillTriggered": true,
-      "error": "check exited with code 1: check failed: error input not removed (present=true, placeholder=0)"
+      "error": "check exited with code 1: check failed: error input not removed (present=true, placeholder=0)",
+      "loaded": true
     },
     {
       "taskId": "02-purge-error",
@@ -155,8 +155,8 @@
       "tokensIn": 41328,
       "tokensOut": 558,
       "costUsd": 0,
-      "skillTriggered": false,
-      "error": "check exited with code 1: check failed: error input not removed (present=true, placeholder=0)"
+      "error": "check exited with code 1: check failed: error input not removed (present=true, placeholder=0)",
+      "loaded": false
     },
     {
       "taskId": "02-purge-error",
@@ -172,8 +172,8 @@
       "tokensIn": 13337,
       "tokensOut": 336,
       "costUsd": 0,
-      "skillTriggered": false,
-      "error": "check exited with code 1: check failed: error input not removed (present=true, placeholder=0)"
+      "error": "check exited with code 1: check failed: error input not removed (present=true, placeholder=0)",
+      "loaded": false
     },
     {
       "taskId": "03-history",
@@ -189,7 +189,7 @@
       "tokensIn": 19604,
       "tokensOut": 153,
       "costUsd": 0,
-      "skillTriggered": false
+      "loaded": false
     },
     {
       "taskId": "03-history",
@@ -205,7 +205,7 @@
       "tokensIn": 19610,
       "tokensOut": 97,
       "costUsd": 0,
-      "skillTriggered": false
+      "loaded": false
     },
     {
       "taskId": "03-history",
@@ -221,7 +221,7 @@
       "tokensIn": 24108,
       "tokensOut": 158,
       "costUsd": 0,
-      "skillTriggered": true
+      "loaded": true
     }
   ],
   "summary": {
@@ -339,13 +339,6 @@
           ]
         }
       }
-    },
-    "triggers": {
-      "skillRuns": 3,
-      "triggered": 3,
-      "notTriggered": 0,
-      "unknown": 0,
-      "rate": 1
     },
     "perTask": [
       {
@@ -470,6 +463,13 @@
       "checked": 3,
       "clean": true,
       "leakedTasks": []
+    },
+    "loads": {
+      "skillRuns": 3,
+      "loaded": 3,
+      "notLoaded": 0,
+      "unknown": 0,
+      "rate": 1
     }
   },
   "preregistration": {

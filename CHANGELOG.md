@@ -7,6 +7,20 @@ All notable changes to skillclaim are listed here. The format follows
 
 ### Added
 
+- Edition 2 rules for weak claims: length-matched neutral placebo arm (same instruction word count, imperative filler, no skill content; `promptTokens` per run and per arm in results), default 5 runs per arm, and at least 3 tasks per claim.
+- Bootstrap 95% interval on the pass-rate difference (replaces Newcombe for new runs) and the new verdict `inconclusive` when n < 6 pairs, a claim covers fewer than 3 tasks, or the interval crosses zero. Old results files keep their edition 1 verdicts and still verify.
+- `loaded` field and `summary.loads` for DCP (the plugin loaded is not a skill trigger); `skillTriggered` stays for real skill triggers.
+- Hard step budget for the Serena agent (`SERENA_MAX_STEPS`, default 16): a model loop is stopped and recorded as a run error, never a claim verdict.
+- Reran headroom, superpowers, rtk and serena under the edition 2 defaults; old-versus-new table in `docs/EDITION2.md`.
+- `docs/LIMITS.md` now covers the unknown trigger rate in old results, the instruction-length problem in earlier placebo arms, and the cost of a full rerun (about 0.9 h and 7.7M tokens on free local qwen4).
+
+### Changed in edition 2
+
+- Placebo arm now gets a length-matched neutral SKILL.md instead of an empty folder (tool benchmarks with `skillLayout: none` have no SKILL.md, so no length match applies).
+- Pass-rate verdicts and claim verdicts use the bootstrap interval; `npm run gate` checks the new headroom verdicts (one supported, five inconclusive, two untestable).
+
+### Added (wave 2)
+
 - Two more benchmarks with pinned SHAs, 3 arms, JSON + Markdown + HTML results and verify:
   - `dcp` (Tarquinen/opencode-dynamic-context-pruning, AGPL-3.0, not vendored): opencode 2.6.4 + local qwen4 through a logging proxy; deduplication, 4-turn error-input purge, placeholders and stored-session diff.
   - `serena` (oraios/serena, GPL-3.0 app / MIT SolidLSP, not vendored): MCP in opencode; symbol lookup, cross-file rename, token/files comparison with grep/edit, documented language count.

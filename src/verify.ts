@@ -87,6 +87,12 @@ export function verifyResults(input: unknown): string[] {
     if (run.skillTriggered !== undefined && run.skillTriggered !== null && typeof run.skillTriggered !== "boolean") {
       problems.push(`run ${run.taskId}#${run.run} skillTriggered is not a boolean or null`);
     }
+    if (run.loaded !== undefined && run.loaded !== null && typeof run.loaded !== "boolean") {
+      problems.push(`run ${run.taskId}#${run.run} loaded is not a boolean or null`);
+    }
+    if (r.edition === 2 && typeof run.promptTokens !== "number") {
+      problems.push(`run ${run.taskId}#${run.run} promptTokens is missing (edition 2)`);
+    }
   }
   for (const task of r.tasks) {
     for (let run = 1; run <= (r.runs ?? 0); run++) {
@@ -103,7 +109,7 @@ export function verifyResults(input: unknown): string[] {
     problems.push("seed is missing");
     return problems;
   }
-  const recomputed = summarize(r.tasks as Task[], runs, r.seed);
+  const recomputed = summarize(r.tasks as Task[], runs, r.seed, r.edition === 2 ? "bootstrap" : "newcombe");
   const s = r.summary;
   if (!s) {
     problems.push("summary is missing");
@@ -176,6 +182,37 @@ export function verifyResults(input: unknown): string[] {
     );
   }
 
+  // Load rate for tool benchmarks (DCP: plugin loaded, not a skill trigger).
+  const ld = recomputed.loads ?? null;
+  if (ld === null) {
+    check("loads", (s.loads ?? null) === null);
+  } else if (!s.loads) {
+    problems.push("summary.loads is missing (runs report loaded)");
+  } else {
+    check(
+      "loads",
+      s.loads.skillRuns === ld.skillRuns &&
+        s.loads.loaded === ld.loaded &&
+        s.loads.notLoaded === ld.notLoaded &&
+        s.loads.unknown === ld.unknown &&
+        numEq(s.loads.rate, ld.rate),
+    );
+  }
+
+  // Instruction prompt tokens per arm (edition 2).
+  if (r.edition === 2) {
+    const pt = recomputed.promptTokens ?? null;
+    if (!s.promptTokens) problems.push("summary.promptTokens is missing (edition 2)");
+    else if (pt) {
+      check(
+        "promptTokens",
+        numEq(s.promptTokens.skill, pt.skill) &&
+          numEq(s.promptTokens.placebo, pt.placebo) &&
+          numEq(s.promptTokens.none, pt.none),
+      );
+    }
+  }
+
   // Prompt leak check (new runs). Old results have no promptLeak entries.
   const leakEntries = (r.tasks as { id: string; promptLeak?: { terms: number; leaked: string[]; clean: boolean } }[]).filter((t) => t.promptLeak);
   if (leakEntries.length > 0) {
@@ -227,7 +264,11 @@ export function verifyResults(input: unknown): string[] {
     if (!Array.isArray(claim.claims) || !Array.isArray(claim.verdicts)) {
       problems.push("claim block needs claims and verdicts arrays");
     } else {
-      const expected = evaluateClaims(claim.claims, { ...(r as Results), summary: recomputed });
+      const expected = evaluateClaims(
+        claim.claims,
+        { ...(r as Results), summary: recomputed },
+        r.edition === 2 ? "v2" : "v1",
+      );
       if (expected.length !== claim.verdicts.length) {
         problems.push(`claim.verdicts has ${claim.verdicts.length} entries, expected ${expected.length}`);
       } else {
@@ -235,6 +276,9 @@ export function verifyResults(input: unknown): string[] {
           const a = claim.verdicts[i];
           if (a.id !== e.id || a.verdict !== e.verdict || !numEq(a.observed ?? null, e.observed ?? null)) {
             problems.push(`claim ${e.id} verdict does not match the raw runs (stored ${a.verdict}/${a.observed}, computed ${e.verdict}/${e.observed})`);
+          }
+          if (r.edition === 2 && (a.pairs !== e.pairs || !ciEq(a.ci95 ?? null, e.ci95 ?? null))) {
+            problems.push(`claim ${e.id} pairs/ci95 does not match the raw runs`);
           }
         });
       }

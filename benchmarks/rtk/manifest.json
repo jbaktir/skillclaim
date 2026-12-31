@@ -17,7 +17,7 @@
     "skillLayout": "none",
     "tasks": "{benchmarks}/rtk/tasks",
     "repo": "{benchmarks}/rtk/repo",
-    "runs": 1,
+    "runs": 5,
     "seed": 42,
     "timeoutMs": 300000,
     "checkTimeoutMs": 30000
@@ -27,7 +27,7 @@
     "Command tasks 01-06 run each dev command raw (none/placebo arms) or through rtk (skill arm). tokensOut is the output byte count and tokensIn is null, so tokensOut reduction is the byte cut; durationMs is wall time. meta.json holds bytes, lines and milliseconds per command.",
     "Task 07 max-cut runs all six commands raw and through rtk; it passes only when one command cuts at least 90%. Task 08 latency runs rtk git status 5 times with an empty HOME; it passes only when the average is at most 25 ms. Task 09 runs opencode 2.6.4 on a one-line task, with the pinned hooks/opencode/rtk.ts plugin (skill arm) or without it, and reports the prompt and output token totals from the event stream.",
     "The opencode plugin needs a running local OpenAI-compatible endpoint at 127.0.0.1:18020/v1 (VLLM_API_KEY). Command tasks 01-07 need no model.",
-    "Limits: one run per arm, a small synthetic git repo, one machine. '100+ commands' is a count of filters documented upstream, not counted by this test; 'no config' is only checked for the latency task with an empty HOME."
+    "Limits: 5 runs per arm, a small synthetic git repo, one machine. '100+ commands' is a count of filters documented upstream, not counted by this test; 'no config' is only checked for the latency task with an empty HOME. This is a tool benchmark (skillLayout none), so no SKILL.md is installed and the length-matched placebo text does not apply; the placebo arm runs the same tools without rtk."
   ],
   "claims": [
     {

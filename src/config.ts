@@ -31,7 +31,7 @@ export const RUN_DEFAULTS: RunConfig = {
   promptMode: "mention",
   skillLayout: "single",
   placebo: true,
-  runs: 1,
+  runs: 5,
   seed: 42,
   timeoutMs: 300000,
   checkTimeoutMs: 60000,

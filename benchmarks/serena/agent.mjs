@@ -83,11 +83,41 @@ const env = {
   OPENCODE_CONFIG: path.join(cfgDir, "opencode.json"),
 };
 
+// Hard step budget: the local model can loop on a task. Stop it instead of
+// reporting a crash as a claim verdict.
+const MAX_STEPS = Number(process.env.SERENA_MAX_STEPS ?? 16);
+let budgetExceeded = false;
+let stepCount = 0;
 const res = await new Promise((resolve) => {
   const p = spawn("opencode", ["run", "--standalone", "--format", "json", "--auto", "--model", "local/qwen4", prompt], { cwd: workdir, env });
   let out = "";
   let err = "";
-  p.stdout.on("data", (d) => (out += d));
+  let pending = "";
+  const bump = (chunk) => {
+    pending += chunk;
+    const lines = pending.split("\n");
+    pending = lines.pop() ?? "";
+    for (const line of lines) {
+      if (!line.trim().startsWith("{")) continue;
+      try {
+        const ev = JSON.parse(line);
+        if (ev.part?.type === "tool") {
+          stepCount++;
+          if (stepCount > MAX_STEPS) {
+            budgetExceeded = true;
+            p.kill("SIGKILL");
+          }
+        }
+      } catch {
+        // ignore non-JSON lines
+      }
+    }
+  };
+  p.stdout.on("data", (d) => {
+    const chunk = String(d);
+    out += chunk;
+    bump(chunk);
+  });
   p.stderr.on("data", (d) => (err += d));
   const timer = setTimeout(() => p.kill("SIGKILL"), 240000);
   p.on("close", (code) => {
@@ -95,6 +125,9 @@ const res = await new Promise((resolve) => {
     resolve({ code, out, err });
   });
 });
+if (budgetExceeded) {
+  res.err += `\nstep budget exceeded: more than ${MAX_STEPS} tool steps; run stopped`;
+}
 writeFileSync(path.join(workdir, "opencode-output.jsonl"), res.out);
 
 let tokensIn = 0;
@@ -137,6 +170,10 @@ const meta = {
   mode,
   tool: withSkill ? "serena" : "raw",
   agentExit: res.code,
+  stepCount,
+  stepBudget: MAX_STEPS,
+  stepBudgetExceeded: budgetExceeded,
+  ...(budgetExceeded ? { error: `step budget exceeded: more than ${MAX_STEPS} tool steps` } : {}),
   skillTriggered: withSkill && serenaCalls.length > 0,
   serenaCalls: serenaCalls.map((c) => c.tool),
   toolCalls: toolCalls.length,
@@ -154,4 +191,4 @@ writeFileSync(path.join(workdir, "meta.json"), JSON.stringify(meta, null, 2));
 if (res.code !== 0) process.stderr.write(res.err.slice(-500) + "\n");
 console.log(`SKILLCLAIM_USAGE ${JSON.stringify({ tokensIn: meta.tokensIn ?? 0, tokensOut: meta.tokensOut ?? 0, costUsd: 0, skillTriggered: meta.skillTriggered })}`);
 rmSync(home, { recursive: true, force: true });
-if (res.code !== 0) process.exit(1);
+if (res.code !== 0 || budgetExceeded) process.exit(1);

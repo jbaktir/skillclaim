@@ -24,9 +24,16 @@ function linkOf(source) {
 }
 function measuredOf(v) {
   if (v.observed === null || v.observed === undefined) return "-";
-  const pctMetrics = ["passRateDiff", "tokensInReductionPct", "tokensOutReductionPct", "wallTimeReductionPct", "costReductionPct"];
-  if (pctMetrics.includes(v.metric)) return `${(v.observed * 100).toFixed(1)}% (${v.op} ${v.expected}, observed ${v.observed})`;
+  if (v.metric === "passRateDiff") return `${(v.observed * 100).toFixed(1)}% (${v.op} ${v.expected}, observed ${v.observed})`;
+  const reductionMetrics = ["tokensInReductionPct", "tokensOutReductionPct", "wallTimeReductionPct", "costReductionPct"];
+  if (reductionMetrics.includes(v.metric)) return `${v.observed}% (${v.op} ${v.expected})`;
   return `${v.observed} (${v.op} ${v.expected})`;
+}
+function ciOf(v) {
+  if (!v.ci95) return "-";
+  const isFraction = v.metric === "passRateWith" || v.metric === "passRateWithout" || v.metric === "passRateDiff";
+  const f = (x) => (isFraction ? `${(x * 100).toFixed(1)}%` : `${x}%`);
+  return `[${f(v.ci95[0])}, ${f(v.ci95[1])}]`;
 }
 
 const rows = [];
@@ -49,6 +56,7 @@ for (const f of files) {
       verdict: v.verdict,
       n: v.pairs ?? r.summary?.pairs ?? "",
       measured: measuredOf(v),
+      ci: ciOf(v),
       reason: v.reason ?? "",
     });
   }
@@ -58,14 +66,14 @@ const lines = [];
 lines.push("# Claim ledger");
 lines.push("");
 lines.push("Generated from `results/*.json` by `node scripts/claims-ledger.mjs`. Do not edit by hand.");
-lines.push("One row per claim: skill, the quoted claim, a link to where it was read, the date read, the verdict from the stored results, the number of pairs (n), the measured value and the reason when the claim is untestable or not supported.");
+lines.push("One row per claim: skill, the quoted claim, a link to where it was read, the date read, the verdict from the stored results, the number of pairs (n), the bootstrap 95% interval on the pass-rate difference (where recorded), the measured value and the reason when the claim is untestable, inconclusive or not supported.");
 lines.push("");
 lines.push(`Claims: ${rows.length} across ${new Set(rows.map((r) => r.file)).size} results files.`);
 lines.push("");
-lines.push("| Skill | Claim | Link | Date read | Verdict | n | Measured value | Reason |");
-lines.push("| --- | --- | --- | --- | --- | ---: | --- | --- |");
+lines.push("| Skill | Claim | Link | Date read | Verdict | n | 95% CI | Measured value | Reason |");
+lines.push("| --- | --- | --- | --- | --- | ---: | --- | --- | --- |");
 for (const r of rows) {
-  lines.push(`| ${esc(r.skill)} | "${esc(r.quote)}" | ${linkOf(r.source)} | ${esc(r.dateRead)} | ${esc(r.verdict)} | ${esc(r.n)} | ${esc(r.measured)} | ${esc(r.reason) || "-"} |`);
+  lines.push(`| ${esc(r.skill)} | "${esc(r.quote)}" | ${linkOf(r.source)} | ${esc(r.dateRead)} | ${esc(r.verdict)} | ${esc(r.n)} | ${esc(r.ci)} | ${esc(r.measured)} | ${esc(r.reason) || "-"} |`);
 }
 lines.push("");
 const text = lines.join("\n");

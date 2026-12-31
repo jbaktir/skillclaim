@@ -90,9 +90,12 @@ export function renderTerminal(results: Results): string {
   lines.push(`Pass rate: ${pct(s.passRate.withSkill)} with skill vs ${pct(s.passRate.withoutSkill)} without, diff ${signedPct(s.passRate.diff)} ${ciPct(s.passRate.ci95)}`);
   if (hasPlacebo) {
     const p = s.placebo!;
-    lines.push(`Placebo: ${pct(p.passRate)} pass (${p.passes}/${p.pairs}) with an empty skill folder; skill vs placebo diff ${signedPct(p.skillVsPlacebo.diff)} ${ciPct(p.skillVsPlacebo.ci95)}`);
+    lines.push(`Placebo: ${pct(p.passRate)} pass (${p.passes}/${p.pairs}) with a length-matched neutral skill folder; skill vs placebo diff ${signedPct(p.skillVsPlacebo.diff)} ${ciPct(p.skillVsPlacebo.ci95)}`);
   }
   lines.push(`Verdict: ${s.verdict} (${s.verdictNote})`);
+  if (s.promptTokens) {
+    lines.push(`Prompt tokens (instruction words per arm): skill ${s.promptTokens.skill}, placebo ${s.promptTokens.placebo}, none ${s.promptTokens.none}`);
+  }
   lines.push("");
 
   const m = s.metrics;
@@ -203,7 +206,7 @@ export function renderHtml(results: Results): string {
     <div class="card"><div class="k">Pass rate with skill</div><div class="v">${pct(s.passRate.withSkill)}</div><div class="s">${s.passes.withSkill} of ${s.pairs} paired runs</div></div>
     <div class="card"><div class="k">Pass rate without skill</div><div class="v">${pct(s.passRate.withoutSkill)}</div><div class="s">${s.passes.withoutSkill} of ${s.pairs} paired runs</div></div>
     <div class="card"><div class="k">Difference</div><div class="v ${diff > 0 ? "good" : diff < 0 ? "bad" : ""}">${escapeHtml(signedPct(diff))}</div><div class="s">95% CI ${escapeHtml(ciPct(s.passRate.ci95))}</div></div>
-    ${hasPlacebo ? `<div class="card"><div class="k">Placebo pass rate</div><div class="v">${pct(s.placebo!.passRate)}</div><div class="s">${s.placebo!.passes} of ${s.placebo!.pairs} pairs with an empty skill folder</div></div>
+    ${hasPlacebo ? `<div class="card"><div class="k">Placebo pass rate</div><div class="v">${pct(s.placebo!.passRate)}</div><div class="s">${s.placebo!.passes} of ${s.placebo!.pairs} pairs with a length-matched neutral skill folder</div></div>
     <div class="card"><div class="k">Skill vs placebo</div><div class="v ${s.placebo!.skillVsPlacebo.diff > 0 ? "good" : s.placebo!.skillVsPlacebo.diff < 0 ? "bad" : ""}">${escapeHtml(signedPct(s.placebo!.skillVsPlacebo.diff))}</div><div class="s">95% CI ${escapeHtml(ciPct(s.placebo!.skillVsPlacebo.ci95))}</div></div>` : ""}
   </div>
 
@@ -235,8 +238,8 @@ ${metricRow("Cost (USD)", s.metrics.costUsd, (v) => v.toFixed(4))}
 
   <h2>What was measured</h2>
   <div class="panel">
-    <p>Each task ran with the skill installed at <code>.claude/skills/${escapeHtml(results.skill.name)}/</code>, without a skill folder (none), ${hasPlacebo ? "and with an empty skill folder and the same prompt (placebo), " : ""}in an order shuffled with seed ${results.seed}. Each run used a fresh copy of the repository and was scored by the task's own check command (exit code 0 = pass). No LLM judge was used. The placebo arm shows how much lift comes from task noise, prompt framing and ordering alone.</p>
-    <p class="muted">The 95% interval for the pass-rate difference uses Newcombe's paired hybrid score method. Intervals for time, tokens and cost use a paired bootstrap (2000 samples). Small sample sizes (few tasks or few runs) give wide intervals. Treat the result as a signal, not proof.</p>
+    <p>Each task ran with the skill installed at <code>.claude/skills/${escapeHtml(results.skill.name)}/</code>, without a skill folder (none), ${hasPlacebo ? "and with a length-matched neutral instruction text and the same prompt (placebo), " : ""}in an order shuffled with seed ${results.seed}. Each run used a fresh copy of the repository and was scored by the task's own check command (exit code 0 = pass). No LLM judge was used. The placebo arm shows how much lift comes from task noise, prompt framing, instruction length and ordering alone.</p>
+    <p class="muted">The 95% interval for the pass-rate difference is a paired bootstrap (2000 samples). Intervals for time, tokens and cost use the same paired bootstrap. Small sample sizes (few tasks or few runs) give wide intervals. A claim with fewer than 6 pairs, fewer than 3 tasks, or an interval that crosses zero is inconclusive, not supported. Treat the result as a signal, not proof.</p>
   </div>
 
   <h2>Environment</h2>

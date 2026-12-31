@@ -21,13 +21,13 @@
     "skillLayout": "skills-dir",
     "tasks": "{benchmarks}/superpowers/tasks",
     "repo": "{benchmarks}/superpowers/repo",
-    "runs": 1,
+    "runs": 5,
     "seed": 42,
     "timeoutMs": 600000,
     "checkTimeoutMs": 60000
   },
   "notes": [
-    "OpenCode (opencode 2.6.4) is the tool-using agent. The adapter runs `opencode run --standalone --format json --auto --model local/qwen4 <prompt>` with a generated config (OpenAI-compatible provider local, base URL http://127.0.0.1:18020/v1). Each arm works in a copy of benchmarks/superpowers/repo with .claude/skills/ populated: skill = all 15 skills from the pinned repo, placebo = 15 empty skill folders, none = empty.",
+    "OpenCode (opencode 2.6.4) is the tool-using agent. The adapter runs `opencode run --standalone --format json --auto --model local/qwen4 <prompt>` with a generated config (OpenAI-compatible provider local, base URL http://127.0.0.1:18020/v1). Each arm works in a copy of benchmarks/superpowers/repo with .claude/skills/ populated: skill = all 15 skills from the pinned repo, placebo = 15 neutral SKILL.md files with the same total instruction word count (no skill content or scripts), none = empty.",
     "The prompt never names a skill (promptMode: none). The prompt is the same for skill, placebo and none arms.",
     "The local qwen4 endpoint is text-only with a 16k context on this box because the vision tower and 32k KV cache do not fit next to other GPU users. Every step's tokens and cost come from the opencode event stream (part.tokens, part.cost); the local endpoint has no price, so cost is 0.",
     "The opencode adapter is single-session, one task per run. Claims that need plugin hooks, multi-hour sessions, subagents or a paid API stay untestable."
@@ -39,7 +39,7 @@
       "source": "https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/README.md (How it works)",
       "dateRead": "2026-12-31",
       "testable": true,
-      "proposedTest": "Task 01: fix a bug without any skill named in the prompt; pass when opencode loads a superpowers skill (a skill tool call or a .claude/skills/ read) and the bug is fixed and node --test passes. Compared with the placebo arm (empty skill folders).",
+      "proposedTest": "Task 01: fix a bug without any skill named in the prompt; pass when opencode loads a superpowers skill (a skill tool call or a .claude/skills/ read) and the bug is fixed and node --test passes. Compared with the length-matched neutral placebo arm.",
       "test": {
         "metric": "passRateDiff",
         "op": ">=",

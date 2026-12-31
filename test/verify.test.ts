@@ -38,6 +38,7 @@ async function demoResults(): Promise<Results> {
 test("results carry an environment block with skill hash, agent version and seed", async () => {
   const r = await demoResults();
   assert.equal(r.schema, 2);
+  assert.equal(r.edition, 2);
   assert.deepEqual(r.environment.arms, ["skill", "placebo", "none"]);
   assert.equal(r.environment.promptMode, "mention");
   assert.equal(r.environment.date, r.generatedAt);
@@ -122,11 +123,12 @@ test("claims are evaluated from summary numbers and verified against raw runs", 
   ];
   assert.equal(measureClaim("passRateDiff", r.summary), 0.5);
   assert.equal(measureClaim("passRateWith", r.summary, ["task-02-average-empty"]), 1);
-  assert.equal(evaluateClaim(claims[0], r).verdict, "supported");
-  assert.equal(evaluateClaim(claims[1], r).verdict, "not_supported");
-  // fake agent reports more tokens with the skill, so the token claim is not supported
+  // edition 2: 4 pairs and 2 tasks are too small, so testable claims are inconclusive
+  assert.equal(evaluateClaim(claims[0], r).verdict, "inconclusive");
+  assert.equal(evaluateClaim(claims[1], r).verdict, "inconclusive");
+  // fake agent reports more tokens with the skill, so the token claim is not supported (but small sample)
   const tokenVerdict = evaluateClaim(claims[2], r);
-  assert.equal(tokenVerdict.verdict, "not_supported");
+  assert.equal(tokenVerdict.verdict, "inconclusive");
   assert.ok((tokenVerdict.observed ?? 0) < 0);
   assert.equal(evaluateClaim(claims[3], r).verdict, "untestable");
 
@@ -137,7 +139,7 @@ test("claims are evaluated from summary numbers and verified against raw runs", 
   assert.ok(verifyResults(tampered).some((p) => p.includes("claim failed-claim verdict")));
 });
 
-test("claims are untestable when every with-skill run failed at the agent", async () => {
+test("claims are untestable when a with-skill run failed at the agent", async () => {
   const r = await demoResults();
   const down = JSON.parse(JSON.stringify(r)) as Results;
   for (const run of down.runsData) {

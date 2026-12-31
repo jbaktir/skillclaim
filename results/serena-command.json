@@ -1,10 +1,11 @@
 {
   "tool": "skillclaim",
   "schema": 2,
+  "edition": 2,
   "version": "0.2.0",
-  "generatedAt": "2026-12-31T21:11:44.029Z",
+  "generatedAt": "2026-12-31T22:03:26.596Z",
   "environment": {
-    "date": "2026-12-31T21:11:44.029Z",
+    "date": "2026-12-31T22:03:26.596Z",
     "node": "v22.23.2",
     "platform": "linux",
     "release": "7.0.0-56-generic",
@@ -83,11 +84,12 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 15758,
-      "tokensIn": 34149,
-      "tokensOut": 952,
+      "durationMs": 37566,
+      "tokensIn": 48466,
+      "tokensOut": 1390,
       "costUsd": 0,
       "skillTriggered": false,
+      "promptTokens": 0,
       "error": "check exited with code 1: check failed: Serena symbol lookup tool was not used"
     },
     {
@@ -100,11 +102,12 @@
       "checkExitCode": 0,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 45483,
-      "tokensIn": 92150,
-      "tokensOut": 1405,
+      "durationMs": 73339,
+      "tokensIn": 125479,
+      "tokensOut": 998,
       "costUsd": 0,
-      "skillTriggered": true
+      "skillTriggered": true,
+      "promptTokens": 0
     },
     {
       "taskId": "01-symbol-lookup",
@@ -116,11 +119,12 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 21905,
-      "tokensIn": 52799,
-      "tokensOut": 1207,
+      "durationMs": 27954,
+      "tokensIn": 30357,
+      "tokensOut": 584,
       "costUsd": 0,
       "skillTriggered": false,
+      "promptTokens": 0,
       "error": "check exited with code 1: check failed: Serena symbol lookup tool was not used"
     },
     {
@@ -133,12 +137,13 @@
       "checkExitCode": 1,
       "agentExitCode": 1,
       "timedOut": false,
-      "durationMs": 136920,
-      "tokensIn": 261978,
-      "tokensOut": 7041,
+      "durationMs": 121179,
+      "tokensIn": 153952,
+      "tokensOut": 2396,
       "costUsd": 0,
       "skillTriggered": true,
-      "error": "agent exited with code 1"
+      "promptTokens": 0,
+      "error": "step budget exceeded: more than 16 tool steps; run stopped"
     },
     {
       "taskId": "02-rename",
@@ -150,11 +155,12 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 35540,
-      "tokensIn": 97524,
-      "tokensOut": 3106,
+      "durationMs": 36556,
+      "tokensIn": 65625,
+      "tokensOut": 2145,
       "costUsd": 0,
       "skillTriggered": false,
+      "promptTokens": 0,
       "error": "check exited with code 1: check failed: Serena rename tool was not used"
     },
     {
@@ -165,14 +171,15 @@
       "order": 6,
       "passed": false,
       "checkExitCode": 1,
-      "agentExitCode": 0,
+      "agentExitCode": 1,
       "timedOut": false,
-      "durationMs": 36237,
-      "tokensIn": 97313,
-      "tokensOut": 2753,
+      "durationMs": 30565,
+      "tokensIn": 57517,
+      "tokensOut": 3232,
       "costUsd": 0,
       "skillTriggered": false,
-      "error": "check exited with code 1: check failed: Serena rename tool was not used"
+      "promptTokens": 0,
+      "error": "step budget exceeded: more than 16 tool steps; run stopped"
     },
     {
       "taskId": "03-languages",
@@ -184,11 +191,12 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 53,
+      "durationMs": 50,
       "tokensIn": 0,
       "tokensOut": 0,
       "costUsd": 0,
       "skillTriggered": false,
+      "promptTokens": 0,
       "error": "check exited with code 1: check failed: documented language count 0 is below 40 (docFound=true)"
     },
     {
@@ -201,11 +209,12 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 53,
+      "durationMs": 38,
       "tokensIn": 0,
       "tokensOut": 0,
       "costUsd": 0,
       "skillTriggered": false,
+      "promptTokens": 0,
       "error": "check exited with code 1: check failed: documented language count 0 is below 40 (docFound=true)"
     },
     {
@@ -218,11 +227,12 @@
       "checkExitCode": 0,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 69,
+      "durationMs": 139,
       "tokensIn": 0,
       "tokensOut": 0,
       "costUsd": 0,
-      "skillTriggered": true
+      "skillTriggered": true,
+      "promptTokens": 0
     }
   ],
   "summary": {
@@ -236,39 +246,39 @@
       "withoutSkill": 0,
       "diff": 0.6666666666666666,
       "ci95": [
-        -0.05856874558467473,
-        0.9385080552796037
+        0,
+        1
       ]
     },
     "metrics": {
       "durationMs": {
         "pairs": 3,
-        "withMean": 60824,
-        "withoutMean": 17349.333333333332,
-        "diff": 43474.666666666664,
+        "withMean": 64885.666666666664,
+        "withoutMean": 22727,
+        "diff": 42158.666666666664,
         "ci95": [
-          16,
-          100683
+          89,
+          90614
         ]
       },
       "tokensIn": {
         "pairs": 3,
-        "withMean": 118042.66666666667,
-        "withoutMean": 43820.666666666664,
-        "diff": 74222,
+        "withMean": 93143.66666666667,
+        "withoutMean": 35327.666666666664,
+        "diff": 57816,
         "ci95": [
           0,
-          164665
+          96435
         ]
       },
       "tokensOut": {
         "pairs": 3,
-        "withMean": 2815.3333333333335,
-        "withoutMean": 1235,
-        "diff": 1580.3333333333333,
+        "withMean": 1131.3333333333333,
+        "withoutMean": 1540.6666666666667,
+        "diff": -409.3333333333333,
         "ci95": [
-          0,
-          4288
+          -836,
+          0
         ]
       },
       "costUsd": {
@@ -294,39 +304,39 @@
         "passRateB": 0,
         "diff": 0.6666666666666666,
         "ci95": [
-          -0.05856874558467473,
-          0.9385080552796037
+          0,
+          1
         ]
       },
       "metrics": {
         "durationMs": {
           "pairs": 3,
-          "withMean": 60824,
-          "withoutMean": 19166,
-          "diff": 41658,
+          "withMean": 64885.666666666664,
+          "withoutMean": 21516,
+          "diff": 43369.666666666664,
           "ci95": [
-            16,
-            101380
+            101,
+            84623
           ]
         },
         "tokensIn": {
           "pairs": 3,
-          "withMean": 118042.66666666667,
-          "withoutMean": 50107.666666666664,
-          "diff": 67935,
+          "withMean": 93143.66666666667,
+          "withoutMean": 31994,
+          "diff": 61149.666666666664,
           "ci95": [
             0,
-            164454
+            95122
           ]
         },
         "tokensOut": {
           "pairs": 3,
-          "withMean": 2815.3333333333335,
-          "withoutMean": 1437.6666666666667,
-          "diff": 1377.6666666666667,
+          "withMean": 1131.3333333333333,
+          "withoutMean": 909.6666666666666,
+          "diff": 221.66666666666666,
           "ci95": [
             0,
-            3935
+            414
           ]
         },
         "costUsd": {
@@ -348,6 +358,11 @@
       "unknown": 0,
       "rate": 1
     },
+    "promptTokens": {
+      "skill": 0,
+      "placebo": 0,
+      "none": 0
+    },
     "perTask": [
       {
         "taskId": "01-symbol-lookup",
@@ -358,17 +373,17 @@
         "passRateWithout": 0,
         "diff": 1,
         "ci95": [
-          -0.12210872068194178,
+          1,
           1
         ],
         "durationMs": {
           "pairs": 1,
-          "withMean": 45483,
-          "withoutMean": 15758,
-          "diff": 29725,
+          "withMean": 73339,
+          "withoutMean": 37566,
+          "diff": 35773,
           "ci95": [
-            29725,
-            29725
+            35773,
+            35773
           ]
         },
         "placeboPairs": 1,
@@ -382,7 +397,7 @@
           "passRateB": 0,
           "diff": 1,
           "ci95": [
-            -0.12210872068194178,
+            1,
             1
           ]
         }
@@ -396,17 +411,17 @@
         "passRateWithout": 0,
         "diff": 0,
         "ci95": [
-          -0.7934506856227626,
-          0.7934506856227626
+          0,
+          0
         ],
         "durationMs": {
           "pairs": 1,
-          "withMean": 136920,
-          "withoutMean": 36237,
-          "diff": 100683,
+          "withMean": 121179,
+          "withoutMean": 30565,
+          "diff": 90614,
           "ci95": [
-            100683,
-            100683
+            90614,
+            90614
           ]
         },
         "placeboPairs": 1,
@@ -420,8 +435,8 @@
           "passRateB": 0,
           "diff": 0,
           "ci95": [
-            -0.7934506856227626,
-            0.7934506856227626
+            0,
+            0
           ]
         }
       },
@@ -434,17 +449,17 @@
         "passRateWithout": 0,
         "diff": 1,
         "ci95": [
-          -0.12210872068194178,
+          1,
           1
         ],
         "durationMs": {
           "pairs": 1,
-          "withMean": 69,
-          "withoutMean": 53,
-          "diff": 16,
+          "withMean": 139,
+          "withoutMean": 50,
+          "diff": 89,
           "ci95": [
-            16,
-            16
+            89,
+            89
           ]
         },
         "placeboPairs": 1,
@@ -458,7 +473,7 @@
           "passRateB": 0,
           "diff": 1,
           "ci95": [
-            -0.12210872068194178,
+            1,
             1
           ]
         }
@@ -474,9 +489,9 @@
     }
   },
   "preregistration": {
-    "manifestSha256": "db5cc83dd2860cd8a6f1b9d4a4d4f19330df8ce5fed3ff5e8ce1ba3c4dbbed30",
+    "manifestSha256": "55f4441ecd169ae6b3f68460cb9a1edfad8d67d7d1c8ae250c1bdb1379e0a347",
     "manifestPath": "benchmarks/serena/manifest.json",
-    "hashedAt": "2026-12-31T21:06:51.354Z"
+    "hashedAt": "2026-12-31T21:57:58.506Z"
   },
   "claim": {
     "skill": "serena",
@@ -559,54 +574,66 @@
         "quote": "semantic code retrieval, editing, refactoring and debugging tools that are akin to an IDE's capabilities, operating at the symbol level and exploiting relational structure",
         "source": "https://github.com/oraios/serena/blob/8fbaa08f2eb668316f7e9261fb595fe8f255561e/README.md (lines 17-18)",
         "dateRead": "2026-12-31",
-        "verdict": "supported",
         "metric": "passRateDiff",
         "op": ">=",
         "expected": 1,
         "tolerance": 0,
         "observed": 1,
-        "pairs": 3
+        "pairs": 1,
+        "tasks": 1,
+        "ci95": [
+          1,
+          1
+        ],
+        "verdict": "inconclusive",
+        "reason": "Inconclusive: n=1 (<6); 1 task(s) (<3). Measured 1 compared with expected >= 1."
       },
       {
         "id": "serena-rename",
         "quote": "rename                                    | yes (only symbols)",
         "source": "https://github.com/oraios/serena/blob/8fbaa08f2eb668316f7e9261fb595fe8f255561e/README.md (line 161, capability table)",
         "dateRead": "2026-12-31",
-        "verdict": "not_supported",
+        "verdict": "untestable",
         "metric": "passRateDiff",
         "op": ">=",
         "expected": 1,
         "tolerance": 0,
-        "observed": 0,
-        "pairs": 3,
-        "reason": "Measured 0 compared with expected >= 1 (tolerance 0)."
+        "observed": null,
+        "pairs": 0,
+        "reason": "Run error in 1 of 1 skill run(s): step budget exceeded: more than 16 tool steps; run stopped"
       },
       {
         "id": "serena-token-efficient",
         "quote": "Serena's symbolic editing tools are less error-prone and much more token-efficient than typical alternatives.",
         "source": "https://github.com/oraios/serena/blob/8fbaa08f2eb668316f7e9261fb595fe8f255561e/README.md (line 168)",
         "dateRead": "2026-12-31",
-        "verdict": "not_supported",
+        "verdict": "untestable",
         "metric": "tokensInReductionPct",
         "op": ">",
         "expected": 0,
         "tolerance": 0,
-        "observed": -169.38,
-        "pairs": 3,
-        "reason": "Measured -169.38 compared with expected > 0 (tolerance 0)."
+        "observed": null,
+        "pairs": 0,
+        "reason": "Run error in 1 of 3 skill run(s): step budget exceeded: more than 16 tool steps; run stopped"
       },
       {
         "id": "serena-40-languages",
         "quote": "we provide **support for over 40 programming languages**",
         "source": "https://github.com/oraios/serena/blob/8fbaa08f2eb668316f7e9261fb595fe8f255561e/README.md (line 111)",
         "dateRead": "2026-12-31",
-        "verdict": "supported",
         "metric": "passRateDiff",
         "op": ">=",
         "expected": 1,
         "tolerance": 0,
         "observed": 1,
-        "pairs": 3
+        "pairs": 1,
+        "tasks": 1,
+        "ci95": [
+          1,
+          1
+        ],
+        "verdict": "inconclusive",
+        "reason": "Inconclusive: n=1 (<6); 1 task(s) (<3). Measured 1 compared with expected >= 1."
       },
       {
         "id": "serena-jetbrains",
