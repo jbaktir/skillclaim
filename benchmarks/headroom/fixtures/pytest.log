@@ -1,0 +1,181 @@
+============================= test session starts ==============================
+collected 80 items
+
+tests/test_module_01.py::test_case_1 PASSED
+  case 1: input={"id": 1, "value": 7} produced output 14 in 0.01s
+tests/test_module_02.py::test_case_2 PASSED
+  case 2: input={"id": 2, "value": 14} produced output 28 in 0.02s
+tests/test_module_03.py::test_case_3 PASSED
+  case 3: input={"id": 3, "value": 21} produced output 42 in 0.03s
+tests/test_module_04.py::test_case_4 PASSED
+  case 4: input={"id": 4, "value": 28} produced output 56 in 0.04s
+tests/test_module_05.py::test_case_5 PASSED
+  case 5: input={"id": 5, "value": 35} produced output 70 in 0.05s
+tests/test_module_06.py::test_case_6 PASSED
+  case 6: input={"id": 6, "value": 42} produced output 84 in 0.06s
+tests/test_module_07.py::test_case_7 PASSED
+  case 7: input={"id": 7, "value": 49} produced output 98 in 0.07s
+tests/test_module_08.py::test_case_8 PASSED
+  case 8: input={"id": 8, "value": 56} produced output 112 in 0.08s
+tests/test_module_09.py::test_case_9 PASSED
+  case 9: input={"id": 9, "value": 63} produced output 126 in 0.00s
+tests/test_module_10.py::test_case_10 PASSED
+  case 10: input={"id": 10, "value": 70} produced output 140 in 0.01s
+tests/test_module_11.py::test_case_11 PASSED
+  case 11: input={"id": 11, "value": 77} produced output 154 in 0.02s
+tests/test_module_12.py::test_case_12 PASSED
+  case 12: input={"id": 12, "value": 84} produced output 168 in 0.03s
+tests/test_module_13.py::test_case_13 PASSED
+  case 13: input={"id": 13, "value": 91} produced output 182 in 0.04s
+tests/test_module_14.py::test_case_14 PASSED
+  case 14: input={"id": 14, "value": 98} produced output 196 in 0.05s
+tests/test_module_15.py::test_case_15 PASSED
+  case 15: input={"id": 15, "value": 105} produced output 210 in 0.06s
+tests/test_module_16.py::test_case_16 PASSED
+  case 16: input={"id": 16, "value": 112} produced output 224 in 0.07s
+tests/test_module_17.py::test_case_17 PASSED
+  case 17: input={"id": 17, "value": 119} produced output 238 in 0.08s
+tests/test_module_18.py::test_case_18 PASSED
+  case 18: input={"id": 18, "value": 126} produced output 252 in 0.00s
+tests/test_module_19.py::test_case_19 PASSED
+  case 19: input={"id": 19, "value": 133} produced output 266 in 0.01s
+tests/test_module_20.py::test_case_20 PASSED
+  case 20: input={"id": 20, "value": 140} produced output 280 in 0.02s
+tests/test_module_21.py::test_case_21 PASSED
+  case 21: input={"id": 21, "value": 147} produced output 294 in 0.03s
+tests/test_module_22.py::test_case_22 PASSED
+  case 22: input={"id": 22, "value": 154} produced output 308 in 0.04s
+tests/test_module_23.py::test_case_23 PASSED
+  case 23: input={"id": 23, "value": 161} produced output 322 in 0.05s
+tests/test_module_24.py::test_case_24 PASSED
+  case 24: input={"id": 24, "value": 168} produced output 336 in 0.06s
+tests/test_module_25.py::test_case_25 PASSED
+  case 25: input={"id": 25, "value": 175} produced output 350 in 0.07s
+tests/test_module_26.py::test_case_26 PASSED
+  case 26: input={"id": 26, "value": 182} produced output 364 in 0.08s
+tests/test_module_27.py::test_case_27 PASSED
+  case 27: input={"id": 27, "value": 189} produced output 378 in 0.00s
+tests/test_module_28.py::test_case_28 PASSED
+  case 28: input={"id": 28, "value": 196} produced output 392 in 0.01s
+tests/test_module_29.py::test_case_29 PASSED
+  case 29: input={"id": 29, "value": 203} produced output 406 in 0.02s
+tests/test_module_30.py::test_case_30 PASSED
+  case 30: input={"id": 30, "value": 210} produced output 420 in 0.03s
+tests/test_module_31.py::test_case_31 PASSED
+  case 31: input={"id": 31, "value": 217} produced output 434 in 0.04s
+tests/test_module_32.py::test_case_32 PASSED
+  case 32: input={"id": 32, "value": 224} produced output 448 in 0.05s
+tests/test_module_33.py::test_case_33 PASSED
+  case 33: input={"id": 33, "value": 231} produced output 462 in 0.06s
+tests/test_module_34.py::test_case_34 PASSED
+  case 34: input={"id": 34, "value": 238} produced output 476 in 0.07s
+tests/test_module_35.py::test_case_35 PASSED
+  case 35: input={"id": 35, "value": 245} produced output 490 in 0.08s
+tests/test_module_36.py::test_case_36 PASSED
+  case 36: input={"id": 36, "value": 252} produced output 504 in 0.00s
+tests/test_module_37.py::test_case_37 FAILED
+tests/test_module_38.py::test_case_38 PASSED
+  case 38: input={"id": 38, "value": 266} produced output 532 in 0.02s
+tests/test_module_39.py::test_case_39 PASSED
+  case 39: input={"id": 39, "value": 273} produced output 546 in 0.03s
+tests/test_module_40.py::test_case_40 PASSED
+  case 40: input={"id": 40, "value": 280} produced output 560 in 0.04s
+tests/test_module_41.py::test_case_41 PASSED
+  case 41: input={"id": 41, "value": 287} produced output 574 in 0.05s
+tests/test_module_42.py::test_case_42 PASSED
+  case 42: input={"id": 42, "value": 294} produced output 588 in 0.06s
+tests/test_module_43.py::test_case_43 PASSED
+  case 43: input={"id": 43, "value": 301} produced output 602 in 0.07s
+tests/test_module_44.py::test_case_44 PASSED
+  case 44: input={"id": 44, "value": 308} produced output 616 in 0.08s
+tests/test_module_45.py::test_case_45 PASSED
+  case 45: input={"id": 45, "value": 315} produced output 630 in 0.00s
+tests/test_module_46.py::test_case_46 PASSED
+  case 46: input={"id": 46, "value": 322} produced output 644 in 0.01s
+tests/test_module_47.py::test_case_47 PASSED
+  case 47: input={"id": 47, "value": 329} produced output 658 in 0.02s
+tests/test_module_48.py::test_case_48 PASSED
+  case 48: input={"id": 48, "value": 336} produced output 672 in 0.03s
+tests/test_module_49.py::test_case_49 PASSED
+  case 49: input={"id": 49, "value": 343} produced output 686 in 0.04s
+tests/test_module_50.py::test_case_50 PASSED
+  case 50: input={"id": 50, "value": 350} produced output 700 in 0.05s
+tests/test_module_51.py::test_case_51 PASSED
+  case 51: input={"id": 51, "value": 357} produced output 714 in 0.06s
+tests/test_module_52.py::test_case_52 PASSED
+  case 52: input={"id": 52, "value": 364} produced output 728 in 0.07s
+tests/test_module_53.py::test_case_53 PASSED
+  case 53: input={"id": 53, "value": 371} produced output 742 in 0.08s
+tests/test_module_54.py::test_case_54 PASSED
+  case 54: input={"id": 54, "value": 378} produced output 756 in 0.00s
+tests/test_module_55.py::test_case_55 PASSED
+  case 55: input={"id": 55, "value": 385} produced output 770 in 0.01s
+tests/test_module_56.py::test_case_56 PASSED
+  case 56: input={"id": 56, "value": 392} produced output 784 in 0.02s
+tests/test_module_57.py::test_case_57 PASSED
+  case 57: input={"id": 57, "value": 399} produced output 798 in 0.03s
+tests/test_module_58.py::test_case_58 PASSED
+  case 58: input={"id": 58, "value": 406} produced output 812 in 0.04s
+tests/test_module_59.py::test_case_59 PASSED
+  case 59: input={"id": 59, "value": 413} produced output 826 in 0.05s
+tests/test_module_60.py::test_case_60 PASSED
+  case 60: input={"id": 60, "value": 420} produced output 840 in 0.06s
+tests/test_module_61.py::test_case_61 PASSED
+  case 61: input={"id": 61, "value": 427} produced output 854 in 0.07s
+tests/test_module_62.py::test_case_62 PASSED
+  case 62: input={"id": 62, "value": 434} produced output 868 in 0.08s
+tests/test_module_63.py::test_case_63 PASSED
+  case 63: input={"id": 63, "value": 441} produced output 882 in 0.00s
+tests/test_module_64.py::test_case_64 FAILED
+tests/test_module_65.py::test_case_65 PASSED
+  case 65: input={"id": 65, "value": 455} produced output 910 in 0.02s
+tests/test_module_66.py::test_case_66 PASSED
+  case 66: input={"id": 66, "value": 462} produced output 924 in 0.03s
+tests/test_module_67.py::test_case_67 PASSED
+  case 67: input={"id": 67, "value": 469} produced output 938 in 0.04s
+tests/test_module_68.py::test_case_68 PASSED
+  case 68: input={"id": 68, "value": 476} produced output 952 in 0.05s
+tests/test_module_69.py::test_case_69 PASSED
+  case 69: input={"id": 69, "value": 483} produced output 966 in 0.06s
+tests/test_module_70.py::test_case_70 PASSED
+  case 70: input={"id": 70, "value": 490} produced output 980 in 0.07s
+tests/test_module_71.py::test_case_71 PASSED
+  case 71: input={"id": 71, "value": 497} produced output 994 in 0.08s
+tests/test_module_72.py::test_case_72 PASSED
+  case 72: input={"id": 72, "value": 504} produced output 1008 in 0.00s
+tests/test_module_73.py::test_case_73 PASSED
+  case 73: input={"id": 73, "value": 511} produced output 1022 in 0.01s
+tests/test_module_74.py::test_case_74 PASSED
+  case 74: input={"id": 74, "value": 518} produced output 1036 in 0.02s
+tests/test_module_75.py::test_case_75 PASSED
+  case 75: input={"id": 75, "value": 525} produced output 1050 in 0.03s
+tests/test_module_76.py::test_case_76 PASSED
+  case 76: input={"id": 76, "value": 532} produced output 1064 in 0.04s
+tests/test_module_77.py::test_case_77 PASSED
+  case 77: input={"id": 77, "value": 539} produced output 1078 in 0.05s
+tests/test_module_78.py::test_case_78 PASSED
+  case 78: input={"id": 78, "value": 546} produced output 1092 in 0.06s
+tests/test_module_79.py::test_case_79 PASSED
+  case 79: input={"id": 79, "value": 553} produced output 1106 in 0.07s
+tests/test_module_80.py::test_case_80 PASSED
+  case 80: input={"id": 80, "value": 560} produced output 1120 in 0.08s
+
+=================================== FAILURES ===================================
+_______________________ test_case_37 _______________________
+    def test_case_37():
+        result = compute_tax(order_total=1200, region='EU')
+>       assert result == 252
+E       assert 240 == 252
+
+tests/test_module_37.py:14: AssertionError
+_______________________ test_case_64 _______________________
+    def test_case_64():
+        payload = build_invoice(customer_id=64)
+>       raise ValueError('invoice currency missing')
+E       ValueError: invoice currency missing
+
+tests/test_module_64.py:22: ValueError
+=========================== short test summary info ============================
+FAILED tests/test_module_37.py::test_case_37 - assert 240 == 252
+FAILED tests/test_module_64.py::test_case_64 - ValueError: invoice currency missing
+2 failed, 78 passed in 1.84s
