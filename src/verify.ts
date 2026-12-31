@@ -1,3 +1,6 @@
+import { createHash } from "node:crypto";
+import { existsSync, readFileSync } from "node:fs";
+import path from "node:path";
 import { evaluateClaims } from "./claims.js";
 import { armOf, summarize } from "./runner.js";
 import type { Arm, ClaimBlock, Environment, Results, RunResult, Task } from "./types.js";
@@ -81,6 +84,9 @@ export function verifyResults(input: unknown): string[] {
     } else if ((run.arm === "skill") !== run.withSkill) {
       problems.push(`run ${run.taskId}#${run.run} arm and withSkill disagree`);
     }
+    if (run.skillTriggered !== undefined && run.skillTriggered !== null && typeof run.skillTriggered !== "boolean") {
+      problems.push(`run ${run.taskId}#${run.run} skillTriggered is not a boolean or null`);
+    }
   }
   for (const task of r.tasks) {
     for (let run = 1; run <= (r.runs ?? 0); run++) {
@@ -152,6 +158,68 @@ export function verifyResults(input: unknown): string[] {
       }),
   );
   check("verdict", s.verdict === recomputed.verdict && s.verdictNote === recomputed.verdictNote);
+
+  // Trigger rate (new runs). Old results did not record it, so an all-unknown run has no block.
+  const trig = recomputed.triggers ?? null;
+  if (trig === null) {
+    check("triggers", (s.triggers ?? null) === null);
+  } else if (!s.triggers) {
+    problems.push("summary.triggers is missing (runs report skillTriggered)");
+  } else {
+    check(
+      "triggers",
+      s.triggers.skillRuns === trig.skillRuns &&
+        s.triggers.triggered === trig.triggered &&
+        s.triggers.notTriggered === trig.notTriggered &&
+        s.triggers.unknown === trig.unknown &&
+        numEq(s.triggers.rate, trig.rate),
+    );
+  }
+
+  // Prompt leak check (new runs). Old results have no promptLeak entries.
+  const leakEntries = (r.tasks as { id: string; promptLeak?: { terms: number; leaked: string[]; clean: boolean } }[]).filter((t) => t.promptLeak);
+  if (leakEntries.length > 0) {
+    for (const t of leakEntries) {
+      const l = t.promptLeak!;
+      if (l.clean !== (l.leaked.length === 0)) problems.push(`task ${t.id} promptLeak.clean disagrees with its leaked list`);
+    }
+    const checked = leakEntries.filter((t) => t.promptLeak!.terms > 0);
+    const leakedTasks = checked.filter((t) => t.promptLeak!.leaked.length > 0).map((t) => t.id);
+    const expectedLeak = { tasks: r.tasks.length, checked: checked.length, clean: leakedTasks.length === 0, leakedTasks };
+    const got = s.promptLeak;
+    if (!got) problems.push("summary.promptLeak is missing (tasks report promptLeak)");
+    else {
+      check(
+        "promptLeak",
+        got.tasks === expectedLeak.tasks &&
+          got.checked === expectedLeak.checked &&
+          got.clean === expectedLeak.clean &&
+          got.leakedTasks.length === expectedLeak.leakedTasks.length &&
+          got.leakedTasks.every((id, i) => id === expectedLeak.leakedTasks[i]),
+      );
+    }
+  } else {
+    check("promptLeak", (s.promptLeak ?? null) === null);
+  }
+
+  // Pre-registration: the manifest hash stored in the results must still match the manifest file.
+  const pre = r.preregistration;
+  if (pre) {
+    if (typeof pre.manifestSha256 !== "string" || pre.manifestSha256.length !== 64) problems.push("preregistration.manifestSha256 is missing or malformed");
+    if (typeof pre.manifestPath !== "string" || pre.manifestPath === "") problems.push("preregistration.manifestPath is missing");
+    if (typeof pre.hashedAt !== "string" || pre.hashedAt === "") problems.push("preregistration.hashedAt is missing");
+    if (typeof pre.manifestPath === "string" && pre.manifestPath !== "" && typeof pre.manifestSha256 === "string") {
+      const abs = path.resolve(pre.manifestPath);
+      if (!existsSync(abs)) {
+        problems.push(`preregistration manifest not found: ${pre.manifestPath}`);
+      } else {
+        const actual = createHash("sha256").update(readFileSync(abs)).digest("hex");
+        if (actual !== pre.manifestSha256) {
+          problems.push(`preregistration manifest hash mismatch for ${pre.manifestPath}: the manifest changed since the run (stored ${pre.manifestSha256.slice(0, 12)}, now ${actual.slice(0, 12)}); re-run to store a new hash`);
+        }
+      }
+    }
+  }
 
   // Recompute claim verdicts, when the results file has a claim block.
   const claim = r.claim as ClaimBlock | undefined;

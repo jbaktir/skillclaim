@@ -82,6 +82,8 @@ All three benchmark runs cost $0: they used local tools and a local model with n
 | rtk | Yes. Node 22+, GitHub to download rtk-oss v1.4.0 (SHA-256 checked, not vendored); opencode + local qwen4 only for the prompt-token task | No (uses the Apache-2.0 rtk-oss binary; no BUSL binary, no paid API) | $0; 0.5 min (30.3 s of runs, measured) | Command tasks: 9,378 raw bytes vs 1,240 rtk bytes over 6 commands; opencode prompt tokens 19,508 with plugin vs 19,832 without | Token/cost accounting and rtk-proxy need paid Claude Code/API sessions and the BUSL daemon | `node dist/cli.js benchmark rtk` |
 | graphify | Yes. Node 22+, python3 + `pip install graphifyy==0.9.139`; no model or key | No | $0; 0.1 min (4.5 s of runs, measured) | Graph build 7,270 bytes over 4 tasks; 0 model tokens; recall 4/4 vs grep 4/4 on our fixture | Published LOCOMO/ERPNext benchmarks need datasets not in the repo and a paid Kimi K2.6 judge | `node dist/cli.js benchmark graphify` |
 | ponytail | Yes. Node 22+, opencode 2.6.4, local qwen4 container, `VLLM_API_KEY` | No ($0 local model); published Opus numbers would need paid Claude Code | $0; 1.3 min (76.9 s of runs, measured) | 62,209 prompt + 2,430 output tokens with skill vs 62,247 + 1,924 placebo, over 6 runs | The exact published -53%/-45%/-26%/98% numbers need Opus 5.5, Claude Code and 39 tasks x 5 runs on a paid API | `VLLM_API_KEY=<key> node dist/cli.js benchmark ponytail` |
+| dcp | Yes. Node 22+, opencode 2.6.4, local qwen4 container, `VLLM_API_KEY`; network to npm for pinned `@tarquinen/opencode-dcp@3.2.2` | No ($0 local model) | $0; 2.4 min (143.9 s of runs, measured) | Skill arm 116,409 prompt + 1,724 output tokens vs none 52,468 + 493 and placebo 87,164 + 1,508 | Compress tool and long-session token savings need 50k-100k token contexts | `VLLM_API_KEY=<key> node dist/cli.js benchmark dcp` |
+| serena | Yes. Node 22+, uv, `serena-agent` from pinned commit (GPL, installed with uv, not vendored), opencode 2.6.4, local qwen4, `VLLM_API_KEY`, python3 + pytest | No ($0 local model) | $0; 4.9 min (292.0 s of runs, measured) | Skill arm 354,128 prompt + 8,446 output tokens vs none 131,462 + 3,705 and placebo 150,323 + 4,313 | JetBrains backend features need the paid JetBrains plugin and IDE | `VLLM_API_KEY=<key> node dist/cli.js benchmark serena` |
 
 ## RTK (rtk-ai/rtk @ `33b7d8bbf049665a2092c3b2817087635f9ebe6f`)
 Claims read 2026-12-31 from the pinned README. Tool benchmark: rtk-oss v1.4.0 binary, downloaded by the agent from the pinned GitHub release and SHA-256 checked (not vendored; the BUSL rtk/rtk-proxy binaries are never downloaded). 9 tasks × 1 run/arm, seed 42.
@@ -138,9 +140,42 @@ Claims read 2026-12-31 from the pinned README, SKILL.md and benchmark results. o
 
 Own numbers: skill 62,209 prompt + 2,430 output tokens in 26.4 s; placebo 62,247 + 1,924 in 24.5 s; none 64,385 + 2,548 in 25.9 s. Lines of code added were not recorded in the results JSON (fixture files are small; skill and placebo both edited src/text.js and tests/text.test.js). Run totals: 6 runs, 2 pairs; verdict "no clear pass-rate difference"; cost $0.
 
+## Dynamic Context Pruning (Tarquinen/opencode-dynamic-context-pruning @ `4ceee97d8ad7dc1b776f13128a9e9a5fdd8d0d0a`)
+Claims read 2026-12-31 from the pinned README. Tool benchmark: opencode 2.6.4 + local qwen4 through a logging HTTP proxy. Skill arm installs npm `@tarquinen/opencode-dcp@3.2.2` (the pinned commit) into an isolated HOME; the AGPL package is not vendored. 3 tasks × 1 run/arm, seed 42.
+
+| Claim | Verdict | Measured |
+| --- | --- | --- |
+| "Identifies repeated tool calls (same tool, same arguments) and keeps only the most recent output." | not supported | last request kept 2 copies of the read output in the none arm, 3-4 in the skill/placebo runs; no dedup seen |
+| "DCP replaces pruned content with placeholders before sending requests to your LLM." | not supported | 0 DCP placeholders in every captured request |
+| "Prunes inputs from errored tool calls after a configurable number of turns. Error messages are preserved" | not supported | failed call input still present after 4 more reads in every arm; error message present |
+| "Your session history is never modified" | supported | stored session in opencode.db kept originals, 0 placeholders (trivial: nothing was pruned) |
+| "Automatically reduces token usage in OpenCode by managing conversation context." | untestable | compression needs 50k/100k token thresholds; local context is 16k |
+
+Why the first three failed: at the pinned commit v3.2.2, `lib/v2/index.ts` calls `const { data: agent } = await ctx.agent.get(...)`, which OpenCode V2 does not return; open upstream PR #709 describes the V2 context hook failing on every model request. The plugin loads (opencode log shows it), but pruning never reaches the request. Run totals: 9 runs, 3 pairs; skill 1/3, placebo 1/3 (history), none 1/3; trigger rate 3/3 skill runs (plugin loaded); prompt leak check 3/3 clean.
+
+## Serena (oraios/serena @ `8fbaa08f2eb668316f7e9261fb595fe8f255561e`)
+Claims read 2026-12-31 from the pinned README. Tool benchmark: opencode 2.6.4 + local qwen4; skill arm adds Serena as an MCP server (stdio, `--context opencode --project-from-cwd --agent-interface tools`); placebo/none use grep/read/edit. GPL-3.0-or-later app installed with uv at the pinned commit, not vendored. LSP mode only. 3 tasks × 1 run/arm, seed 42.
+
+| Claim | Verdict | Measured |
+| --- | --- | --- |
+| "operating at the symbol level" (symbol lookup) | supported | Serena tool called and answer named src/cart.py line 1; grep/edit arms answered too but without the tool |
+| "rename \| yes (only symbols)" | not supported in the stored run | skill rename run exited 1 after 137 s; an earlier manual run renamed calc_tax -> compute_tax in src/cart.py and src/api.py, pytest passed, in 61 s |
+| "much more token-efficient than typical alternatives" | not supported | over tasks 01-02: 274,128 prompt + 5,213 output tokens with Serena vs 81,825 + 2,426 for none (skill uses 2.7x more prompt tokens; MCP tool definitions and extra model steps) |
+| "support for over 40 programming languages" | supported | 69 entries counted in the pinned language list (weak count, no language servers run) |
+| JetBrains debugging, move, inline, propagate deletions | untestable | JetBrains backend only (paid plugin, IDE); this benchmark uses the free LSP backend |
+
+Run totals: 9 runs, 3 pairs; skill 2/3, placebo 0/3, none 0/3; skill vs placebo 66.7%; trigger rate 3/3 skill runs; prompt leak check 3/3 clean.
+
+## Trigger rate, prompt leak, pre-registration, ledger (new runs only)
+
+- Trigger rate: dcp 3/3 (plugin loaded), serena 3/3 (a Serena tool was called). The six results files from before 2026-12-31 have no trigger field, so their trigger rate is unknown, not zero. LIMITS.md says this.
+- Prompt leak check: new tasks list answer terms; both new runs checked 3/3 prompts and found 0 leaks.
+- Pre-registration: dcp and serena results store the manifest SHA-256 in `preregistration`; verify fails if the manifest changed after the run. Old results have no hash.
+- Ledger: `docs/CLAIMS.md` (45 claims) is generated from results/*.json by `scripts/claims-ledger.mjs`; a test and the gate fail on drift.
+
 ## What is still needed
 
 1. **More runs and tasks** for tighter intervals, especially superpowers (2 pairs now) and caveman (1 run/arm).
 2. **A stronger superpowers sample** with another model or agent, to check if auto-triggering and TDD hold beyond one local model.
 3. **Paid/proxy-only caveman claims** (Blocks, trim-2, session cost, "Answer concisely." baseline): test them on a machine with the caveman CLI and a paid API, or mark them out of scope for good.
-4. **Add more skills**, one folder each, with the same claim-quote-test discipline and a placebo arm (done for rtk, graphify, ponytail; each needs more runs before its own numbers carry weight).
+4. **More runs for the new tool skills** (rtk, graphify, ponytail, dcp, serena). More runs are needed especially for Serena rename (the stored skill run crashed on a model loop) and for DCP on an opencode version without the V2 context-hook bug.

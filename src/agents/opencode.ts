@@ -144,11 +144,24 @@ export function opencodeAdapter(opts: OpencodeOptions): AgentAdapter {
         let sawUsage = false;
         let sawCost = false;
         const errors: string[] = [];
+        let skillTriggered = false;
+        const skillName = req.skillName;
         for (const ev of events) {
           if (ev.type === "error" && ev.error) {
             errors.push(ev.error.message ?? ev.error.type ?? "opencode error");
           }
           const part = ev.part;
+          if (part?.type === "tool") {
+            const input = JSON.stringify(part.state?.input ?? {});
+            const tool = String(part.tool ?? "");
+            if (
+              (tool === "skill" && (input.includes(skillName) || input === "{}")) ||
+              input.includes(`.claude/skills/${skillName}`) ||
+              input.includes(`/skills/${skillName}/`)
+            ) {
+              skillTriggered = true;
+            }
+          }
           if (part?.tokens && typeof part.tokens === "object") {
             const t = part.tokens;
             const input = (t.input ?? 0) + (t.cache?.read ?? 0) + (t.cache?.write ?? 0);
@@ -176,6 +189,7 @@ export function opencodeAdapter(opts: OpencodeOptions): AgentAdapter {
           tokensIn: sawUsage ? tokensIn : null,
           tokensOut: sawUsage ? tokensOut : null,
           costUsd: sawUsage || sawCost ? costUsd : null,
+          skillTriggered,
           error,
         };
       } catch (err) {

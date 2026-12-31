@@ -1,0 +1,621 @@
+{
+  "tool": "skillclaim",
+  "schema": 2,
+  "version": "0.2.0",
+  "generatedAt": "2026-12-31T21:11:44.029Z",
+  "environment": {
+    "date": "2026-12-31T21:11:44.029Z",
+    "node": "v22.23.2",
+    "platform": "linux",
+    "release": "7.0.0-56-generic",
+    "arch": "x64",
+    "machine": "ubuntu",
+    "cpuModel": "AMD Ryzen 9 3900X 12-Core Processor",
+    "agent": {
+      "name": "command",
+      "version": "command: node /home/joe/PROJECTS/skillclaim/benchmarks/serena/agent.mjs"
+    },
+    "model": null,
+    "temperature": null,
+    "seed": 42,
+    "runs": 1,
+    "arms": [
+      "skill",
+      "placebo",
+      "none"
+    ],
+    "promptMode": "none",
+    "skillLayout": "none",
+    "skill": {
+      "name": "serena",
+      "sha256": "47f4105dd3c6a9eb84896bb50fb0d51189c27e2c3cb6e0ea0ff2e3c1916a3c00",
+      "sourceRepo": "https://github.com/oraios/serena",
+      "sourceCommit": "8fbaa08f2eb668316f7e9261fb595fe8f255561e",
+      "license": "GPL-3.0-or-later (Serena app; SolidLSP MIT); not vendored"
+    }
+  },
+  "skill": {
+    "name": "serena",
+    "dir": "/home/joe/PROJECTS/skillclaim/.skillclaim-cache/serena"
+  },
+  "repo": "/home/joe/PROJECTS/skillclaim/benchmarks/serena/repo",
+  "tasksDir": "/home/joe/PROJECTS/skillclaim/benchmarks/serena/tasks",
+  "agent": "command",
+  "runs": 1,
+  "seed": 42,
+  "tasks": [
+    {
+      "id": "01-symbol-lookup",
+      "promptSha256": "eb7575fc2214258c11cdf49ad2d3942defc909e615063a2db279cc96c0aa3c12",
+      "promptLeak": {
+        "terms": 2,
+        "leaked": [],
+        "clean": true
+      }
+    },
+    {
+      "id": "02-rename",
+      "promptSha256": "036768ccc0d35cb9a8c2ea00548e26f364bed1d26359be4783b5aabe77e8d43c",
+      "promptLeak": {
+        "terms": 3,
+        "leaked": [],
+        "clean": true
+      }
+    },
+    {
+      "id": "03-languages",
+      "promptSha256": "b3a3f75de39f71b1223a775ef3f75bf2c8b0764af819321c34383906e427aae1",
+      "promptLeak": {
+        "terms": 2,
+        "leaked": [],
+        "clean": true
+      }
+    }
+  ],
+  "runsData": [
+    {
+      "taskId": "01-symbol-lookup",
+      "run": 1,
+      "arm": "none",
+      "withSkill": false,
+      "order": 1,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 15758,
+      "tokensIn": 34149,
+      "tokensOut": 952,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "error": "check exited with code 1: check failed: Serena symbol lookup tool was not used"
+    },
+    {
+      "taskId": "01-symbol-lookup",
+      "run": 1,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 2,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 45483,
+      "tokensIn": 92150,
+      "tokensOut": 1405,
+      "costUsd": 0,
+      "skillTriggered": true
+    },
+    {
+      "taskId": "01-symbol-lookup",
+      "run": 1,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 3,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 21905,
+      "tokensIn": 52799,
+      "tokensOut": 1207,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "error": "check exited with code 1: check failed: Serena symbol lookup tool was not used"
+    },
+    {
+      "taskId": "02-rename",
+      "run": 1,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 4,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 1,
+      "timedOut": false,
+      "durationMs": 136920,
+      "tokensIn": 261978,
+      "tokensOut": 7041,
+      "costUsd": 0,
+      "skillTriggered": true,
+      "error": "agent exited with code 1"
+    },
+    {
+      "taskId": "02-rename",
+      "run": 1,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 5,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 35540,
+      "tokensIn": 97524,
+      "tokensOut": 3106,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "error": "check exited with code 1: check failed: Serena rename tool was not used"
+    },
+    {
+      "taskId": "02-rename",
+      "run": 1,
+      "arm": "none",
+      "withSkill": false,
+      "order": 6,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 36237,
+      "tokensIn": 97313,
+      "tokensOut": 2753,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "error": "check exited with code 1: check failed: Serena rename tool was not used"
+    },
+    {
+      "taskId": "03-languages",
+      "run": 1,
+      "arm": "none",
+      "withSkill": false,
+      "order": 7,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 53,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "error": "check exited with code 1: check failed: documented language count 0 is below 40 (docFound=true)"
+    },
+    {
+      "taskId": "03-languages",
+      "run": 1,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 8,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 53,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "error": "check exited with code 1: check failed: documented language count 0 is below 40 (docFound=true)"
+    },
+    {
+      "taskId": "03-languages",
+      "run": 1,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 9,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 69,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "skillTriggered": true
+    }
+  ],
+  "summary": {
+    "pairs": 3,
+    "passes": {
+      "withSkill": 2,
+      "withoutSkill": 0
+    },
+    "passRate": {
+      "withSkill": 0.6666666666666666,
+      "withoutSkill": 0,
+      "diff": 0.6666666666666666,
+      "ci95": [
+        -0.05856874558467473,
+        0.9385080552796037
+      ]
+    },
+    "metrics": {
+      "durationMs": {
+        "pairs": 3,
+        "withMean": 60824,
+        "withoutMean": 17349.333333333332,
+        "diff": 43474.666666666664,
+        "ci95": [
+          16,
+          100683
+        ]
+      },
+      "tokensIn": {
+        "pairs": 3,
+        "withMean": 118042.66666666667,
+        "withoutMean": 43820.666666666664,
+        "diff": 74222,
+        "ci95": [
+          0,
+          164665
+        ]
+      },
+      "tokensOut": {
+        "pairs": 3,
+        "withMean": 2815.3333333333335,
+        "withoutMean": 1235,
+        "diff": 1580.3333333333333,
+        "ci95": [
+          0,
+          4288
+        ]
+      },
+      "costUsd": {
+        "pairs": 3,
+        "withMean": 0,
+        "withoutMean": 0,
+        "diff": 0,
+        "ci95": [
+          0,
+          0
+        ]
+      }
+    },
+    "placebo": {
+      "pairs": 3,
+      "passes": 0,
+      "passRate": 0,
+      "skillVsPlacebo": {
+        "pairs": 3,
+        "aPass": 2,
+        "bPass": 0,
+        "passRateA": 0.6666666666666666,
+        "passRateB": 0,
+        "diff": 0.6666666666666666,
+        "ci95": [
+          -0.05856874558467473,
+          0.9385080552796037
+        ]
+      },
+      "metrics": {
+        "durationMs": {
+          "pairs": 3,
+          "withMean": 60824,
+          "withoutMean": 19166,
+          "diff": 41658,
+          "ci95": [
+            16,
+            101380
+          ]
+        },
+        "tokensIn": {
+          "pairs": 3,
+          "withMean": 118042.66666666667,
+          "withoutMean": 50107.666666666664,
+          "diff": 67935,
+          "ci95": [
+            0,
+            164454
+          ]
+        },
+        "tokensOut": {
+          "pairs": 3,
+          "withMean": 2815.3333333333335,
+          "withoutMean": 1437.6666666666667,
+          "diff": 1377.6666666666667,
+          "ci95": [
+            0,
+            3935
+          ]
+        },
+        "costUsd": {
+          "pairs": 3,
+          "withMean": 0,
+          "withoutMean": 0,
+          "diff": 0,
+          "ci95": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "triggers": {
+      "skillRuns": 3,
+      "triggered": 3,
+      "notTriggered": 0,
+      "unknown": 0,
+      "rate": 1
+    },
+    "perTask": [
+      {
+        "taskId": "01-symbol-lookup",
+        "pairs": 1,
+        "withPass": 1,
+        "withoutPass": 0,
+        "passRateWith": 1,
+        "passRateWithout": 0,
+        "diff": 1,
+        "ci95": [
+          -0.12210872068194178,
+          1
+        ],
+        "durationMs": {
+          "pairs": 1,
+          "withMean": 45483,
+          "withoutMean": 15758,
+          "diff": 29725,
+          "ci95": [
+            29725,
+            29725
+          ]
+        },
+        "placeboPairs": 1,
+        "placeboPass": 0,
+        "passRatePlacebo": 0,
+        "skillVsPlacebo": {
+          "pairs": 1,
+          "aPass": 1,
+          "bPass": 0,
+          "passRateA": 1,
+          "passRateB": 0,
+          "diff": 1,
+          "ci95": [
+            -0.12210872068194178,
+            1
+          ]
+        }
+      },
+      {
+        "taskId": "02-rename",
+        "pairs": 1,
+        "withPass": 0,
+        "withoutPass": 0,
+        "passRateWith": 0,
+        "passRateWithout": 0,
+        "diff": 0,
+        "ci95": [
+          -0.7934506856227626,
+          0.7934506856227626
+        ],
+        "durationMs": {
+          "pairs": 1,
+          "withMean": 136920,
+          "withoutMean": 36237,
+          "diff": 100683,
+          "ci95": [
+            100683,
+            100683
+          ]
+        },
+        "placeboPairs": 1,
+        "placeboPass": 0,
+        "passRatePlacebo": 0,
+        "skillVsPlacebo": {
+          "pairs": 1,
+          "aPass": 0,
+          "bPass": 0,
+          "passRateA": 0,
+          "passRateB": 0,
+          "diff": 0,
+          "ci95": [
+            -0.7934506856227626,
+            0.7934506856227626
+          ]
+        }
+      },
+      {
+        "taskId": "03-languages",
+        "pairs": 1,
+        "withPass": 1,
+        "withoutPass": 0,
+        "passRateWith": 1,
+        "passRateWithout": 0,
+        "diff": 1,
+        "ci95": [
+          -0.12210872068194178,
+          1
+        ],
+        "durationMs": {
+          "pairs": 1,
+          "withMean": 69,
+          "withoutMean": 53,
+          "diff": 16,
+          "ci95": [
+            16,
+            16
+          ]
+        },
+        "placeboPairs": 1,
+        "placeboPass": 0,
+        "passRatePlacebo": 0,
+        "skillVsPlacebo": {
+          "pairs": 1,
+          "aPass": 1,
+          "bPass": 0,
+          "passRateA": 1,
+          "passRateB": 0,
+          "diff": 1,
+          "ci95": [
+            -0.12210872068194178,
+            1
+          ]
+        }
+      }
+    ],
+    "verdict": "no clear pass-rate difference",
+    "verdictNote": "The 95% interval for the pass-rate difference includes zero.",
+    "promptLeak": {
+      "tasks": 3,
+      "checked": 3,
+      "clean": true,
+      "leakedTasks": []
+    }
+  },
+  "preregistration": {
+    "manifestSha256": "db5cc83dd2860cd8a6f1b9d4a4d4f19330df8ce5fed3ff5e8ce1ba3c4dbbed30",
+    "manifestPath": "benchmarks/serena/manifest.json",
+    "hashedAt": "2026-12-31T21:06:51.354Z"
+  },
+  "claim": {
+    "skill": "serena",
+    "sourceCommit": "8fbaa08f2eb668316f7e9261fb595fe8f255561e",
+    "claims": [
+      {
+        "id": "serena-symbol-lookup",
+        "quote": "semantic code retrieval, editing, refactoring and debugging tools that are akin to an IDE's capabilities, operating at the symbol level and exploiting relational structure",
+        "source": "https://github.com/oraios/serena/blob/8fbaa08f2eb668316f7e9261fb595fe8f255561e/README.md (lines 17-18)",
+        "dateRead": "2026-12-31",
+        "testable": true,
+        "test": {
+          "metric": "passRateDiff",
+          "op": ">=",
+          "expected": 1,
+          "tolerance": 0,
+          "tasks": [
+            "01-symbol-lookup"
+          ]
+        }
+      },
+      {
+        "id": "serena-rename",
+        "quote": "rename                                    | yes (only symbols)",
+        "source": "https://github.com/oraios/serena/blob/8fbaa08f2eb668316f7e9261fb595fe8f255561e/README.md (line 161, capability table)",
+        "dateRead": "2026-12-31",
+        "testable": true,
+        "test": {
+          "metric": "passRateDiff",
+          "op": ">=",
+          "expected": 1,
+          "tolerance": 0,
+          "tasks": [
+            "02-rename"
+          ]
+        }
+      },
+      {
+        "id": "serena-token-efficient",
+        "quote": "Serena's symbolic editing tools are less error-prone and much more token-efficient than typical alternatives.",
+        "source": "https://github.com/oraios/serena/blob/8fbaa08f2eb668316f7e9261fb595fe8f255561e/README.md (line 168)",
+        "dateRead": "2026-12-31",
+        "testable": true,
+        "test": {
+          "metric": "tokensInReductionPct",
+          "op": ">",
+          "expected": 0,
+          "tolerance": 0,
+          "baseline": "none"
+        }
+      },
+      {
+        "id": "serena-40-languages",
+        "quote": "we provide **support for over 40 programming languages**",
+        "source": "https://github.com/oraios/serena/blob/8fbaa08f2eb668316f7e9261fb595fe8f255561e/README.md (line 111)",
+        "dateRead": "2026-12-31",
+        "testable": true,
+        "test": {
+          "metric": "passRateDiff",
+          "op": ">=",
+          "expected": 1,
+          "tolerance": 0,
+          "tasks": [
+            "03-languages"
+          ]
+        }
+      },
+      {
+        "id": "serena-jetbrains",
+        "quote": "Exclusive to the JetBrains plugin, Serena supports a highly general debugging tool, which allows an agent to set breakpoints, inspect variables, evaluate expressions and control execution flow through a persistent REPL-style interface.",
+        "source": "https://github.com/oraios/serena/blob/8fbaa08f2eb668316f7e9261fb595fe8f255561e/README.md (lines 179-181) and capability table",
+        "dateRead": "2026-12-31",
+        "testable": false,
+        "reason": "JetBrains backend only (paid plugin and IDE). This benchmark runs the free language-server (LSP) backend on the command line; move, inline, propagate deletions and interactive debugging are JetBrains features and stay untestable here."
+      }
+    ],
+    "verdicts": [
+      {
+        "id": "serena-symbol-lookup",
+        "quote": "semantic code retrieval, editing, refactoring and debugging tools that are akin to an IDE's capabilities, operating at the symbol level and exploiting relational structure",
+        "source": "https://github.com/oraios/serena/blob/8fbaa08f2eb668316f7e9261fb595fe8f255561e/README.md (lines 17-18)",
+        "dateRead": "2026-12-31",
+        "verdict": "supported",
+        "metric": "passRateDiff",
+        "op": ">=",
+        "expected": 1,
+        "tolerance": 0,
+        "observed": 1,
+        "pairs": 3
+      },
+      {
+        "id": "serena-rename",
+        "quote": "rename                                    | yes (only symbols)",
+        "source": "https://github.com/oraios/serena/blob/8fbaa08f2eb668316f7e9261fb595fe8f255561e/README.md (line 161, capability table)",
+        "dateRead": "2026-12-31",
+        "verdict": "not_supported",
+        "metric": "passRateDiff",
+        "op": ">=",
+        "expected": 1,
+        "tolerance": 0,
+        "observed": 0,
+        "pairs": 3,
+        "reason": "Measured 0 compared with expected >= 1 (tolerance 0)."
+      },
+      {
+        "id": "serena-token-efficient",
+        "quote": "Serena's symbolic editing tools are less error-prone and much more token-efficient than typical alternatives.",
+        "source": "https://github.com/oraios/serena/blob/8fbaa08f2eb668316f7e9261fb595fe8f255561e/README.md (line 168)",
+        "dateRead": "2026-12-31",
+        "verdict": "not_supported",
+        "metric": "tokensInReductionPct",
+        "op": ">",
+        "expected": 0,
+        "tolerance": 0,
+        "observed": -169.38,
+        "pairs": 3,
+        "reason": "Measured -169.38 compared with expected > 0 (tolerance 0)."
+      },
+      {
+        "id": "serena-40-languages",
+        "quote": "we provide **support for over 40 programming languages**",
+        "source": "https://github.com/oraios/serena/blob/8fbaa08f2eb668316f7e9261fb595fe8f255561e/README.md (line 111)",
+        "dateRead": "2026-12-31",
+        "verdict": "supported",
+        "metric": "passRateDiff",
+        "op": ">=",
+        "expected": 1,
+        "tolerance": 0,
+        "observed": 1,
+        "pairs": 3
+      },
+      {
+        "id": "serena-jetbrains",
+        "quote": "Exclusive to the JetBrains plugin, Serena supports a highly general debugging tool, which allows an agent to set breakpoints, inspect variables, evaluate expressions and control execution flow through a persistent REPL-style interface.",
+        "source": "https://github.com/oraios/serena/blob/8fbaa08f2eb668316f7e9261fb595fe8f255561e/README.md (lines 179-181) and capability table",
+        "dateRead": "2026-12-31",
+        "verdict": "untestable",
+        "reason": "JetBrains backend only (paid plugin and IDE). This benchmark runs the free language-server (LSP) backend on the command line; move, inline, propagate deletions and interactive debugging are JetBrains features and stay untestable here."
+      }
+    ]
+  }
+}

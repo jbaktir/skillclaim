@@ -1,0 +1,7 @@
+{
+  "check": "node {taskDir}/../../check.mjs languages",
+  "leakTerms": [
+    "69",
+    "67"
+  ]
+}

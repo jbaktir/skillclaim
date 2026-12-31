@@ -136,7 +136,15 @@ export interface BenchmarkOptions {
 /** Run one benchmark: fetch the pinned skill, run the tasks, evaluate claims, write results. */
 export async function runBenchmark(opts: BenchmarkOptions): Promise<{ results: Results; jsonPath: string; mdPath: string }> {
   const benchmarksDir = path.resolve(opts.benchmarksDir);
-  const manifest = await loadManifest(benchmarksDir, opts.name);
+  const manifestFile = path.join(benchmarksDir, opts.name, "manifest.json");
+  const manifestText = await readFile(manifestFile, "utf8");
+  const manifest = JSON.parse(manifestText) as BenchmarkManifest;
+  const relManifest = path.relative(process.cwd(), manifestFile);
+  const preregistration = {
+    manifestSha256: sha256(Buffer.from(manifestText, "utf8")),
+    manifestPath: relManifest.startsWith("..") ? manifestFile : relManifest,
+    hashedAt: new Date().toISOString(),
+  };
   if (!manifest.run) {
     throw new Error(`Benchmark "${opts.name}" has no run block: its claims are untestable with free local resources right now. See benchmarks/${opts.name}/manifest.json and results/summary.md.`);
   }
@@ -184,6 +192,7 @@ export async function runBenchmark(opts: BenchmarkOptions): Promise<{ results: R
     skillLayout: cfg.skillLayout,
     skillSource: { repo: entry.url, commit: entry.commit, license: entry.license },
     claim: { skill: opts.name, sourceCommit: entry.commit, claims: manifest.claims },
+    preregistration,
   });
 
   await mkdir(opts.outDir, { recursive: true });
@@ -214,6 +223,9 @@ export function renderSummaryMarkdown(results: Results, manifest?: BenchmarkMani
   lines.push(`- Node: ${e.node}, machine: ${e.machine}, ${e.platform} ${e.release} ${e.arch}, CPU: ${e.cpuModel}`);
   lines.push(`- Design: ${e.runs} run(s) per arm per task, arms: ${(e.arms ?? ["skill", "none"]).join(", ")}, seed ${e.seed}, ${results.tasks.length} task(s), ${s.pairs} pairs`);
   if (manifest) lines.push(`- Reproduce: \`${manifest.reproduce}\``);
+  if (s.triggers) lines.push(`- Trigger rate (skill arm): ${(s.triggers.rate === null ? "n/a" : pct(s.triggers.rate))} (${s.triggers.triggered}/${s.triggers.skillRuns} triggered, ${s.triggers.unknown} unknown)`);
+  if (s.promptLeak) lines.push(`- Prompt leak check: ${s.promptLeak.checked}/${s.promptLeak.tasks} task prompts checked against answer terms, ${s.promptLeak.clean ? "clean" : `leaks in ${s.promptLeak.leakedTasks.join(", ")}`}`);
+  if (results.preregistration) lines.push(`- Pre-registration: manifest sha256 \`${results.preregistration.manifestSha256}\` (${results.preregistration.manifestPath})`);
   lines.push("");
   lines.push("## Pass rate");
   lines.push("");

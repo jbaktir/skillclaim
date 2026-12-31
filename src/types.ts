@@ -2,6 +2,8 @@ export interface Task {
   id: string;
   dir: string;
   prompt: string;
+  /** Answer terms that must not appear in the prompt (leak check). */
+  leakTerms?: string[];
   /** Shell command to run inside the workspace copy. Exit 0 = pass. */
   check: string;
 }
@@ -22,6 +24,8 @@ export interface AgentResponse {
   tokensOut: number | null;
   costUsd: number | null;
   error?: string;
+  /** Did the agent load the skill (or turn on the tool)? null = not known. */
+  skillTriggered?: boolean | null;
 }
 
 export interface AgentAdapter {
@@ -54,6 +58,29 @@ export interface RunResult {
   tokensOut: number | null;
   costUsd: number | null;
   error?: string;
+  /** Did the agent actually load the skill in this run? null = unknown. */
+  skillTriggered?: boolean | null;
+}
+
+export interface TriggerSummary {
+  skillRuns: number;
+  triggered: number;
+  notTriggered: number;
+  unknown: number;
+  rate: number | null;
+}
+
+export interface PromptLeakSummary {
+  tasks: number;
+  checked: number;
+  clean: boolean;
+  leakedTasks: string[];
+}
+
+export interface PromptLeakCheck {
+  terms: number;
+  leaked: string[];
+  clean: boolean;
 }
 
 export interface PairStats {
@@ -120,6 +147,10 @@ export interface Summary {
   };
   /** Placebo control: an empty skill folder run through the same harness and tasks. */
   placebo: PlaceboSummary | null;
+  /** Trigger rate over the skill arm (new runs; null when no run reported it). */
+  triggers?: TriggerSummary | null;
+  /** Prompt leak check over the task prompts (new runs; null when not recorded). */
+  promptLeak?: PromptLeakSummary | null;
   perTask: TaskSummary[];
   verdict: "helped" | "hurt" | "no clear pass-rate difference";
   verdictNote: string;
@@ -238,8 +269,10 @@ export interface Results {
   agent: string;
   runs: number;
   seed: number;
-  tasks: { id: string }[];
+  tasks: { id: string; promptSha256?: string; promptLeak?: PromptLeakCheck }[];
   runsData: RunResult[];
   summary: Summary;
   claim?: ClaimBlock;
+  /** Pre-registration: hash of the manifest before the run (new runs only). */
+  preregistration?: { manifestSha256: string; manifestPath: string; hashedAt: string };
 }

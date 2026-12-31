@@ -1,0 +1,6 @@
+{
+  "check": "node {taskDir}/../../check.mjs history",
+  "leakTerms": [
+    "4567"
+  ]
+}

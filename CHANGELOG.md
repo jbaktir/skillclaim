@@ -7,6 +7,12 @@ All notable changes to skillclaim are listed here. The format follows
 
 ### Added
 
+- Two more benchmarks with pinned SHAs, 3 arms, JSON + Markdown + HTML results and verify:
+  - `dcp` (Tarquinen/opencode-dynamic-context-pruning, AGPL-3.0, not vendored): opencode 2.6.4 + local qwen4 through a logging proxy; deduplication, 4-turn error-input purge, placeholders and stored-session diff.
+  - `serena` (oraios/serena, GPL-3.0 app / MIT SolidLSP, not vendored): MCP in opencode; symbol lookup, cross-file rename, token/files comparison with grep/edit, documented language count.
+- Trigger rate per skill run (`skillTriggered`), recorded prompt leak check (`leakTerms`, `summary.promptLeak`) and `summary.triggers`; old results have no trigger data (unknown).
+- Pre-registration: manifest SHA-256 stored in new results; verify fails when the manifest changes after the run.
+- `docs/CLAIMS.md` public claim ledger generated from results files by `scripts/claims-ledger.mjs`, checked by a test and the gate.
 - Three tool/plugin benchmarks with the same 3 arms (skill, placebo, none), pinned SHAs in `benchmarks/lock.json`, JSON + Markdown + HTML results and verify support:
   - `rtk` (rtk-ai/rtk, Apache-2.0 `rtk-oss` v1.4.0 downloaded and SHA-256 checked, not vendored): 6 raw vs rtk command tasks plus max-cut, latency and an opencode plugin prompt-token task.
   - `graphify` (Graphify-Labs/graphify, graphifyy 0.9.139): byte-identical rebuild, no-key build with 0 LLM tokens, edge tags, small-fixture recall vs grep.

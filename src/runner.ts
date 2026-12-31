@@ -56,6 +56,8 @@ export interface RunOptions {
   skillSource?: SkillSource;
   /** Claims to evaluate against the run; verdicts are stored in the results file. */
   claim?: ClaimOptions;
+  /** Pre-registration hash of the manifest, recorded in results (new runs only). */
+  preregistration?: { manifestSha256: string; manifestPath: string; hashedAt: string };
 }
 
 export function buildEnvironment(input: {
@@ -278,6 +280,22 @@ export function summarize(tasks: Task[], runsData: RunResult[], seed: number): S
     };
   });
 
+  // Trigger rate over the skill arm, for runs that report it.
+  let triggers: Summary["triggers"] = undefined;
+  const skillRuns = runsData.filter((r) => armOf(r) === "skill");
+  if (skillRuns.some((r) => typeof r.skillTriggered === "boolean")) {
+    const known = skillRuns.filter((r) => typeof r.skillTriggered === "boolean");
+    const triggered = known.filter((r) => r.skillTriggered === true).length;
+    const notTriggered = known.filter((r) => r.skillTriggered === false).length;
+    triggers = {
+      skillRuns: skillRuns.length,
+      triggered,
+      notTriggered,
+      unknown: skillRuns.length - known.length,
+      rate: known.length > 0 ? triggered / known.length : null,
+    };
+  }
+
   const metrics = {
     durationMs: alignedMetric(triples, "skill", "none", (r) => r.durationMs, seed),
     tokensIn: alignedMetric(triples, "skill", "none", (r) => r.tokensIn, seed),
@@ -310,6 +328,7 @@ export function summarize(tasks: Task[], runsData: RunResult[], seed: number): S
     },
     metrics,
     placebo,
+    ...(triggers !== undefined ? { triggers } : {}),
     perTask,
     verdict,
     verdictNote,
@@ -412,6 +431,7 @@ export async function runSuite(opts: RunOptions): Promise<Results> {
             };
           }
           const durationMs = Date.now() - started;
+          const skillTriggered = agentResult.skillTriggered ?? null;
 
           const checkCmd = expandCheck(task.check, task.dir, workdir);
           const check = await runProcess(checkCmd, [], {
@@ -447,6 +467,7 @@ export async function runSuite(opts: RunOptions): Promise<Results> {
             tokensIn: agentResult.tokensIn,
             tokensOut: agentResult.tokensOut,
             costUsd: agentResult.costUsd,
+            skillTriggered,
             ...(error ? { error } : {}),
           };
           runsData.push(result);
@@ -463,6 +484,25 @@ export async function runSuite(opts: RunOptions): Promise<Results> {
   }
 
   const summary = summarize(tasks, runsData, opts.seed);
+  // Prompt leak check: answer terms must not appear in the task prompt.
+  const taskRecords = tasks.map((t) => {
+    const terms = t.leakTerms ?? [];
+    const lower = t.prompt.toLowerCase();
+    const leaked = terms.filter((term) => lower.includes(term.toLowerCase()));
+    return {
+      id: t.id,
+      promptSha256: sha256Hex(t.prompt),
+      promptLeak: { terms: terms.length, leaked, clean: leaked.length === 0 },
+    };
+  });
+  const checkedTasks = taskRecords.filter((t) => t.promptLeak.terms > 0);
+  const leakedTasks = checkedTasks.filter((t) => t.promptLeak.leaked.length > 0).map((t) => t.id);
+  summary.promptLeak = {
+    tasks: taskRecords.length,
+    checked: checkedTasks.length,
+    clean: leakedTasks.length === 0,
+    leakedTasks,
+  };
   const generatedAt = new Date().toISOString();
   const results: Results = {
     tool: "skillclaim",
@@ -487,9 +527,10 @@ export async function runSuite(opts: RunOptions): Promise<Results> {
     agent: opts.agent.name,
     runs: opts.runs,
     seed: opts.seed,
-    tasks: tasks.map((t) => ({ id: t.id })),
+    tasks: taskRecords,
     runsData,
     summary,
+    ...(opts.preregistration ? { preregistration: opts.preregistration } : {}),
   };
   if (opts.claim) {
     results.claim = {

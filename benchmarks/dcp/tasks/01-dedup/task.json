@@ -1,0 +1,6 @@
+{
+  "check": "node {taskDir}/../../check.mjs dedup",
+  "leakTerms": [
+    "4567"
+  ]
+}

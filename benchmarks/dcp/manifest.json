@@ -1,0 +1,106 @@
+{
+  "skill": "dcp",
+  "description": "Tarquinen/opencode-dynamic-context-pruning (Dynamic Context Pruning, DCP): an OpenCode plugin that prunes context. Tool benchmark: the skill arm installs the pinned npm package @tarquinen/opencode-dcp@3.2.2 (the code at commit 4ceee97) into an isolated opencode HOME; the placebo and none arms run the same opencode model without it. No repo files are vendored; the AGPL-3.0 package is installed by opencode at run time.",
+  "source": {
+    "url": "https://github.com/Tarquinen/opencode-dynamic-context-pruning",
+    "commit": "4ceee97d8ad7dc1b776f13128a9e9a5fdd8d0d0a",
+    "license": "AGPL-3.0-or-later (not vendored; installed from npm at run time)",
+    "path": "https://github.com/Tarquinen/opencode-dynamic-context-pruning/blob/4ceee97d8ad7dc1b776f13128a9e9a5fdd8d0d0a/README.md",
+    "readAt": "2026-12-31",
+    "skillPath": "."
+  },
+  "reproduce": "VLLM_API_KEY=<local endpoint key> node dist/cli.js benchmark dcp --out results --cache .skillclaim-cache",
+  "run": {
+    "agent": "command",
+    "agentCmd": "node {benchmarks}/dcp/agent.mjs",
+    "promptMode": "none",
+    "skillLayout": "none",
+    "tasks": "{benchmarks}/dcp/tasks",
+    "repo": "{benchmarks}/dcp/repo",
+    "runs": 1,
+    "seed": 42,
+    "timeoutMs": 300000,
+    "checkTimeoutMs": 30000
+  },
+  "notes": [
+    "Agent: command script runs opencode 2.6.4 with local qwen4 (127.0.0.1:18020) through a logging HTTP proxy, so the exact request body sent to the model is recorded. Every arm uses the same prompt; only the skill arm adds the DCP plugin. Tokens come from the opencode event stream; cost is 0.",
+    "Tasks: 01-dedup asks the model to read src/config.js twice with the same arguments; the check requires duplicate read calls, one copy of the file body in the last LLM request and at least one DCP placeholder. 02-purge-error asks for a failed read of missing-file.txt then four more reads; the check requires the failed call input replaced by '[input removed due to failed tool call]' and the error message kept. 03-history repeats 01 and checks the stored session in opencode.db keeps the original content and has zero placeholders; it also records a diff hash of stored session vs last request.",
+    "Upstream state at the pinned commit 4ceee97 (v3.2.2): lib/v2/index.ts line 129 destructures { data: agent } from ctx.agent.get, which OpenCode V2 no longer returns; open upstream PR #709 ('the V2 context hook fails on every model request') describes the same failure. On opencode 2.6.4 in this benchmark the plugin loads (opencode log shows the plugin entry) but no pruning, deduplication or placeholder is observed in any request. The checks fail as a result; this is reported as not supported on this version, not as a harness failure.",
+    "Limits: one small synthetic repo and 1 run per arm; the compress tool, summary quality, nudge thresholds and token savings on long sessions are not tested. DCP's own log files under the isolated HOME are deleted with it."
+  ],
+  "claims": [
+    {
+      "id": "dcp-dedup",
+      "quote": "Identifies repeated tool calls (same tool, same arguments) and keeps only the most recent output.",
+      "source": "https://github.com/Tarquinen/opencode-dynamic-context-pruning/blob/4ceee97d8ad7dc1b776f13128a9e9a5fdd8d0d0a/README.md (line 50)",
+      "dateRead": "2026-12-31",
+      "testable": true,
+      "test": {
+        "metric": "passRateDiff",
+        "op": ">=",
+        "expected": 1,
+        "tolerance": 0,
+        "tasks": [
+          "01-dedup"
+        ]
+      }
+    },
+    {
+      "id": "dcp-placeholders",
+      "quote": "DCP replaces pruned content with placeholders before sending requests to your LLM.",
+      "source": "https://github.com/Tarquinen/opencode-dynamic-context-pruning/blob/4ceee97d8ad7dc1b776f13128a9e9a5fdd8d0d0a/README.md (line 35)",
+      "dateRead": "2026-12-31",
+      "testable": true,
+      "test": {
+        "metric": "passRateDiff",
+        "op": ">=",
+        "expected": 1,
+        "tolerance": 0,
+        "tasks": [
+          "01-dedup"
+        ]
+      }
+    },
+    {
+      "id": "dcp-purge-errors",
+      "quote": "Prunes inputs from errored tool calls after a configurable number of turns. Error messages are preserved; only the potentially large input content is removed.",
+      "source": "https://github.com/Tarquinen/opencode-dynamic-context-pruning/blob/4ceee97d8ad7dc1b776f13128a9e9a5fdd8d0d0a/README.md (line 54)",
+      "dateRead": "2026-12-31",
+      "testable": true,
+      "test": {
+        "metric": "passRateDiff",
+        "op": ">=",
+        "expected": 1,
+        "tolerance": 0,
+        "tasks": [
+          "02-purge-error"
+        ]
+      }
+    },
+    {
+      "id": "dcp-history-unchanged",
+      "quote": "Your session history is never modified",
+      "source": "https://github.com/Tarquinen/opencode-dynamic-context-pruning/blob/4ceee97d8ad7dc1b776f13128a9e9a5fdd8d0d0a/README.md (line 35)",
+      "dateRead": "2026-12-31",
+      "testable": true,
+      "test": {
+        "metric": "passRateWith",
+        "op": ">=",
+        "expected": 1,
+        "tolerance": 0,
+        "tasks": [
+          "03-history"
+        ],
+        "minPassRateWith": 1
+      }
+    },
+    {
+      "id": "dcp-token-savings",
+      "quote": "Automatically reduces token usage in OpenCode by managing conversation context.",
+      "source": "https://github.com/Tarquinen/opencode-dynamic-context-pruning/blob/4ceee97d8ad7dc1b776f13128a9e9a5fdd8d0d0a/README.md (line 7)",
+      "dateRead": "2026-12-31",
+      "testable": false,
+      "reason": "Needs a session long enough to trigger the compress tool and nudges (defaults 50k/100k tokens), which the 16k local model context cannot reach. Prompt tokens are recorded for these short runs, but they do not test the compression savings claim."
+    }
+  ]
+}

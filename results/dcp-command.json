@@ -1,0 +1,626 @@
+{
+  "tool": "skillclaim",
+  "schema": 2,
+  "version": "0.2.0",
+  "generatedAt": "2026-12-31T20:48:32.208Z",
+  "environment": {
+    "date": "2026-12-31T20:48:32.208Z",
+    "node": "v22.23.2",
+    "platform": "linux",
+    "release": "7.0.0-56-generic",
+    "arch": "x64",
+    "machine": "ubuntu",
+    "cpuModel": "AMD Ryzen 9 3900X 12-Core Processor",
+    "agent": {
+      "name": "command",
+      "version": "command: node /home/joe/PROJECTS/skillclaim/benchmarks/dcp/agent.mjs"
+    },
+    "model": null,
+    "temperature": null,
+    "seed": 42,
+    "runs": 1,
+    "arms": [
+      "skill",
+      "placebo",
+      "none"
+    ],
+    "promptMode": "none",
+    "skillLayout": "none",
+    "skill": {
+      "name": "dcp",
+      "sha256": "ec01dcc78dcd11d274975e06d1571025917ad07c61fc1fb5f9a064fd5092d464",
+      "sourceRepo": "https://github.com/Tarquinen/opencode-dynamic-context-pruning",
+      "sourceCommit": "4ceee97d8ad7dc1b776f13128a9e9a5fdd8d0d0a",
+      "license": "AGPL-3.0-or-later (not vendored; npm package @tarquinen/opencode-dcp@3.2.2 installed at run time)"
+    }
+  },
+  "skill": {
+    "name": "dcp",
+    "dir": "/home/joe/PROJECTS/skillclaim/.skillclaim-cache/dcp"
+  },
+  "repo": "/home/joe/PROJECTS/skillclaim/benchmarks/dcp/repo",
+  "tasksDir": "/home/joe/PROJECTS/skillclaim/benchmarks/dcp/tasks",
+  "agent": "command",
+  "runs": 1,
+  "seed": 42,
+  "tasks": [
+    {
+      "id": "01-dedup",
+      "promptSha256": "038d96646bd85f89f4cd0d8922ee1719975501dd12ddfca2f65b0e1fca0cc496",
+      "promptLeak": {
+        "terms": 1,
+        "leaked": [],
+        "clean": true
+      }
+    },
+    {
+      "id": "02-purge-error",
+      "promptSha256": "ea22eb5230e95710573840984f141862431c4b5e842c958ad64d7b4cfb9235ce",
+      "promptLeak": {
+        "terms": 1,
+        "leaked": [],
+        "clean": true
+      }
+    },
+    {
+      "id": "03-history",
+      "promptSha256": "462eb2bd081bbf8d1fcf06c9185399edd589368decf7e6aae2ec014f17c05228",
+      "promptLeak": {
+        "terms": 1,
+        "leaked": [],
+        "clean": true
+      }
+    }
+  ],
+  "runsData": [
+    {
+      "taskId": "01-dedup",
+      "run": 1,
+      "arm": "none",
+      "withSkill": false,
+      "order": 1,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 8472,
+      "tokensIn": 19527,
+      "tokensOut": 104,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "error": "check exited with code 1: check failed: last request still has 2 copies of the read output"
+    },
+    {
+      "taskId": "01-dedup",
+      "run": 1,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 2,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 32307,
+      "tokensIn": 42148,
+      "tokensOut": 1057,
+      "costUsd": 0,
+      "skillTriggered": true,
+      "error": "check exited with code 1: check failed: last request still has 4 copies of the read output"
+    },
+    {
+      "taskId": "01-dedup",
+      "run": 1,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 3,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 9503,
+      "tokensIn": 26226,
+      "tokensOut": 157,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "error": "check exited with code 1: check failed: last request still has 3 copies of the read output"
+    },
+    {
+      "taskId": "02-purge-error",
+      "run": 1,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 4,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 29702,
+      "tokensIn": 50153,
+      "tokensOut": 509,
+      "costUsd": 0,
+      "skillTriggered": true,
+      "error": "check exited with code 1: check failed: error input not removed (present=true, placeholder=0)"
+    },
+    {
+      "taskId": "02-purge-error",
+      "run": 1,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 5,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 14085,
+      "tokensIn": 41328,
+      "tokensOut": 558,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "error": "check exited with code 1: check failed: error input not removed (present=true, placeholder=0)"
+    },
+    {
+      "taskId": "02-purge-error",
+      "run": 1,
+      "arm": "none",
+      "withSkill": false,
+      "order": 6,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 8241,
+      "tokensIn": 13337,
+      "tokensOut": 336,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "error": "check exited with code 1: check failed: error input not removed (present=true, placeholder=0)"
+    },
+    {
+      "taskId": "03-history",
+      "run": 1,
+      "arm": "none",
+      "withSkill": false,
+      "order": 7,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 8467,
+      "tokensIn": 19604,
+      "tokensOut": 153,
+      "costUsd": 0,
+      "skillTriggered": false
+    },
+    {
+      "taskId": "03-history",
+      "run": 1,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 8,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 8350,
+      "tokensIn": 19610,
+      "tokensOut": 97,
+      "costUsd": 0,
+      "skillTriggered": false
+    },
+    {
+      "taskId": "03-history",
+      "run": 1,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 9,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 24782,
+      "tokensIn": 24108,
+      "tokensOut": 158,
+      "costUsd": 0,
+      "skillTriggered": true
+    }
+  ],
+  "summary": {
+    "pairs": 3,
+    "passes": {
+      "withSkill": 1,
+      "withoutSkill": 1
+    },
+    "passRate": {
+      "withSkill": 0.3333333333333333,
+      "withoutSkill": 0.3333333333333333,
+      "diff": 0,
+      "ci95": [
+        -0.18716567725168176,
+        0.18716567725168176
+      ]
+    },
+    "metrics": {
+      "durationMs": {
+        "pairs": 3,
+        "withMean": 28930.333333333332,
+        "withoutMean": 8393.333333333334,
+        "diff": 20537,
+        "ci95": [
+          16315,
+          23835
+        ]
+      },
+      "tokensIn": {
+        "pairs": 3,
+        "withMean": 38803,
+        "withoutMean": 17489.333333333332,
+        "diff": 21313.666666666668,
+        "ci95": [
+          4504,
+          36816
+        ]
+      },
+      "tokensOut": {
+        "pairs": 3,
+        "withMean": 574.6666666666666,
+        "withoutMean": 197.66666666666666,
+        "diff": 377,
+        "ci95": [
+          5,
+          953
+        ]
+      },
+      "costUsd": {
+        "pairs": 3,
+        "withMean": 0,
+        "withoutMean": 0,
+        "diff": 0,
+        "ci95": [
+          0,
+          0
+        ]
+      }
+    },
+    "placebo": {
+      "pairs": 3,
+      "passes": 1,
+      "passRate": 0.3333333333333333,
+      "skillVsPlacebo": {
+        "pairs": 3,
+        "aPass": 1,
+        "bPass": 1,
+        "passRateA": 0.3333333333333333,
+        "passRateB": 0.3333333333333333,
+        "diff": 0,
+        "ci95": [
+          -0.18716567725168176,
+          0.18716567725168176
+        ]
+      },
+      "metrics": {
+        "durationMs": {
+          "pairs": 3,
+          "withMean": 28930.333333333332,
+          "withoutMean": 10646,
+          "diff": 18284.333333333332,
+          "ci95": [
+            15617,
+            22804
+          ]
+        },
+        "tokensIn": {
+          "pairs": 3,
+          "withMean": 38803,
+          "withoutMean": 29054.666666666668,
+          "diff": 9748.333333333334,
+          "ci95": [
+            4498,
+            15922
+          ]
+        },
+        "tokensOut": {
+          "pairs": 3,
+          "withMean": 574.6666666666666,
+          "withoutMean": 270.6666666666667,
+          "diff": 304,
+          "ci95": [
+            -49,
+            900
+          ]
+        },
+        "costUsd": {
+          "pairs": 3,
+          "withMean": 0,
+          "withoutMean": 0,
+          "diff": 0,
+          "ci95": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "triggers": {
+      "skillRuns": 3,
+      "triggered": 3,
+      "notTriggered": 0,
+      "unknown": 0,
+      "rate": 1
+    },
+    "perTask": [
+      {
+        "taskId": "01-dedup",
+        "pairs": 1,
+        "withPass": 0,
+        "withoutPass": 0,
+        "passRateWith": 0,
+        "passRateWithout": 0,
+        "diff": 0,
+        "ci95": [
+          -0.7934506856227626,
+          0.7934506856227626
+        ],
+        "durationMs": {
+          "pairs": 1,
+          "withMean": 32307,
+          "withoutMean": 8472,
+          "diff": 23835,
+          "ci95": [
+            23835,
+            23835
+          ]
+        },
+        "placeboPairs": 1,
+        "placeboPass": 0,
+        "passRatePlacebo": 0,
+        "skillVsPlacebo": {
+          "pairs": 1,
+          "aPass": 0,
+          "bPass": 0,
+          "passRateA": 0,
+          "passRateB": 0,
+          "diff": 0,
+          "ci95": [
+            -0.7934506856227626,
+            0.7934506856227626
+          ]
+        }
+      },
+      {
+        "taskId": "02-purge-error",
+        "pairs": 1,
+        "withPass": 0,
+        "withoutPass": 0,
+        "passRateWith": 0,
+        "passRateWithout": 0,
+        "diff": 0,
+        "ci95": [
+          -0.7934506856227626,
+          0.7934506856227626
+        ],
+        "durationMs": {
+          "pairs": 1,
+          "withMean": 29702,
+          "withoutMean": 8241,
+          "diff": 21461,
+          "ci95": [
+            21461,
+            21461
+          ]
+        },
+        "placeboPairs": 1,
+        "placeboPass": 0,
+        "passRatePlacebo": 0,
+        "skillVsPlacebo": {
+          "pairs": 1,
+          "aPass": 0,
+          "bPass": 0,
+          "passRateA": 0,
+          "passRateB": 0,
+          "diff": 0,
+          "ci95": [
+            -0.7934506856227626,
+            0.7934506856227626
+          ]
+        }
+      },
+      {
+        "taskId": "03-history",
+        "pairs": 1,
+        "withPass": 1,
+        "withoutPass": 1,
+        "passRateWith": 1,
+        "passRateWithout": 1,
+        "diff": 0,
+        "ci95": [
+          -0.7934506856227626,
+          0.7934506856227626
+        ],
+        "durationMs": {
+          "pairs": 1,
+          "withMean": 24782,
+          "withoutMean": 8467,
+          "diff": 16315,
+          "ci95": [
+            16315,
+            16315
+          ]
+        },
+        "placeboPairs": 1,
+        "placeboPass": 1,
+        "passRatePlacebo": 1,
+        "skillVsPlacebo": {
+          "pairs": 1,
+          "aPass": 1,
+          "bPass": 1,
+          "passRateA": 1,
+          "passRateB": 1,
+          "diff": 0,
+          "ci95": [
+            -0.7934506856227626,
+            0.7934506856227626
+          ]
+        }
+      }
+    ],
+    "verdict": "no clear pass-rate difference",
+    "verdictNote": "The 95% interval for the pass-rate difference includes zero.",
+    "promptLeak": {
+      "tasks": 3,
+      "checked": 3,
+      "clean": true,
+      "leakedTasks": []
+    }
+  },
+  "preregistration": {
+    "manifestSha256": "bcd24e4fcf3bae2d7d06799adf62c88b6a31d2afbcf959432c849911a746c51f",
+    "manifestPath": "benchmarks/dcp/manifest.json",
+    "hashedAt": "2026-12-31T20:46:05.596Z"
+  },
+  "claim": {
+    "skill": "dcp",
+    "sourceCommit": "4ceee97d8ad7dc1b776f13128a9e9a5fdd8d0d0a",
+    "claims": [
+      {
+        "id": "dcp-dedup",
+        "quote": "Identifies repeated tool calls (same tool, same arguments) and keeps only the most recent output.",
+        "source": "https://github.com/Tarquinen/opencode-dynamic-context-pruning/blob/4ceee97d8ad7dc1b776f13128a9e9a5fdd8d0d0a/README.md (line 50)",
+        "dateRead": "2026-12-31",
+        "testable": true,
+        "test": {
+          "metric": "passRateDiff",
+          "op": ">=",
+          "expected": 1,
+          "tolerance": 0,
+          "tasks": [
+            "01-dedup"
+          ]
+        }
+      },
+      {
+        "id": "dcp-placeholders",
+        "quote": "DCP replaces pruned content with placeholders before sending requests to your LLM.",
+        "source": "https://github.com/Tarquinen/opencode-dynamic-context-pruning/blob/4ceee97d8ad7dc1b776f13128a9e9a5fdd8d0d0a/README.md (line 35)",
+        "dateRead": "2026-12-31",
+        "testable": true,
+        "test": {
+          "metric": "passRateDiff",
+          "op": ">=",
+          "expected": 1,
+          "tolerance": 0,
+          "tasks": [
+            "01-dedup"
+          ]
+        }
+      },
+      {
+        "id": "dcp-purge-errors",
+        "quote": "Prunes inputs from errored tool calls after a configurable number of turns. Error messages are preserved; only the potentially large input content is removed.",
+        "source": "https://github.com/Tarquinen/opencode-dynamic-context-pruning/blob/4ceee97d8ad7dc1b776f13128a9e9a5fdd8d0d0a/README.md (line 54)",
+        "dateRead": "2026-12-31",
+        "testable": true,
+        "test": {
+          "metric": "passRateDiff",
+          "op": ">=",
+          "expected": 1,
+          "tolerance": 0,
+          "tasks": [
+            "02-purge-error"
+          ]
+        }
+      },
+      {
+        "id": "dcp-history-unchanged",
+        "quote": "Your session history is never modified",
+        "source": "https://github.com/Tarquinen/opencode-dynamic-context-pruning/blob/4ceee97d8ad7dc1b776f13128a9e9a5fdd8d0d0a/README.md (line 35)",
+        "dateRead": "2026-12-31",
+        "testable": true,
+        "test": {
+          "metric": "passRateWith",
+          "op": ">=",
+          "expected": 1,
+          "tolerance": 0,
+          "tasks": [
+            "03-history"
+          ],
+          "minPassRateWith": 1
+        }
+      },
+      {
+        "id": "dcp-token-savings",
+        "quote": "Automatically reduces token usage in OpenCode by managing conversation context.",
+        "source": "https://github.com/Tarquinen/opencode-dynamic-context-pruning/blob/4ceee97d8ad7dc1b776f13128a9e9a5fdd8d0d0a/README.md (line 7)",
+        "dateRead": "2026-12-31",
+        "testable": false,
+        "reason": "Needs a session long enough to trigger the compress tool and nudges (defaults 50k/100k tokens), which the 16k local model context cannot reach. Prompt tokens are recorded for these short runs, but they do not test the compression savings claim."
+      }
+    ],
+    "verdicts": [
+      {
+        "id": "dcp-dedup",
+        "quote": "Identifies repeated tool calls (same tool, same arguments) and keeps only the most recent output.",
+        "source": "https://github.com/Tarquinen/opencode-dynamic-context-pruning/blob/4ceee97d8ad7dc1b776f13128a9e9a5fdd8d0d0a/README.md (line 50)",
+        "dateRead": "2026-12-31",
+        "verdict": "not_supported",
+        "metric": "passRateDiff",
+        "op": ">=",
+        "expected": 1,
+        "tolerance": 0,
+        "observed": 0,
+        "pairs": 3,
+        "reason": "Measured 0 compared with expected >= 1 (tolerance 0)."
+      },
+      {
+        "id": "dcp-placeholders",
+        "quote": "DCP replaces pruned content with placeholders before sending requests to your LLM.",
+        "source": "https://github.com/Tarquinen/opencode-dynamic-context-pruning/blob/4ceee97d8ad7dc1b776f13128a9e9a5fdd8d0d0a/README.md (line 35)",
+        "dateRead": "2026-12-31",
+        "verdict": "not_supported",
+        "metric": "passRateDiff",
+        "op": ">=",
+        "expected": 1,
+        "tolerance": 0,
+        "observed": 0,
+        "pairs": 3,
+        "reason": "Measured 0 compared with expected >= 1 (tolerance 0)."
+      },
+      {
+        "id": "dcp-purge-errors",
+        "quote": "Prunes inputs from errored tool calls after a configurable number of turns. Error messages are preserved; only the potentially large input content is removed.",
+        "source": "https://github.com/Tarquinen/opencode-dynamic-context-pruning/blob/4ceee97d8ad7dc1b776f13128a9e9a5fdd8d0d0a/README.md (line 54)",
+        "dateRead": "2026-12-31",
+        "verdict": "not_supported",
+        "metric": "passRateDiff",
+        "op": ">=",
+        "expected": 1,
+        "tolerance": 0,
+        "observed": 0,
+        "pairs": 3,
+        "reason": "Measured 0 compared with expected >= 1 (tolerance 0)."
+      },
+      {
+        "id": "dcp-history-unchanged",
+        "quote": "Your session history is never modified",
+        "source": "https://github.com/Tarquinen/opencode-dynamic-context-pruning/blob/4ceee97d8ad7dc1b776f13128a9e9a5fdd8d0d0a/README.md (line 35)",
+        "dateRead": "2026-12-31",
+        "verdict": "supported",
+        "metric": "passRateWith",
+        "op": ">=",
+        "expected": 1,
+        "tolerance": 0,
+        "observed": 1,
+        "minPassRateWith": 1,
+        "observedPassRateWith": 1,
+        "pairs": 3
+      },
+      {
+        "id": "dcp-token-savings",
+        "quote": "Automatically reduces token usage in OpenCode by managing conversation context.",
+        "source": "https://github.com/Tarquinen/opencode-dynamic-context-pruning/blob/4ceee97d8ad7dc1b776f13128a9e9a5fdd8d0d0a/README.md (line 7)",
+        "dateRead": "2026-12-31",
+        "verdict": "untestable",
+        "reason": "Needs a session long enough to trigger the compress tool and nudges (defaults 50k/100k tokens), which the 16k local model context cannot reach. Prompt tokens are recorded for these short runs, but they do not test the compression savings claim."
+      }
+    ]
+  }
+}

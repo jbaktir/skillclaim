@@ -44,6 +44,7 @@ export function commandAdapter(command: string): AgentAdapter {
       let tokensIn: number | null = null;
       let tokensOut: number | null = null;
       let costUsd: number | null = null;
+      let skillTriggered: boolean | null = null;
       for (const line of res.stdout.split(/\r?\n/)) {
         const trimmed = line.trim();
         if (!trimmed.startsWith("SKILLCLAIM_USAGE ")) continue;
@@ -52,10 +53,12 @@ export function commandAdapter(command: string): AgentAdapter {
             tokensIn?: number;
             tokensOut?: number;
             costUsd?: number;
+            skillTriggered?: boolean;
           };
           if (typeof usage.tokensIn === "number") tokensIn = usage.tokensIn;
           if (typeof usage.tokensOut === "number") tokensOut = usage.tokensOut;
           if (typeof usage.costUsd === "number") costUsd = usage.costUsd;
+          if (typeof usage.skillTriggered === "boolean") skillTriggered = usage.skillTriggered;
         } catch {
           // ignore a malformed usage line
         }
@@ -67,6 +70,7 @@ export function commandAdapter(command: string): AgentAdapter {
         tokensIn,
         tokensOut,
         costUsd,
+        skillTriggered,
         error: res.timedOut
           ? `agent timed out after ${req.timeoutMs} ms`
           : res.code !== 0

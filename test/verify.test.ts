@@ -192,3 +192,26 @@ test("benchmark manifest and lock are valid JSON with pinned commits", async () 
     }
   }
 });
+
+test("pre-registration: verify fails when the manifest changed after the run", async () => {
+  const { createHash } = await import("node:crypto");
+  const { mkdtempSync, writeFileSync } = await import("node:fs");
+  const r = await demoResults();
+  const dir = mkdtempSync(path.join(tmpdir(), "skillclaim-prereg-"));
+  try {
+    const manifest = path.join(dir, "manifest.json");
+    const text = '{"skill":"fixture","claims":[]}\n';
+    writeFileSync(manifest, text);
+    r.preregistration = {
+      manifestSha256: createHash("sha256").update(text).digest("hex"),
+      manifestPath: manifest,
+      hashedAt: new Date().toISOString(),
+    };
+    assert.deepEqual(verifyResults(r), []);
+    writeFileSync(manifest, '{"skill":"fixture","claims":[{"id":"changed"}]}\n');
+    const problems = verifyResults(r);
+    assert.ok(problems.some((p) => p.includes("preregistration manifest hash mismatch")), JSON.stringify(problems));
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});

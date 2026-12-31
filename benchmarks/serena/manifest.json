@@ -1,0 +1,103 @@
+{
+  "skill": "serena",
+  "description": "oraios/serena: an MCP server giving a coding agent IDE-like symbol-level tools through language servers. Tool benchmark: the skill arm adds Serena as an MCP server in opencode 2.6.4 (local qwen4); placebo and none run without it. The app is GPL-3.0-or-later, so it is not vendored: the script uses the pinned serena-agent installed with uv at the pinned commit. Language-server mode only.",
+  "source": {
+    "url": "https://github.com/oraios/serena",
+    "commit": "8fbaa08f2eb668316f7e9261fb595fe8f255561e",
+    "license": "GPL-3.0-or-later (Serena app; SolidLSP MIT); not vendored",
+    "path": "https://github.com/oraios/serena/blob/8fbaa08f2eb668316f7e9261fb595fe8f255561e/README.md",
+    "readAt": "2026-12-31",
+    "skillPath": "."
+  },
+  "reproduce": "uv tool install -p 3.13 'git+https://github.com/oraios/serena@8fbaa08f2eb668316f7e9261fb595fe8f255561e' && VLLM_API_KEY=<key> node dist/cli.js benchmark serena --out results --cache .skillclaim-cache",
+  "run": {
+    "agent": "command",
+    "agentCmd": "node {benchmarks}/serena/agent.mjs",
+    "promptMode": "none",
+    "skillLayout": "none",
+    "tasks": "{benchmarks}/serena/tasks",
+    "repo": "{benchmarks}/serena/repo",
+    "runs": 1,
+    "seed": 42,
+    "timeoutMs": 300000,
+    "checkTimeoutMs": 90000
+  },
+  "notes": [
+    "Agent: command script runs opencode 2.6.4 with local qwen4. Skill arm config adds mcp.servers.serena (stdio: serena start-mcp-server --context opencode --project-from-cwd --agent-interface tools). The serena binary is installed from the pinned commit with uv; set SERENA_BIN if it is elsewhere. The check points it out; placebo/none have no MCP server and use grep/read/edit.",
+    "Tasks: 01-symbol-lookup passes only if a Serena tool is called and the answer names src/cart.py and line 1. 02-rename passes only if a Serena rename tool is called, pytest passes, calc_tax is gone and compute_tax is defined in src/cart.py and used in src/api.py; the agent also records files read, read bytes and tokens for the comparison with the grep/edit arms. 03-languages is a weak deterministic check of the documented language list in the pinned docs (count of entries; passes at >= 40).",
+    "JetBrains backend features (move, inline, propagate deletions, debugging) are not tested: this box uses the free language-server backend only, and the JetBrains plugin is paid and separate.",
+    "Limits: one small Python repo, 1 run per arm, local 16k model. Tokens include the MCP tool definitions added to the prompt, so they are not the same as edit content size; files read and read bytes are reported too."
+  ],
+  "claims": [
+    {
+      "id": "serena-symbol-lookup",
+      "quote": "semantic code retrieval, editing, refactoring and debugging tools that are akin to an IDE's capabilities, operating at the symbol level and exploiting relational structure",
+      "source": "https://github.com/oraios/serena/blob/8fbaa08f2eb668316f7e9261fb595fe8f255561e/README.md (lines 17-18)",
+      "dateRead": "2026-12-31",
+      "testable": true,
+      "test": {
+        "metric": "passRateDiff",
+        "op": ">=",
+        "expected": 1,
+        "tolerance": 0,
+        "tasks": [
+          "01-symbol-lookup"
+        ]
+      }
+    },
+    {
+      "id": "serena-rename",
+      "quote": "rename                                    | yes (only symbols)",
+      "source": "https://github.com/oraios/serena/blob/8fbaa08f2eb668316f7e9261fb595fe8f255561e/README.md (line 161, capability table)",
+      "dateRead": "2026-12-31",
+      "testable": true,
+      "test": {
+        "metric": "passRateDiff",
+        "op": ">=",
+        "expected": 1,
+        "tolerance": 0,
+        "tasks": [
+          "02-rename"
+        ]
+      }
+    },
+    {
+      "id": "serena-token-efficient",
+      "quote": "Serena's symbolic editing tools are less error-prone and much more token-efficient than typical alternatives.",
+      "source": "https://github.com/oraios/serena/blob/8fbaa08f2eb668316f7e9261fb595fe8f255561e/README.md (line 168)",
+      "dateRead": "2026-12-31",
+      "testable": true,
+      "test": {
+        "metric": "tokensInReductionPct",
+        "op": ">",
+        "expected": 0,
+        "tolerance": 0,
+        "baseline": "none"
+      }
+    },
+    {
+      "id": "serena-40-languages",
+      "quote": "we provide **support for over 40 programming languages**",
+      "source": "https://github.com/oraios/serena/blob/8fbaa08f2eb668316f7e9261fb595fe8f255561e/README.md (line 111)",
+      "dateRead": "2026-12-31",
+      "testable": true,
+      "test": {
+        "metric": "passRateDiff",
+        "op": ">=",
+        "expected": 1,
+        "tolerance": 0,
+        "tasks": [
+          "03-languages"
+        ]
+      }
+    },
+    {
+      "id": "serena-jetbrains",
+      "quote": "Exclusive to the JetBrains plugin, Serena supports a highly general debugging tool, which allows an agent to set breakpoints, inspect variables, evaluate expressions and control execution flow through a persistent REPL-style interface.",
+      "source": "https://github.com/oraios/serena/blob/8fbaa08f2eb668316f7e9261fb595fe8f255561e/README.md (lines 179-181) and capability table",
+      "dateRead": "2026-12-31",
+      "testable": false,
+      "reason": "JetBrains backend only (paid plugin and IDE). This benchmark runs the free language-server (LSP) backend on the command line; move, inline, propagate deletions and interactive debugging are JetBrains features and stay untestable here."
+    }
+  ]
+}

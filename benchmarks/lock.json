@@ -85,6 +85,33 @@
         "README.md": "42e23d6ac35e8811f9a633f9fb95afd407c293943b63554d86b3bad9419f5a47",
         "skills/ponytail/SKILL.md": "9badd22a32e19cb884e46dfa8d3aae82bb81dfa5484105b8b4f0262df823a509"
       }
+    },
+    "dcp": {
+      "repo": "Tarquinen/opencode-dynamic-context-pruning",
+      "url": "https://github.com/Tarquinen/opencode-dynamic-context-pruning",
+      "commit": "4ceee97d8ad7dc1b776f13128a9e9a5fdd8d0d0a",
+      "license": "AGPL-3.0-or-later (not vendored; npm package @tarquinen/opencode-dcp@3.2.2 installed at run time)",
+      "skillPath": ".",
+      "readmePath": "README.md",
+      "files": {
+        "README.md": "ec01dcc78dcd11d274975e06d1571025917ad07c61fc1fb5f9a064fd5092d464",
+        "package.json": "9ae55cf9d28d0a0d55eb01092613b60fdce7b9b402cf99cedfc1b7381b40a592",
+        "lib/v2/index.ts": "8d215181dbb0c991c6bc08cf213250e2ec82bf1b7da8f41102422813b41801e1",
+        "lib/messages/prune.ts": "34e53db51982f2d670e283e8f8a33d17bbc122df2107c154d3f59949382c2bc0"
+      }
+    },
+    "serena": {
+      "repo": "oraios/serena",
+      "url": "https://github.com/oraios/serena",
+      "commit": "8fbaa08f2eb668316f7e9261fb595fe8f255561e",
+      "license": "GPL-3.0-or-later (Serena app; SolidLSP MIT); not vendored",
+      "skillPath": ".",
+      "readmePath": "README.md",
+      "files": {
+        "README.md": "47f4105dd3c6a9eb84896bb50fb0d51189c27e2c3cb6e0ea0ff2e3c1916a3c00",
+        "docs/01-about/020_programming-languages.md": "dc3de883fc7bbca0d074d71a69727d64eae5a2f808f7e8ec4d0c6d35fc1d218c",
+        "pyproject.toml": "eda230592d3a8aeb7cf74c54a526f7bd13fd9c9462d057e2902297156f15ffe5"
+      }
     }
   }
 }

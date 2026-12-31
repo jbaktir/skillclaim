@@ -1,0 +1,8 @@
+{
+  "check": "node {taskDir}/../../check.mjs rename",
+  "leakTerms": [
+    "src/cart.py",
+    "src/api.py",
+    "pytest"
+  ]
+}

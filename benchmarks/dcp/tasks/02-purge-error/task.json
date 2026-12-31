@@ -1,0 +1,6 @@
+{
+  "check": "node {taskDir}/../../check.mjs purge",
+  "leakTerms": [
+    "2.3.1"
+  ]
+}

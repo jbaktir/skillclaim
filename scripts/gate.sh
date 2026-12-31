@@ -77,5 +77,10 @@ node dist/cli.js verify results/superpowers-opencode.json
 node dist/cli.js verify results/rtk-command.json
 node dist/cli.js verify results/graphify-command.json
 node dist/cli.js verify results/ponytail-opencode.json
+node dist/cli.js verify results/dcp-command.json
+node dist/cli.js verify results/serena-command.json
+
+ echo "== claim ledger =="
+node scripts/claims-ledger.mjs --check
 
 echo "GATE PASS"
