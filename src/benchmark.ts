@@ -7,6 +7,7 @@ import { commandAdapter } from "./agents/command.js";
 import { claudeAdapter } from "./agents/claude.js";
 import { opencodeAdapter } from "./agents/opencode.js";
 import { openaiAdapter } from "./agents/openai.js";
+import { normalizeRunConfig } from "./config.js";
 import { runSuite } from "./runner.js";
 import type { AgentAdapter, ClaimDef, Results } from "./types.js";
 import { runProcess } from "./util.js";
@@ -139,7 +140,9 @@ export async function runBenchmark(opts: BenchmarkOptions): Promise<{ results: R
   if (!manifest.run) {
     throw new Error(`Benchmark "${opts.name}" has no run block: its claims are untestable with free local resources right now. See benchmarks/${opts.name}/manifest.json and results/summary.md.`);
   }
-  const run = manifest.run;
+  // Optional manifest run fields get defaults; a bad value warns once and falls back.
+  const cfg = normalizeRunConfig(manifest.run);
+  const run = { ...manifest.run, ...cfg };
   const { dir: skillDir, entry } = await fetchPinnedSkill(benchmarksDir, opts.cacheDir, opts.name);
 
   let agent: AgentAdapter;
@@ -158,8 +161,8 @@ export async function runBenchmark(opts: BenchmarkOptions): Promise<{ results: R
       model: run.model,
       baseUrl: run.baseUrl,
       apiKeyEnv: run.apiKeyEnv,
-      contextLimit: run.contextLimit,
-      outputLimit: run.outputLimit,
+      contextLimit: cfg.contextLimit,
+      outputLimit: cfg.outputLimit,
     });
   } else {
     agent = claudeAdapter();
@@ -170,15 +173,15 @@ export async function runBenchmark(opts: BenchmarkOptions): Promise<{ results: R
     tasksDir: path.resolve(expand(run.tasks, benchmarksDir)),
     repoDir: path.resolve(expand(run.repo, benchmarksDir)),
     agent,
-    runs: run.runs,
-    seed: run.seed,
-    timeoutMs: run.timeoutMs ?? 300000,
-    checkTimeoutMs: run.checkTimeoutMs ?? 60000,
+    runs: cfg.runs,
+    seed: cfg.seed,
+    timeoutMs: cfg.timeoutMs,
+    checkTimeoutMs: cfg.checkTimeoutMs,
     outDir: path.join(opts.outDir, `${opts.name}-${run.agent}`),
     quiet: opts.quiet,
-    placebo: run.placebo !== false,
-    promptMode: run.promptMode,
-    skillLayout: run.skillLayout,
+    placebo: cfg.placebo,
+    promptMode: cfg.promptMode,
+    skillLayout: cfg.skillLayout,
     skillSource: { repo: entry.url, commit: entry.commit, license: entry.license },
     claim: { skill: opts.name, sourceCommit: entry.commit, claims: manifest.claims },
   });

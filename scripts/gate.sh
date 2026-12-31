@@ -1,21 +1,20 @@
 #!/usr/bin/env bash
-# Local release gate: build, unit tests, a dry run on the fixture repo with the
-# deterministic fake agent, and the real headroom benchmark (deterministic local
-# agent, no model) with verify. Needs python3 and, on a cold cache, GitHub access
-# to fetch the pinned skill commit.
+# The one gate: build, unit tests, the README example on the checked-in fixture,
+# the real headroom benchmark with verify, and verify of the committed results.
+# CI calls this script. Needs Node 22+, python3, and GitHub access on a cold
+# cache to fetch the pinned headroom commit.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
 echo "== build =="
 npm run build
 
-echo "== tests =="
+echo "== unit tests =="
 npm test
 
-echo "== dry run on fixture repo =="
-OUT="$(mktemp -d)"
-trap 'rm -rf "$OUT"' EXIT
-
+echo "== README example on the checked-in fixture =="
+# Same command as the README "Run the example" block, with --out skillclaim-demo.
+rm -rf skillclaim-demo
 node dist/cli.js run fixtures/fixture-skill \
   --repo fixtures/fixture-repo \
   --tasks fixtures/fixture-tasks \
@@ -23,11 +22,11 @@ node dist/cli.js run fixtures/fixture-skill \
   --agent-cmd "node $PWD/fixtures/fake-agent.mjs" \
   --runs 2 \
   --seed 42 \
-  --out "$OUT" \
+  --out skillclaim-demo \
   --quiet
 
-test -s "$OUT/results.json"
-test -s "$OUT/report.html"
+test -s skillclaim-demo/results.json
+test -s skillclaim-demo/report.html
 
 node -e '
 const r = require(process.argv[1]);
@@ -41,10 +40,13 @@ if (r.summary.passRate.diff !== 0.5) throw new Error("expected diff 0.5, got " +
 if (!r.summary.passRate.ci95) throw new Error("missing CI");
 if (!r.summary.placebo || r.summary.placebo.pairs !== 4) throw new Error("missing placebo summary");
 if (r.summary.placebo.skillVsPlacebo.diff !== 0.5) throw new Error("expected skill vs placebo diff 0.5");
-console.log("dry run ok: pairs=" + r.summary.pairs + " diff=" + r.summary.passRate.diff + " placebo diff=" + r.summary.placebo.skillVsPlacebo.diff + " verdict=" + r.summary.verdict);
-' "$OUT/results.json"
+console.log("fixture ok: pairs=" + r.summary.pairs + " diff=" + r.summary.passRate.diff + " placebo diff=" + r.summary.placebo.skillVsPlacebo.diff + " verdict=" + r.summary.verdict);
+' "$PWD/skillclaim-demo/results.json"
+rm -rf skillclaim-demo
 
 echo "== headroom benchmark =="
+OUT="$(mktemp -d)"
+trap 'rm -rf "$OUT"' EXIT
 node dist/cli.js benchmark headroom --out "$OUT/results" --cache "$OUT/cache" --quiet
 node dist/cli.js verify "$OUT/results/headroom-command.json"
 
@@ -67,5 +69,10 @@ if (r.summary.placebo.passes !== 0) throw new Error("placebo should pass 0 tasks
 if (r.summary.placebo.skillVsPlacebo.diff !== r.summary.passRate.diff) throw new Error("skill vs placebo diff should equal skill vs none diff");
 console.log("benchmark ok: 25 pairs, placebo pass=" + r.summary.placebo.passes + "/" + r.summary.placebo.pairs + ", claims=" + JSON.stringify(v));
 ' "$OUT/results/headroom-command.json"
+
+echo "== verify committed results =="
+node dist/cli.js verify results/headroom-command.json
+node dist/cli.js verify results/caveman-openai.json
+node dist/cli.js verify results/superpowers-opencode.json
 
 echo "GATE PASS"

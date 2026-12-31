@@ -20,6 +20,12 @@ you trust a verdict.
 - **One test per claim.** A claim is tested one way. A different fixture could give a different result. The verdict applies to the test as written.
 - **The pinned commit matters.** Skills change. A verdict is tied to the pinned commit SHA in `benchmarks/lock.json` and to the skill's SHA-256 in the results file. Re-read the README before repeating an old run on a new commit.
 
+## What each skill's tests do not prove
+
+- **headroom**: the tests run the skill's helper scripts through a fixed local agent on five synthetic fixtures. They do not prove that a model will choose the skill, that its rules work in a real conversation, or the upstream ratios. The log test fails on purpose: the compressor drops `AssertionError` and traceback lines.
+- **caveman**: two text tasks, one run per arm, one local model. The tests do not prove the voice score on other models, on code edits, or for any proxy/CLI feature (Blocks, trim-2, session cost). Task 01 failed in all three arms, so the pass-rate lift is 0.
+- **superpowers**: two tasks, one run per arm, opencode 2.6.4 with one local model and a 16k context. The tests do not prove plugin hooks, subagent use, long autonomous sessions, commits, telemetry behaviour, or what another agent (Claude Code, Codex) does with the plugin. One supported TDD result from one run is a signal, not proof.
+
 ## Environment limits
 
 - **The local model runs text-only with a 16k context.** On this box the full qwen4 server (vision tower, 32k context, 0.92 GPU budget) did not fit next to the other GPU users. The server used for the caveman and superpowers runs has the vision tower off (`VISION=0`) and a 16k context. This does not change the two text caveman tasks. A long superpowers skill cannot load more than the context allows.

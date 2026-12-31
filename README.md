@@ -1,30 +1,29 @@
 # skillclaim
 
-**Famous agent skills make big claims. skillclaim tests them in public, with repeatable tests you can run yourself.**
+**Famous agent skills make big claims. skillclaim tests them against a placebo and a no-skill arm, and says when a claim is not supported.**
 
-An agent skill README says "42.9% cheaper sessions" or "60–95% fewer tokens". `skillclaim` copies those claims word for word, pins the skill at a commit, runs a small test for each claim, and reports the verdict: **supported**, **not supported**, or **untestable here**. Every test is in this repo. Anyone can repeat it.
+```bash
+git clone https://github.com/jbaktir/skillclaim && cd skillclaim
+npm install && npm run build
+npm run gate
+```
+
+`npm run gate` builds, runs the unit tests, runs the example on the checked-in fixture, and verifies the published results. You need Node 22 or newer and Python 3.
+
+An agent skill README says "42.9% cheaper sessions" or "60–95% fewer tokens". `skillclaim` copies those claims word for word, pins the skill at a commit, runs a small test for each claim, and reports the verdict: **supported**, **not supported**, or **untestable here**. Every test is in this repo. Anyone can repeat it. Null results stay in.
 
 This repo is not a leaderboard and not an ad. When a claim does not hold, the result says so. When a claim needs a paid API or an agent that is not available, it says that too.
 
 - No LLM judge. Each task passes or fails by a check command you can read.
 - No telemetry. The only network calls go to the agent or model you configure.
 - Third-party skills are fetched by pinned commit SHA and never vendored. Their licenses stay with them.
-- Every run has a placebo arm: an empty skill folder with no instructions and no scripts, same harness, tasks and prompt. A skill must beat the placebo, not just the no-skill baseline.
+- Every run has a placebo arm: an empty skill folder with no instructions and no scripts, same harness, tasks and prompt. Claim tests compare the skill with the placebo; the plain lift compares the skill with no skill.
 
 Read [docs/LIMITS.md](docs/LIMITS.md) before you trust a number.
 
-## 60 second quickstart
+## Quickstart
 
-You need Node 22 or newer. Python 3 is needed for the headroom helper scripts.
-
-```bash
-git clone https://github.com/jbaktir/skillclaim
-cd skillclaim
-npm install
-npm run build
-```
-
-Run the deterministic demo on the fixture repo (no model, no network):
+Run the example on the checked-in fixture (no model, no network). This is the example the gate runs:
 
 ```bash
 node dist/cli.js run fixtures/fixture-skill \
@@ -32,7 +31,7 @@ node dist/cli.js run fixtures/fixture-skill \
   --tasks fixtures/fixture-tasks \
   --agent command \
   --agent-cmd "node $PWD/fixtures/fake-agent.mjs" \
-  --runs 3 --seed 42 --out /tmp/skillclaim-demo
+  --runs 2 --seed 42 --out skillclaim-demo
 ```
 
 Run a published benchmark (fetches the skill at its pinned commit, runs the tasks, writes results):
@@ -112,11 +111,33 @@ benchmarks/
 
 ## How to add a skill
 
+The runnable example is checked in: `fixtures/fixture-skill` (a `SKILL.md`), `fixtures/fixture-tasks` (two tasks with `prompt.md`, `task.json` and `check.mjs`) and `fixtures/fixture-repo`. The Quickstart command runs it, the gate runs it, and `test/fixtures.test.ts` runs it. Copy those files as your starting point.
+
+For a published benchmark:
+
 1. Copy a benchmark folder (for example `benchmarks/headroom`) to `benchmarks/<skill>` and edit `manifest.json`.
 2. Pin the commit in `benchmarks/lock.json` with SHA-256 hashes for every file you need.
 3. Quote each concrete claim word for word in `manifest.json`, with a source link and the date you read it.
 4. Write one test per claim: metric, operator, expected value, tolerance, and the check script. If you cannot test it honestly with free local resources, set `"testable": false` and say why.
 5. Run `node dist/cli.js benchmark <skill>`, then `node dist/cli.js verify results/<skill>-<agent>.json`, and commit the JSON and the `.md` summary.
+
+### Manifest defaults
+
+`benchmarks/<skill>/manifest.json` is the only config file. The optional fields of its `run` block have these defaults. A bad optional value uses the default and prints one warning.
+
+| Field | Default | Allowed values |
+| --- | --- | --- |
+| `promptMode` | `"mention"` | `"mention"` (with-skill prompt names the skill) or `"none"` |
+| `skillLayout` | `"single"` | `"single"` (one `SKILL.md`) or `"skills-dir"` (every folder under `skills/`) |
+| `placebo` | `true` | `true` (run the empty-folder arm) or `false` |
+| `runs` | `1` | integer >= 1 |
+| `seed` | `42` | number |
+| `timeoutMs` | `300000` | number > 0 |
+| `checkTimeoutMs` | `60000` | number > 0 |
+| `contextLimit` | `32768` | number > 0 (opencode local model context) |
+| `outputLimit` | `4096` | number > 0 (opencode local model output) |
+
+Required fields: `agent`, `tasks`, `repo`. `VLLM_API_KEY` (or the env var named in `apiKeyEnv`) is an optional environment variable for a local endpoint; without it the local endpoint is called without a key.
 
 ## What a claim test looks like
 
@@ -164,18 +185,18 @@ node dist/cli.js verify results/headroom-command.json
 | Adapter | What it runs | Notes |
 | --- | --- | --- |
 | `openai` | Any OpenAI-compatible `/chat/completions` endpoint | Default `--base-url http://127.0.0.1:18020/v1`. Single-turn, `temperature: 0`. Saves the reply to `agent-output.md`. No tool use. |
-| `command` | Any shell command (`--agent-cmd`) | Placeholders `{prompt}`, `{prompt_file}`, `{workdir}`, `{skill_dir}`. Env: `SKILLCLAIM_PROMPT`, `SKILLCLAIM_PROMPT_FILE`, `SKILLCLAIM_WORKDIR`, `SKILLCLAIM_WITH_SKILL`, `SKILLCLAIM_SKILL_DIR`, `SKILLCLAIM_SKILL_NAME`. Print `SKILLCLAIM_USAGE {"tokensIn":..,"tokensOut":..,"costUsd":..}` for usage. |
+| `command` | Any shell command (`--agent-cmd`) | Example adapter: `fixtures/fake-agent.mjs`, run by the Quickstart command, the gate and `test/fixtures.test.ts`. Placeholders `{prompt}`, `{prompt_file}`, `{workdir}`, `{skill_dir}`. Env: `SKILLCLAIM_PROMPT`, `SKILLCLAIM_PROMPT_FILE`, `SKILLCLAIM_WORKDIR`, `SKILLCLAIM_WITH_SKILL`, `SKILLCLAIM_SKILL_DIR`, `SKILLCLAIM_SKILL_NAME`. Print `SKILLCLAIM_USAGE {"tokensIn":..,"tokensOut":..,"costUsd":..}` for usage. |
 | `claude` | `claude -p --output-format json --permission-mode acceptEdits` | Headless Claude Code. Reads `usage` and `total_cost_usd`. Needs a logged-in Claude Code. |
 | `opencode` | `opencode run --standalone --format json --auto --model <model> <prompt>` | Tool-using coding agent. With `--base-url`, writes an isolated OpenAI-compatible config; `HOME` is isolated so only workspace skills are visible. Saves `opencode-output.jsonl`; reads tokens and cost from it. |
 
 ## Tests and gate
 
-```bash
-npm test              # unit tests: runner, pairing math, claims, verify, reports
-bash scripts/gate.sh  # build + tests + fixture dry run + real headroom benchmark + verify
-```
+`npm run gate` (same as `bash scripts/gate.sh`) is the one gate. It builds, runs the unit tests, runs the README fixture example, runs the headroom benchmark and verifies the committed results. CI calls the same script on push and pull_request for Node 22 and 24 (`.github/workflows/ci.yml`).
 
-CI runs on push and pull_request for Node 22 and 24 with `contents: read` (`.github/workflows/ci.yml`).
+```bash
+npm test        # unit tests: runner, pairing math, stats, config defaults, verify, reports, fixtures
+npm run gate    # the one gate
+```
 
 ## Still needed
 
