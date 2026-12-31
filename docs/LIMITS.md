@@ -1,0 +1,35 @@
+# Limits
+
+skillclaim reports what a small public test can show. Read these limits before
+you trust a verdict.
+
+## What the verdicts mean
+
+- **supported**: the measured value met the claim's own number on this test, within the stated tolerance.
+- **not supported**: the measured value missed the claim's own number on this test. The claim may still hold on other inputs.
+- **untestable**: the claim could not be tested here. This covers: needs a paid API, needs a logged-in coding agent, needs a third-arm baseline, needs datasets that are not published, or the run did not complete (model down, crash). It is not a negative verdict.
+
+## Test limits
+
+- **Small samples.** Most benchmarks run 1 to 3 runs per arm on 2 to 4 tasks. The 95% intervals are wide. A small run is a signal, not proof.
+- **Synthetic fixtures.** The headroom benchmark uses our own fixtures: a 120-line grep output, a 200-row JSON array, an 80-test pytest log, and a 9-function Python file. They are not the upstream Headroom benchmark workloads, and the README's own numbers come from those upstream workloads.
+- **Words, not model tokens.** The headroom test counts whitespace-split words as a neutral proxy for tokens. It does not use the skill's own chars/4 estimator. Word counts and model tokens differ.
+- **Helper scripts, not model behavior.** The headroom agent is a fixed local script. It runs the skill's helper scripts when the skill is present. It does not test whether a model decides to use the skill, or how well the skill rules work in a real conversation.
+- **No LLM judge.** Every pass/fail comes from a deterministic check script. Weak checks give weak results.
+- **One test per claim.** A claim is tested one way. A different fixture could give a different result. The verdict applies to the test as written.
+- **The pinned commit matters.** Skills change. A verdict is tied to the pinned commit SHA in `benchmarks/lock.json` and to the skill's SHA-256 in the results file. Re-read the README before repeating an old run on a new commit.
+
+## Environment limits
+
+- **The local model is down on this box.** The OpenAI-compatible endpoint at `http://127.0.0.1:18020/v1` (qwen4 in container `qwen4-qwen4-1`) exits with a CUDA out-of-memory error while loading on the 24 GB RTX 3090. The caveman run was attempted on 2026-12-31; all 4 agent calls failed with `fetch failed` and every caveman claim is reported as untestable. Its results file is kept as a record of the attempt.
+- **No agent CLI is logged in.** `claude`, `codex` and `gemini` are installed but not authenticated. The superpowers claims need a tool-using agent with plugin and hook support, so they cannot run here now.
+- **The openai adapter is single-turn with no tool use.** It cannot edit repo files or run commands. It fits Q&A and single-file tasks. File-editing claims need a tool-using agent.
+- **Temperature 0 is not determinism.** The openai adapter sends `temperature: 0`, but a model can still answer differently across runs, and some servers ignore the value. The environment block records what was sent.
+- **Cost for the local model is 0.** Local endpoint runs record cost 0 unless per-token prices are given.
+
+## Scope limits
+
+- **The whole product, not the skill alone.** Caveman's headline numbers cover the caveman CLI, proxy, Blocks and trim-2. Those are not part of the `/caveman` skill, so claims about them are marked untestable here even though they are measurable elsewhere.
+- **Third-party research is not re-run.** Some claims cite papers or other labs (Adobe Research, JetBrains, Elastic). skillclaim does not re-run those; it marks them untestable here and lists what a test would need.
+- **No network calls except the agent or model.** The fetch of a pinned skill tarball from GitHub codeload happens once per commit during `benchmark`, and is cached in `.skillclaim-cache/`. It checks SHA-256 hashes before use. The `run` command makes no network calls of its own.
+- **Not published to npm.** Run it from a checkout with `node dist/cli.js`.

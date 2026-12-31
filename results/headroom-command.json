@@ -1,0 +1,750 @@
+{
+  "tool": "skillclaim",
+  "schema": 1,
+  "version": "0.2.0",
+  "generatedAt": "2026-12-31T19:13:47.341Z",
+  "environment": {
+    "date": "2026-12-31T19:13:47.341Z",
+    "node": "v22.23.2",
+    "platform": "linux",
+    "release": "7.0.0-56-generic",
+    "arch": "x64",
+    "machine": "ubuntu",
+    "cpuModel": "AMD Ryzen 9 3900X 12-Core Processor",
+    "agent": {
+      "name": "command",
+      "version": "command: node /home/joe/PROJECTS/skillclaim/benchmarks/headroom/agent.mjs"
+    },
+    "model": null,
+    "temperature": null,
+    "seed": 42,
+    "runs": 3,
+    "skill": {
+      "name": "headroom",
+      "sha256": "b202b09e29056967a04a3cd74bfd05218dcb867d84c8bd5db8946eb51b2cfdbc",
+      "sourceRepo": "https://github.com/roman-ryzenadvanced/headroom-skill",
+      "sourceCommit": "118466d7737ebc42806c331e44bd251b5222d59b",
+      "license": "Apache-2.0"
+    }
+  },
+  "skill": {
+    "name": "headroom",
+    "dir": "/home/joe/PROJECTS/skillclaim/.skillclaim-cache/headroom"
+  },
+  "repo": "/home/joe/PROJECTS/skillclaim/benchmarks/headroom/repo",
+  "tasksDir": "/home/joe/PROJECTS/skillclaim/benchmarks/headroom/tasks",
+  "agent": "command",
+  "runs": 3,
+  "seed": 42,
+  "tasks": [
+    {
+      "id": "01-log-compress"
+    },
+    {
+      "id": "02-search-compress"
+    },
+    {
+      "id": "03-json-compress"
+    },
+    {
+      "id": "04-code-compress"
+    }
+  ],
+  "runsData": [
+    {
+      "taskId": "01-log-compress",
+      "run": 1,
+      "withSkill": true,
+      "order": 1,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 77,
+      "tokensIn": 0,
+      "tokensOut": 615,
+      "costUsd": 0,
+      "error": "check exited with code 1: check failed: missing: AssertionError"
+    },
+    {
+      "taskId": "01-log-compress",
+      "run": 1,
+      "withSkill": false,
+      "order": 2,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 44,
+      "tokensIn": 0,
+      "tokensOut": 1096,
+      "costUsd": 0,
+      "error": "check exited with code 1: check failed: 78 PASSED line(s) kept; only 0.0% fewer words (need 40%)"
+    },
+    {
+      "taskId": "01-log-compress",
+      "run": 2,
+      "withSkill": false,
+      "order": 3,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 29,
+      "tokensIn": 0,
+      "tokensOut": 1096,
+      "costUsd": 0,
+      "error": "check exited with code 1: check failed: 78 PASSED line(s) kept; only 0.0% fewer words (need 40%)"
+    },
+    {
+      "taskId": "01-log-compress",
+      "run": 2,
+      "withSkill": true,
+      "order": 4,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 104,
+      "tokensIn": 0,
+      "tokensOut": 615,
+      "costUsd": 0,
+      "error": "check exited with code 1: check failed: missing: AssertionError"
+    },
+    {
+      "taskId": "01-log-compress",
+      "run": 3,
+      "withSkill": true,
+      "order": 5,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 82,
+      "tokensIn": 0,
+      "tokensOut": 615,
+      "costUsd": 0,
+      "error": "check exited with code 1: check failed: missing: AssertionError"
+    },
+    {
+      "taskId": "01-log-compress",
+      "run": 3,
+      "withSkill": false,
+      "order": 6,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 29,
+      "tokensIn": 0,
+      "tokensOut": 1096,
+      "costUsd": 0,
+      "error": "check exited with code 1: check failed: 78 PASSED line(s) kept; only 0.0% fewer words (need 40%)"
+    },
+    {
+      "taskId": "02-search-compress",
+      "run": 1,
+      "withSkill": true,
+      "order": 7,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 84,
+      "tokensIn": 0,
+      "tokensOut": 310,
+      "costUsd": 0
+    },
+    {
+      "taskId": "02-search-compress",
+      "run": 1,
+      "withSkill": false,
+      "order": 8,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 31,
+      "tokensIn": 0,
+      "tokensOut": 844,
+      "costUsd": 0,
+      "error": "check exited with code 1: check failed: 120 lines kept (max 60); only 0.0% fewer words (need 50%)"
+    },
+    {
+      "taskId": "02-search-compress",
+      "run": 2,
+      "withSkill": false,
+      "order": 9,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 28,
+      "tokensIn": 0,
+      "tokensOut": 844,
+      "costUsd": 0,
+      "error": "check exited with code 1: check failed: 120 lines kept (max 60); only 0.0% fewer words (need 50%)"
+    },
+    {
+      "taskId": "02-search-compress",
+      "run": 2,
+      "withSkill": true,
+      "order": 10,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 79,
+      "tokensIn": 0,
+      "tokensOut": 310,
+      "costUsd": 0
+    },
+    {
+      "taskId": "02-search-compress",
+      "run": 3,
+      "withSkill": true,
+      "order": 11,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 77,
+      "tokensIn": 0,
+      "tokensOut": 310,
+      "costUsd": 0
+    },
+    {
+      "taskId": "02-search-compress",
+      "run": 3,
+      "withSkill": false,
+      "order": 12,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 34,
+      "tokensIn": 0,
+      "tokensOut": 844,
+      "costUsd": 0,
+      "error": "check exited with code 1: check failed: 120 lines kept (max 60); only 0.0% fewer words (need 50%)"
+    },
+    {
+      "taskId": "03-json-compress",
+      "run": 1,
+      "withSkill": false,
+      "order": 13,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 30,
+      "tokensIn": 0,
+      "tokensOut": 4010,
+      "costUsd": 0,
+      "error": "check exited with code 1: check failed: 200 rows kept (max 60); only 0.0% fewer words (need 60%)"
+    },
+    {
+      "taskId": "03-json-compress",
+      "run": 1,
+      "withSkill": true,
+      "order": 14,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 85,
+      "tokensIn": 0,
+      "tokensOut": 270,
+      "costUsd": 0
+    },
+    {
+      "taskId": "03-json-compress",
+      "run": 2,
+      "withSkill": true,
+      "order": 15,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 83,
+      "tokensIn": 0,
+      "tokensOut": 270,
+      "costUsd": 0
+    },
+    {
+      "taskId": "03-json-compress",
+      "run": 2,
+      "withSkill": false,
+      "order": 16,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 32,
+      "tokensIn": 0,
+      "tokensOut": 4010,
+      "costUsd": 0,
+      "error": "check exited with code 1: check failed: 200 rows kept (max 60); only 0.0% fewer words (need 60%)"
+    },
+    {
+      "taskId": "03-json-compress",
+      "run": 3,
+      "withSkill": true,
+      "order": 17,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 85,
+      "tokensIn": 0,
+      "tokensOut": 270,
+      "costUsd": 0
+    },
+    {
+      "taskId": "03-json-compress",
+      "run": 3,
+      "withSkill": false,
+      "order": 18,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 33,
+      "tokensIn": 0,
+      "tokensOut": 4010,
+      "costUsd": 0,
+      "error": "check exited with code 1: check failed: 200 rows kept (max 60); only 0.0% fewer words (need 60%)"
+    },
+    {
+      "taskId": "04-code-compress",
+      "run": 1,
+      "withSkill": false,
+      "order": 19,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 28,
+      "tokensIn": 0,
+      "tokensOut": 736,
+      "costUsd": 0,
+      "error": "check exited with code 1: check failed: body line kept: total += amount * weight; body line kept: for row in rows:; body line kept: return float(round(total, 2)); only 0.0% fewer words (need 40%)"
+    },
+    {
+      "taskId": "04-code-compress",
+      "run": 1,
+      "withSkill": true,
+      "order": 20,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 79,
+      "tokensIn": 0,
+      "tokensOut": 236,
+      "costUsd": 0
+    },
+    {
+      "taskId": "04-code-compress",
+      "run": 2,
+      "withSkill": false,
+      "order": 21,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 29,
+      "tokensIn": 0,
+      "tokensOut": 736,
+      "costUsd": 0,
+      "error": "check exited with code 1: check failed: body line kept: total += amount * weight; body line kept: for row in rows:; body line kept: return float(round(total, 2)); only 0.0% fewer words (need 40%)"
+    },
+    {
+      "taskId": "04-code-compress",
+      "run": 2,
+      "withSkill": true,
+      "order": 22,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 80,
+      "tokensIn": 0,
+      "tokensOut": 236,
+      "costUsd": 0
+    },
+    {
+      "taskId": "04-code-compress",
+      "run": 3,
+      "withSkill": true,
+      "order": 23,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 78,
+      "tokensIn": 0,
+      "tokensOut": 236,
+      "costUsd": 0
+    },
+    {
+      "taskId": "04-code-compress",
+      "run": 3,
+      "withSkill": false,
+      "order": 24,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 31,
+      "tokensIn": 0,
+      "tokensOut": 736,
+      "costUsd": 0,
+      "error": "check exited with code 1: check failed: body line kept: total += amount * weight; body line kept: for row in rows:; body line kept: return float(round(total, 2)); only 0.0% fewer words (need 40%)"
+    }
+  ],
+  "summary": {
+    "pairs": 12,
+    "passes": {
+      "withSkill": 9,
+      "withoutSkill": 0
+    },
+    "passRate": {
+      "withSkill": 0.75,
+      "withoutSkill": 0,
+      "diff": 0.75,
+      "ci95": [
+        0.37784459510083057,
+        0.9110583316059453
+      ]
+    },
+    "metrics": {
+      "durationMs": {
+        "pairs": 12,
+        "withMean": 82.75,
+        "withoutMean": 31.5,
+        "diff": 51.25,
+        "ci95": [
+          46.16458333333333,
+          56.5
+        ]
+      },
+      "tokensIn": {
+        "pairs": 12,
+        "withMean": 0,
+        "withoutMean": 0,
+        "diff": 0,
+        "ci95": [
+          0,
+          0
+        ]
+      },
+      "tokensOut": {
+        "pairs": 12,
+        "withMean": 357.75,
+        "withoutMean": 1671.5,
+        "diff": -1313.75,
+        "ci95": [
+          -2125.3333333333335,
+          -507.8333333333333
+        ]
+      },
+      "costUsd": {
+        "pairs": 12,
+        "withMean": 0,
+        "withoutMean": 0,
+        "diff": 0,
+        "ci95": [
+          0,
+          0
+        ]
+      }
+    },
+    "perTask": [
+      {
+        "taskId": "01-log-compress",
+        "pairs": 3,
+        "withPass": 0,
+        "withoutPass": 0,
+        "passRateWith": 0,
+        "passRateWithout": 0,
+        "diff": 0,
+        "ci95": [
+          -0.5614970317550454,
+          0.5614970317550454
+        ],
+        "durationMs": {
+          "pairs": 3,
+          "withMean": 87.66666666666667,
+          "withoutMean": 34,
+          "diff": 53.666666666666664,
+          "ci95": [
+            33,
+            75
+          ]
+        }
+      },
+      {
+        "taskId": "02-search-compress",
+        "pairs": 3,
+        "withPass": 3,
+        "withoutPass": 0,
+        "passRateWith": 1,
+        "passRateWithout": 0,
+        "diff": 1,
+        "ci95": [
+          0.20592328245977842,
+          1
+        ],
+        "durationMs": {
+          "pairs": 3,
+          "withMean": 80,
+          "withoutMean": 31,
+          "diff": 49,
+          "ci95": [
+            43,
+            53
+          ]
+        }
+      },
+      {
+        "taskId": "03-json-compress",
+        "pairs": 3,
+        "withPass": 3,
+        "withoutPass": 0,
+        "passRateWith": 1,
+        "passRateWithout": 0,
+        "diff": 1,
+        "ci95": [
+          0.20592328245977842,
+          1
+        ],
+        "durationMs": {
+          "pairs": 3,
+          "withMean": 84.33333333333333,
+          "withoutMean": 31.666666666666668,
+          "diff": 52.666666666666664,
+          "ci95": [
+            51,
+            55
+          ]
+        }
+      },
+      {
+        "taskId": "04-code-compress",
+        "pairs": 3,
+        "withPass": 3,
+        "withoutPass": 0,
+        "passRateWith": 1,
+        "passRateWithout": 0,
+        "diff": 1,
+        "ci95": [
+          0.20592328245977842,
+          1
+        ],
+        "durationMs": {
+          "pairs": 3,
+          "withMean": 79,
+          "withoutMean": 29.333333333333332,
+          "diff": 49.666666666666664,
+          "ci95": [
+            47,
+            51
+          ]
+        }
+      }
+    ],
+    "verdict": "helped",
+    "verdictNote": "The 95% interval for the pass-rate difference is above zero."
+  },
+  "claim": {
+    "skill": "headroom",
+    "sourceCommit": "118466d7737ebc42806c331e44bd251b5222d59b",
+    "claims": [
+      {
+        "id": "headroom-fewer-tokens",
+        "quote": "60–95% fewer tokens · no proxy required · drop-in agent rules · helper scripts · reversible",
+        "source": "https://github.com/roman-ryzenadvanced/headroom-skill/blob/118466d7737ebc42806c331e44bd251b5222d59b/README.md (header)",
+        "dateRead": "2026-12-31",
+        "testable": true,
+        "test": {
+          "metric": "tokensOutReductionPct",
+          "op": ">=",
+          "expected": 60,
+          "tolerance": 0,
+          "description": "Output words with the skill scripts must be at least 60% lower than the raw tool output across the 4 fixture tasks."
+        }
+      },
+      {
+        "id": "headroom-json-rows",
+        "quote": "Compress a 1000-row JSON tool result to ~50 most informative rows",
+        "source": "https://github.com/roman-ryzenadvanced/headroom-skill/blob/118466d7737ebc42806c331e44bd251b5222d59b/README.md (Get started, helper scripts)",
+        "dateRead": "2026-12-31",
+        "testable": true,
+        "test": {
+          "metric": "passRateWith",
+          "op": ">=",
+          "expected": 1,
+          "tolerance": 0,
+          "tasks": [
+            "03-json-compress"
+          ],
+          "description": "Given 200 JSON rows, the check passes when out.txt is valid JSON with at most 60 rows, all 4 error rows kept, and at least 60% fewer words. The fixture is 200 rows, not 1000, so the row cap is the claim's ~50 plus slack."
+        }
+      },
+      {
+        "id": "headroom-log-errors",
+        "quote": "Keep errors / stack traces / summary; drop passing tests",
+        "source": "https://github.com/roman-ryzenadvanced/headroom-skill/blob/118466d7737ebc42806c331e44bd251b5222d59b/README.md (six Headroom transforms table, LogCompressor)",
+        "dateRead": "2026-12-31",
+        "testable": true,
+        "test": {
+          "metric": "passRateWith",
+          "op": ">=",
+          "expected": 1,
+          "tolerance": 0,
+          "tasks": [
+            "01-log-compress"
+          ],
+          "description": "Check passes when out.txt keeps both failing test names, the AssertionError and ValueError traceback lines, the summary line, has no PASSED lines, and is at least 40% smaller in words."
+        }
+      },
+      {
+        "id": "headroom-search-bm25",
+        "quote": "BM25-style relevance selection over grep/ripgrep output",
+        "source": "https://github.com/roman-ryzenadvanced/headroom-skill/blob/118466d7737ebc42806c331e44bd251b5222d59b/README.md (six Headroom transforms table, SearchCompressor)",
+        "dateRead": "2026-12-31",
+        "testable": true,
+        "test": {
+          "metric": "passRateWith",
+          "op": ">=",
+          "expected": 1,
+          "tolerance": 0,
+          "tasks": [
+            "02-search-compress"
+          ],
+          "description": "Check passes when out.txt keeps all 8 lines relevant to the query, has at most 60 lines, and is at least 50% smaller in words."
+        }
+      },
+      {
+        "id": "headroom-code-signatures",
+        "quote": "AST-aware code compression (signatures kept, bodies cut)",
+        "source": "https://github.com/roman-ryzenadvanced/headroom-skill/blob/118466d7737ebc42806c331e44bd251b5222d59b/README.md (six Headroom transforms table, CodeCompressor)",
+        "dateRead": "2026-12-31",
+        "testable": true,
+        "test": {
+          "metric": "passRateWith",
+          "op": ">=",
+          "expected": 1,
+          "tolerance": 0,
+          "tasks": [
+            "04-code-compress"
+          ],
+          "description": "Check passes when out.txt keeps the 4 imports and all 9 function signatures, drops function body statements, and is at least 40% smaller in words."
+        }
+      },
+      {
+        "id": "headroom-verbosity-output",
+        "quote": "Model output (verbosity L2) | baseline | −25–30% | ~28%",
+        "source": "https://github.com/roman-ryzenadvanced/headroom-skill/blob/118466d7737ebc42806c331e44bd251b5222d59b/README.md (What you get table)",
+        "dateRead": "2026-12-31",
+        "testable": false,
+        "reason": "Untestable here: needs a live LLM answering prompts with and without the verbosity prompt. The local model endpoint at 127.0.0.1:18020 is down (the qwen4 container exits with a CUDA out-of-memory error), and no paid API is used.",
+        "proposedTest": "Ask the same N prompts with and without prompts/verbosity_steering.md at level 2, compare output tokens."
+      },
+      {
+        "id": "headroom-upstream-ratios",
+        "quote": "Realistic savings on common agent workloads (numbers from the upstream Headroom benchmarks; the portable skill targets the same ratios)",
+        "source": "https://github.com/roman-ryzenadvanced/headroom-skill/blob/118466d7737ebc42806c331e44bd251b5222d59b/README.md (What you get)",
+        "dateRead": "2026-12-31",
+        "testable": false,
+        "reason": "Untestable here as stated: the upstream workload datasets (100-result code search, SRE incident log, GitHub issue triage JSON) are not shipped with this skill or with skillclaim, so the exact before/after numbers cannot be reproduced. The headroom-fewer-tokens test measures the same promise on our own synthetic fixtures instead.",
+        "proposedTest": "Publish the upstream input files and rerun the matching helper scripts on them."
+      }
+    ],
+    "verdicts": [
+      {
+        "id": "headroom-fewer-tokens",
+        "quote": "60–95% fewer tokens · no proxy required · drop-in agent rules · helper scripts · reversible",
+        "source": "https://github.com/roman-ryzenadvanced/headroom-skill/blob/118466d7737ebc42806c331e44bd251b5222d59b/README.md (header)",
+        "dateRead": "2026-12-31",
+        "verdict": "supported",
+        "metric": "tokensOutReductionPct",
+        "op": ">=",
+        "expected": 60,
+        "tolerance": 0,
+        "observed": 78.6,
+        "pairs": 12
+      },
+      {
+        "id": "headroom-json-rows",
+        "quote": "Compress a 1000-row JSON tool result to ~50 most informative rows",
+        "source": "https://github.com/roman-ryzenadvanced/headroom-skill/blob/118466d7737ebc42806c331e44bd251b5222d59b/README.md (Get started, helper scripts)",
+        "dateRead": "2026-12-31",
+        "verdict": "supported",
+        "metric": "passRateWith",
+        "op": ">=",
+        "expected": 1,
+        "tolerance": 0,
+        "observed": 1,
+        "pairs": 12
+      },
+      {
+        "id": "headroom-log-errors",
+        "quote": "Keep errors / stack traces / summary; drop passing tests",
+        "source": "https://github.com/roman-ryzenadvanced/headroom-skill/blob/118466d7737ebc42806c331e44bd251b5222d59b/README.md (six Headroom transforms table, LogCompressor)",
+        "dateRead": "2026-12-31",
+        "verdict": "not_supported",
+        "metric": "passRateWith",
+        "op": ">=",
+        "expected": 1,
+        "tolerance": 0,
+        "observed": 0,
+        "pairs": 12,
+        "reason": "Measured 0 compared with expected >= 1 (tolerance 0)."
+      },
+      {
+        "id": "headroom-search-bm25",
+        "quote": "BM25-style relevance selection over grep/ripgrep output",
+        "source": "https://github.com/roman-ryzenadvanced/headroom-skill/blob/118466d7737ebc42806c331e44bd251b5222d59b/README.md (six Headroom transforms table, SearchCompressor)",
+        "dateRead": "2026-12-31",
+        "verdict": "supported",
+        "metric": "passRateWith",
+        "op": ">=",
+        "expected": 1,
+        "tolerance": 0,
+        "observed": 1,
+        "pairs": 12
+      },
+      {
+        "id": "headroom-code-signatures",
+        "quote": "AST-aware code compression (signatures kept, bodies cut)",
+        "source": "https://github.com/roman-ryzenadvanced/headroom-skill/blob/118466d7737ebc42806c331e44bd251b5222d59b/README.md (six Headroom transforms table, CodeCompressor)",
+        "dateRead": "2026-12-31",
+        "verdict": "supported",
+        "metric": "passRateWith",
+        "op": ">=",
+        "expected": 1,
+        "tolerance": 0,
+        "observed": 1,
+        "pairs": 12
+      },
+      {
+        "id": "headroom-verbosity-output",
+        "quote": "Model output (verbosity L2) | baseline | −25–30% | ~28%",
+        "source": "https://github.com/roman-ryzenadvanced/headroom-skill/blob/118466d7737ebc42806c331e44bd251b5222d59b/README.md (What you get table)",
+        "dateRead": "2026-12-31",
+        "verdict": "untestable",
+        "reason": "Untestable here: needs a live LLM answering prompts with and without the verbosity prompt. The local model endpoint at 127.0.0.1:18020 is down (the qwen4 container exits with a CUDA out-of-memory error), and no paid API is used."
+      },
+      {
+        "id": "headroom-upstream-ratios",
+        "quote": "Realistic savings on common agent workloads (numbers from the upstream Headroom benchmarks; the portable skill targets the same ratios)",
+        "source": "https://github.com/roman-ryzenadvanced/headroom-skill/blob/118466d7737ebc42806c331e44bd251b5222d59b/README.md (What you get)",
+        "dateRead": "2026-12-31",
+        "verdict": "untestable",
+        "reason": "Untestable here as stated: the upstream workload datasets (100-result code search, SRE incident log, GitHub issue triage JSON) are not shipped with this skill or with skillclaim, so the exact before/after numbers cannot be reproduced. The headroom-fewer-tokens test measures the same promise on our own synthetic fixtures instead."
+      }
+    ]
+  }
+}

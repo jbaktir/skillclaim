@@ -1,0 +1,342 @@
+{
+  "tool": "skillclaim",
+  "schema": 1,
+  "version": "0.2.0",
+  "generatedAt": "2026-12-31T19:13:45.081Z",
+  "environment": {
+    "date": "2026-12-31T19:13:45.081Z",
+    "node": "v22.23.2",
+    "platform": "linux",
+    "release": "7.0.0-56-generic",
+    "arch": "x64",
+    "machine": "ubuntu",
+    "cpuModel": "AMD Ryzen 9 3900X 12-Core Processor",
+    "agent": {
+      "name": "openai",
+      "version": "openai-compat/1 (single-turn, temperature 0)"
+    },
+    "model": "qwen4",
+    "temperature": 0,
+    "seed": 42,
+    "runs": 1,
+    "skill": {
+      "name": "caveman",
+      "sha256": "415d43518f2b1a9498c15a445d4657117b129ee5e81b19454ce348439cc6672b",
+      "sourceRepo": "https://github.com/JuliusBrussee/caveman",
+      "sourceCommit": "95227c7c981aa64e97c2398cb3d704e2612fe4b7",
+      "license": "Apache-2.0"
+    }
+  },
+  "skill": {
+    "name": "caveman",
+    "dir": "/home/joe/PROJECTS/skillclaim/.skillclaim-cache/caveman/skills/caveman"
+  },
+  "repo": "/home/joe/PROJECTS/skillclaim/benchmarks/caveman/repo",
+  "tasksDir": "/home/joe/PROJECTS/skillclaim/benchmarks/caveman/tasks",
+  "agent": "openai",
+  "runs": 1,
+  "seed": 42,
+  "tasks": [
+    {
+      "id": "01-explain-failure"
+    },
+    {
+      "id": "02-fix-sql"
+    }
+  ],
+  "runsData": [
+    {
+      "taskId": "01-explain-failure",
+      "run": 1,
+      "withSkill": true,
+      "order": 1,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": null,
+      "timedOut": false,
+      "durationMs": 22,
+      "tokensIn": null,
+      "tokensOut": null,
+      "costUsd": null,
+      "error": "fetch failed"
+    },
+    {
+      "taskId": "01-explain-failure",
+      "run": 1,
+      "withSkill": false,
+      "order": 2,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": null,
+      "timedOut": false,
+      "durationMs": 1,
+      "tokensIn": null,
+      "tokensOut": null,
+      "costUsd": null,
+      "error": "fetch failed"
+    },
+    {
+      "taskId": "02-fix-sql",
+      "run": 1,
+      "withSkill": false,
+      "order": 3,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": null,
+      "timedOut": false,
+      "durationMs": 1,
+      "tokensIn": null,
+      "tokensOut": null,
+      "costUsd": null,
+      "error": "fetch failed"
+    },
+    {
+      "taskId": "02-fix-sql",
+      "run": 1,
+      "withSkill": true,
+      "order": 4,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": null,
+      "timedOut": false,
+      "durationMs": 1,
+      "tokensIn": null,
+      "tokensOut": null,
+      "costUsd": null,
+      "error": "fetch failed"
+    }
+  ],
+  "summary": {
+    "pairs": 2,
+    "passes": {
+      "withSkill": 0,
+      "withoutSkill": 0
+    },
+    "passRate": {
+      "withSkill": 0,
+      "withoutSkill": 0,
+      "diff": 0,
+      "ci95": [
+        -0.6576197724933469,
+        0.6576197724933469
+      ]
+    },
+    "metrics": {
+      "durationMs": {
+        "pairs": 2,
+        "withMean": 11.5,
+        "withoutMean": 1,
+        "diff": 10.5,
+        "ci95": [
+          0,
+          21
+        ]
+      },
+      "tokensIn": null,
+      "tokensOut": null,
+      "costUsd": null
+    },
+    "perTask": [
+      {
+        "taskId": "01-explain-failure",
+        "pairs": 1,
+        "withPass": 0,
+        "withoutPass": 0,
+        "passRateWith": 0,
+        "passRateWithout": 0,
+        "diff": 0,
+        "ci95": [
+          -0.7934506856227626,
+          0.7934506856227626
+        ],
+        "durationMs": {
+          "pairs": 1,
+          "withMean": 22,
+          "withoutMean": 1,
+          "diff": 21,
+          "ci95": [
+            21,
+            21
+          ]
+        }
+      },
+      {
+        "taskId": "02-fix-sql",
+        "pairs": 1,
+        "withPass": 0,
+        "withoutPass": 0,
+        "passRateWith": 0,
+        "passRateWithout": 0,
+        "diff": 0,
+        "ci95": [
+          -0.7934506856227626,
+          0.7934506856227626
+        ],
+        "durationMs": {
+          "pairs": 1,
+          "withMean": 1,
+          "withoutMean": 1,
+          "diff": 0,
+          "ci95": [
+            0,
+            0
+          ]
+        }
+      }
+    ],
+    "verdict": "no clear pass-rate difference",
+    "verdictNote": "The 95% interval for the pass-rate difference includes zero."
+  },
+  "claim": {
+    "skill": "caveman",
+    "sourceCommit": "95227c7c981aa64e97c2398cb3d704e2612fe4b7",
+    "claims": [
+      {
+        "id": "caveman-say-less",
+        "quote": "Caveman make your AI agent say less and read less. Code stay exact. Brain still big.",
+        "source": "https://github.com/JuliusBrussee/caveman/blob/95227c7c981aa64e97c2398cb3d704e2612fe4b7/README.md (intro)",
+        "dateRead": "2026-12-31",
+        "testable": true,
+        "test": {
+          "metric": "tokensOutReductionPct",
+          "op": ">=",
+          "expected": 3,
+          "tolerance": 0,
+          "minPassRateWith": 1,
+          "description": "With the skill, output tokens from the model must be at least 3% lower than with no skill on the 2 tasks, while both tasks still pass their fact checks. The 3% threshold is the README's own number for the voice skill."
+        }
+      },
+      {
+        "id": "caveman-payload-verbatim",
+        "quote": "Code, commands, paths, and error messages untouched, character for character",
+        "source": "https://github.com/JuliusBrussee/caveman/blob/95227c7c981aa64e97c2398cb3d704e2612fe4b7/README.md (Say less: the caveman voice)",
+        "dateRead": "2026-12-31",
+        "testable": true,
+        "test": {
+          "metric": "passRateWith",
+          "op": ">=",
+          "expected": 1,
+          "tolerance": 0,
+          "tasks": [
+            "01-explain-failure",
+            "02-fix-sql"
+          ],
+          "description": "With the skill, both task checks pass: agent-output.md keeps the exact error string, exact file path, exact command and exact table/column names from the prompt."
+        }
+      },
+      {
+        "id": "caveman-concise-baseline",
+        "quote": "3% shorter than \"Answer concisely.\" (ultracave 35%), n=10",
+        "source": "https://github.com/JuliusBrussee/caveman/blob/95227c7c981aa64e97c2398cb3d704e2612fe4b7/README.md (Six rocks table, Say less)",
+        "dateRead": "2026-12-31",
+        "testable": false,
+        "reason": "Untestable here: the claim is measured against a third arm ('Answer concisely.'), and skillclaim pairs only with-skill against without-skill. It also needs a live model; the local endpoint is down.",
+        "proposedTest": "Three arms: no instruction, 'Answer concisely.', and the /caveman skill; n=10 prompts; compare median output tokens."
+      },
+      {
+        "id": "caveman-cheaper-sessions",
+        "quote": "42.9% cheaper whole Claude Code sessions",
+        "source": "https://github.com/JuliusBrussee/caveman/blob/95227c7c981aa64e97c2398cb3d704e2612fe4b7/README.md (header card: 32 coding & ops tasks, Sonnet 5.5, 32 of 32 passed)",
+        "dateRead": "2026-12-31",
+        "testable": false,
+        "reason": "Untestable here: it measures wrapped Claude Code sessions with the caveman proxy on Sonnet 5.5 at paid API prices with prompt-cache billing. Free local resources cannot reproduce the model, the proxy, or the billing.",
+        "proposedTest": "Run the 32 tasks in benchmarks/trim2-bench through Claude Code with and without the proxy on the pinned Sonnet model and compare billed cost."
+      },
+      {
+        "id": "caveman-read-less-sessions",
+        "quote": "Read less: 42.9% cheaper sessions",
+        "source": "https://github.com/JuliusBrussee/caveman/blob/95227c7c981aa64e97c2398cb3d704e2612fe4b7/README.md (Read less section: 32 tasks, Sonnet 5.5, 0 cache busts)",
+        "dateRead": "2026-12-31",
+        "testable": false,
+        "reason": "Untestable here: the trim-2 / old-rocks proxy sits between Claude Code and the paid Anthropic API. It is not part of the /caveman skill, and it cannot run without a paid model and a coding agent login.",
+        "proposedTest": "Same proxy harness as the README's benchmarks/trim2-bench, with Anthropic list prices and cache-write accounting."
+      },
+      {
+        "id": "caveman-blocks-tokens",
+        "quote": "397 → 76 tokens for one test run",
+        "source": "https://github.com/JuliusBrussee/caveman/blob/95227c7c981aa64e97c2398cb3d704e2612fe4b7/README.md (header card, Blocks vs | tail -20)",
+        "dateRead": "2026-12-31",
+        "testable": false,
+        "reason": "Untestable here: Blocks is a caveman CLI proxy feature for shell commands, not part of the /caveman skill. It needs the caveman CLI installed and a coding agent session.",
+        "proposedTest": "Run a test command through the caveman Blocks proxy and tokenize its output with tiktoken o200k_base, against | tail -20."
+      },
+      {
+        "id": "caveman-adobe-cost",
+        "quote": "1.4 to 2.4× cheaper with caveman-style output",
+        "source": "https://github.com/JuliusBrussee/caveman/blob/95227c7c981aa64e97c2398cb3d704e2612fe4b7/README.md (header card, citing arXiv:2606.24083, Adobe Research, eight models)",
+        "dateRead": "2026-12-31",
+        "testable": false,
+        "reason": "Untestable here: this is a third-party paper's result across eight commercial models and five datasets. Neither the runner nor the datasets are in this repo, and it needs paid models.",
+        "proposedTest": "Read the cited paper and rerun its harness with the published prompts and datasets."
+      }
+    ],
+    "verdicts": [
+      {
+        "id": "caveman-say-less",
+        "quote": "Caveman make your AI agent say less and read less. Code stay exact. Brain still big.",
+        "source": "https://github.com/JuliusBrussee/caveman/blob/95227c7c981aa64e97c2398cb3d704e2612fe4b7/README.md (intro)",
+        "dateRead": "2026-12-31",
+        "verdict": "untestable",
+        "metric": "tokensOutReductionPct",
+        "op": ">=",
+        "expected": 3,
+        "tolerance": 0,
+        "observed": null,
+        "reason": "No with-skill run completed, so the claim was not tested: fetch failed"
+      },
+      {
+        "id": "caveman-payload-verbatim",
+        "quote": "Code, commands, paths, and error messages untouched, character for character",
+        "source": "https://github.com/JuliusBrussee/caveman/blob/95227c7c981aa64e97c2398cb3d704e2612fe4b7/README.md (Say less: the caveman voice)",
+        "dateRead": "2026-12-31",
+        "verdict": "untestable",
+        "metric": "passRateWith",
+        "op": ">=",
+        "expected": 1,
+        "tolerance": 0,
+        "observed": null,
+        "reason": "No with-skill run completed, so the claim was not tested: fetch failed"
+      },
+      {
+        "id": "caveman-concise-baseline",
+        "quote": "3% shorter than \"Answer concisely.\" (ultracave 35%), n=10",
+        "source": "https://github.com/JuliusBrussee/caveman/blob/95227c7c981aa64e97c2398cb3d704e2612fe4b7/README.md (Six rocks table, Say less)",
+        "dateRead": "2026-12-31",
+        "verdict": "untestable",
+        "reason": "Untestable here: the claim is measured against a third arm ('Answer concisely.'), and skillclaim pairs only with-skill against without-skill. It also needs a live model; the local endpoint is down."
+      },
+      {
+        "id": "caveman-cheaper-sessions",
+        "quote": "42.9% cheaper whole Claude Code sessions",
+        "source": "https://github.com/JuliusBrussee/caveman/blob/95227c7c981aa64e97c2398cb3d704e2612fe4b7/README.md (header card: 32 coding & ops tasks, Sonnet 5.5, 32 of 32 passed)",
+        "dateRead": "2026-12-31",
+        "verdict": "untestable",
+        "reason": "Untestable here: it measures wrapped Claude Code sessions with the caveman proxy on Sonnet 5.5 at paid API prices with prompt-cache billing. Free local resources cannot reproduce the model, the proxy, or the billing."
+      },
+      {
+        "id": "caveman-read-less-sessions",
+        "quote": "Read less: 42.9% cheaper sessions",
+        "source": "https://github.com/JuliusBrussee/caveman/blob/95227c7c981aa64e97c2398cb3d704e2612fe4b7/README.md (Read less section: 32 tasks, Sonnet 5.5, 0 cache busts)",
+        "dateRead": "2026-12-31",
+        "verdict": "untestable",
+        "reason": "Untestable here: the trim-2 / old-rocks proxy sits between Claude Code and the paid Anthropic API. It is not part of the /caveman skill, and it cannot run without a paid model and a coding agent login."
+      },
+      {
+        "id": "caveman-blocks-tokens",
+        "quote": "397 → 76 tokens for one test run",
+        "source": "https://github.com/JuliusBrussee/caveman/blob/95227c7c981aa64e97c2398cb3d704e2612fe4b7/README.md (header card, Blocks vs | tail -20)",
+        "dateRead": "2026-12-31",
+        "verdict": "untestable",
+        "reason": "Untestable here: Blocks is a caveman CLI proxy feature for shell commands, not part of the /caveman skill. It needs the caveman CLI installed and a coding agent session."
+      },
+      {
+        "id": "caveman-adobe-cost",
+        "quote": "1.4 to 2.4× cheaper with caveman-style output",
+        "source": "https://github.com/JuliusBrussee/caveman/blob/95227c7c981aa64e97c2398cb3d704e2612fe4b7/README.md (header card, citing arXiv:2606.24083, Adobe Research, eight models)",
+        "dateRead": "2026-12-31",
+        "verdict": "untestable",
+        "reason": "Untestable here: this is a third-party paper's result across eight commercial models and five datasets. Neither the runner nor the datasets are in this repo, and it needs paid models."
+      }
+    ]
+  }
+}
