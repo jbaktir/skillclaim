@@ -1,0 +1,1 @@
+Compress the Go build log in fixtures/build.log for the next message. Keep the compile errors, the stack traces, and the summary, and drop the passing package lines. Write the compressed text to out.txt.

@@ -10,6 +10,7 @@ import path from "node:path";
 const workdir = process.env.SKILLCLAIM_WORKDIR ?? process.cwd();
 const mode = process.argv[2] ?? "cmd";
 const minCut = Number(process.argv[3] ?? 20);
+const expectedCommand = process.argv.slice(3).join(" ");
 const metaPath = path.join(workdir, "meta.json");
 const fail = (msg) => {
   console.error("check failed: " + msg);
@@ -30,8 +31,9 @@ if (mode === "cmd") {
   console.log("ok: max cut " + m.maxCut + "%");
 } else if (mode === "latency") {
   if (m.tool !== "rtk") fail("latency ran without rtk");
+  if (expectedCommand && m.command !== expectedCommand) fail(`expected command ${expectedCommand}, got ${m.command}`);
   if (m.avgMs > 25) fail(`average ${m.avgMs} ms is over 25 ms`);
-  console.log("ok: average " + m.avgMs + " ms");
+  console.log(`ok: ${m.command} average ${m.avgMs} ms`);
 } else if (mode === "opencode") {
   const transcript = path.join(workdir, "opencode-output.jsonl");
   if (!existsSync(transcript)) fail("opencode-output.jsonl not found");

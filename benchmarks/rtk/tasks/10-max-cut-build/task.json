@@ -1,0 +1,4 @@
+{
+  "check": "node {taskDir}/../../check.mjs max",
+  "repo": "../../repo-build"
+}

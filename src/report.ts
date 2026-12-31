@@ -94,7 +94,7 @@ export function renderTerminal(results: Results): string {
   }
   lines.push(`Verdict: ${s.verdict} (${s.verdictNote})`);
   if (s.promptTokens) {
-    lines.push(`Prompt tokens (instruction words per arm): skill ${s.promptTokens.skill}, placebo ${s.promptTokens.placebo}, none ${s.promptTokens.none}`);
+    lines.push(`Prompt tokens (cl100k instruction tokens per arm): skill ${s.promptTokens.skill}, placebo ${s.promptTokens.placebo}, none ${s.promptTokens.none}`);
   }
   lines.push("");
 

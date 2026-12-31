@@ -3,7 +3,8 @@ dist/
 skillclaim-results/
 .skillclaim-cache/
 *.log
-!benchmarks/headroom/fixtures/pytest.log
+!benchmarks/headroom/fixtures/*.log
 !benchmarks/rtk/repo/long.log
+!benchmarks/rtk/repo-*/long.log
 results/*/results.json
 skillclaim-demo/

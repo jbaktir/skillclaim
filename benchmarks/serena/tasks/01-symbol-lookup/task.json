@@ -1,5 +1,5 @@
 {
-  "check": "node {taskDir}/../../check.mjs lookup",
+  "check": "node {taskDir}/../../check.mjs lookup src/cart.py 1",
   "leakTerms": [
     "src/cart.py",
     "line 1"

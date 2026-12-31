@@ -225,7 +225,7 @@ export function renderSummaryMarkdown(results: Results, manifest?: BenchmarkMani
   if (manifest) lines.push(`- Reproduce: \`${manifest.reproduce}\``);
   if (s.triggers) lines.push(`- Trigger rate (skill arm): ${(s.triggers.rate === null ? "n/a" : pct(s.triggers.rate))} (${s.triggers.triggered}/${s.triggers.skillRuns} triggered, ${s.triggers.unknown} unknown)`);
   if (s.loads) lines.push(`- Plugin loaded (skill arm): ${(s.loads.rate === null ? "n/a" : pct(s.loads.rate))} (${s.loads.loaded}/${s.loads.skillRuns} loaded, ${s.loads.unknown} unknown)`);
-  if (s.promptTokens) lines.push(`- Prompt tokens (instruction words per arm): skill ${s.promptTokens.skill}, placebo ${s.promptTokens.placebo}, none ${s.promptTokens.none}`);
+  if (s.promptTokens) lines.push(`- Prompt tokens (cl100k instruction tokens per arm): skill ${s.promptTokens.skill}, placebo ${s.promptTokens.placebo}, none ${s.promptTokens.none}`);
   if (s.promptLeak) lines.push(`- Prompt leak check: ${s.promptLeak.checked}/${s.promptLeak.tasks} task prompts checked against answer terms, ${s.promptLeak.clean ? "clean" : `leaks in ${s.promptLeak.leakedTasks.join(", ")}`}`);
   if (results.preregistration) lines.push(`- Pre-registration: manifest sha256 \`${results.preregistration.manifestSha256}\` (${results.preregistration.manifestPath})`);
   lines.push("");

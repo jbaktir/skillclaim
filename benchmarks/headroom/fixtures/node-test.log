@@ -1,0 +1,74 @@
+TAP version 13
+# Subtest: checkout
+ok 1 - cart case 1
+ok 2 - cart case 2
+ok 3 - cart case 3
+ok 4 - cart case 4
+ok 5 - cart case 5
+ok 6 - cart case 6
+ok 7 - cart case 7
+ok 8 - cart case 8
+ok 9 - cart case 9
+ok 10 - cart case 10
+ok 11 - cart case 11
+ok 12 - cart case 12
+ok 13 - cart case 13
+ok 14 - cart case 14
+ok 15 - cart case 15
+ok 16 - cart case 16
+ok 17 - cart case 17
+ok 18 - cart case 18
+ok 19 - cart case 19
+ok 20 - cart case 20
+ok 21 - cart case 21
+ok 22 - cart case 22
+ok 23 - cart case 23
+ok 24 - cart case 24
+ok 25 - cart case 25
+ok 26 - cart case 26
+ok 27 - cart case 27
+ok 28 - cart case 28
+ok 29 - cart case 29
+ok 30 - cart case 30
+ok 31 - cart case 31
+ok 32 - cart case 32
+ok 33 - cart case 33
+ok 34 - cart case 34
+ok 35 - cart case 35
+ok 36 - cart case 36
+ok 38 - cart case 38
+ok 39 - cart case 39
+ok 40 - cart case 40
+ok 41 - cart case 41
+ok 42 - cart case 42
+ok 43 - cart case 43
+ok 44 - cart case 44
+ok 45 - cart case 45
+ok 46 - cart case 46
+ok 47 - cart case 47
+ok 48 - cart case 48
+ok 49 - cart case 49
+ok 50 - cart case 50
+ok 51 - cart case 51
+ok 52 - cart case 52
+ok 53 - cart case 53
+ok 54 - cart case 54
+ok 55 - cart case 55
+ok 56 - cart case 56
+ok 57 - cart case 57
+ok 59 - cart case 59
+ok 60 - cart case 60
+not ok 37 - applies discount code
+    ---
+    Error: expected 81 but got 80
+    at applyDiscount (tests/checkout.test.js:37:12)
+    at TestContext.<anonymous> (tests/checkout.test.js:44:5)
+    ---
+not ok 58 - rejects empty coupon
+    ---
+    Error: empty coupon accepted
+    at validateCoupon (src/coupon.js:12:9)
+    at TestContext.<anonymous> (tests/checkout.test.js:90:5)
+    ---
+# tests 60
+2 failed, 58 passed

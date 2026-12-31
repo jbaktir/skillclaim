@@ -1,0 +1,4 @@
+{
+  "check": "node {taskDir}/../../check.mjs trigger python",
+  "repo": "../../repo-python"
+}

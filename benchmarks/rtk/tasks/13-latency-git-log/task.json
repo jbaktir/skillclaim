@@ -1,0 +1,4 @@
+{
+  "check": "node {taskDir}/../../check.mjs latency git log",
+  "repo": "../../repo-service"
+}

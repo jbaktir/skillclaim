@@ -1,3 +1,3 @@
 {
-  "check": "node {taskDir}/../../check.mjs latency"
+  "check": "node {taskDir}/../../check.mjs latency git status"
 }

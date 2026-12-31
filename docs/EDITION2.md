@@ -1,3 +1,5 @@
+> **Historical report (edition 2, length/word-matched placebo).** The current rerun with 3+ tasks per claim and a token-matched placebo is in [EDITION3.md](EDITION3.md).
+
 # Edition 2 rerun: old versus new
 
 Date: 2026-12-31. This is the record of the edition 2 rerun. The rerun set is

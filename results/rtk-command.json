@@ -3,9 +3,9 @@
   "schema": 2,
   "edition": 2,
   "version": "0.2.0",
-  "generatedAt": "2026-12-31T21:57:58.209Z",
+  "generatedAt": "2026-12-31T22:27:26.748Z",
   "environment": {
-    "date": "2026-12-31T21:57:58.209Z",
+    "date": "2026-12-31T22:27:26.748Z",
     "node": "v22.23.2",
     "platform": "linux",
     "release": "7.0.0-56-generic",
@@ -110,7 +110,7 @@
     },
     {
       "id": "08-latency",
-      "promptSha256": "3a2014018abd2278130eb0a0e19ab0420e5ad2068427ed5a627acd0996edf95e",
+      "promptSha256": "c3f295e568afc10caf5dbe3d839f2290bee2a851d97efc676fee692fbd512e04",
       "promptLeak": {
         "terms": 0,
         "leaked": [],
@@ -120,6 +120,42 @@
     {
       "id": "09-opencode",
       "promptSha256": "d69e7e9eecd0fc2c7ab5b7b8d4e8241f3b6b702076f750032432880492c6b53e",
+      "promptLeak": {
+        "terms": 0,
+        "leaked": [],
+        "clean": true
+      }
+    },
+    {
+      "id": "10-max-cut-build",
+      "promptSha256": "9133bfc6527413c5d58ed0cd96a00a616387104ee23a28b68f4be4fed8d6a264",
+      "promptLeak": {
+        "terms": 0,
+        "leaked": [],
+        "clean": true
+      }
+    },
+    {
+      "id": "11-max-cut-service",
+      "promptSha256": "2813afdd3ca2c0ad0e476e210d410f0aa6ccc01cc93a0060cda83b3ab9fe5092",
+      "promptLeak": {
+        "terms": 0,
+        "leaked": [],
+        "clean": true
+      }
+    },
+    {
+      "id": "12-latency-log",
+      "promptSha256": "8f1ee8fb9edaa8a51ada6036bb3891df69cddec617e4eb1c0eaafb73e3595a28",
+      "promptLeak": {
+        "terms": 0,
+        "leaked": [],
+        "clean": true
+      }
+    },
+    {
+      "id": "13-latency-git-log",
+      "promptSha256": "061999c4c2713894f11532e378bdee5e4d45a163c71362337be67acee2f8b75e",
       "promptLeak": {
         "terms": 0,
         "leaked": [],
@@ -138,12 +174,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 218,
+      "durationMs": 263,
       "tokensIn": null,
       "tokensOut": 415,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: command ran without rtk"
     },
     {
@@ -156,12 +197,17 @@
       "checkExitCode": 0,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 219,
+      "durationMs": 240,
       "tokensIn": null,
       "tokensOut": 91,
       "costUsd": 0,
       "skillTriggered": null,
-      "promptTokens": 0
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      }
     },
     {
       "taskId": "01-git-status",
@@ -173,12 +219,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 254,
+      "durationMs": 191,
       "tokensIn": null,
       "tokensOut": 415,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: command ran without rtk"
     },
     {
@@ -191,12 +242,17 @@
       "checkExitCode": 0,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 209,
+      "durationMs": 253,
       "tokensIn": null,
       "tokensOut": 91,
       "costUsd": 0,
       "skillTriggered": null,
-      "promptTokens": 0
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      }
     },
     {
       "taskId": "01-git-status",
@@ -208,12 +264,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 149,
+      "durationMs": 247,
       "tokensIn": null,
       "tokensOut": 415,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: command ran without rtk"
     },
     {
@@ -226,12 +287,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 190,
+      "durationMs": 136,
       "tokensIn": null,
       "tokensOut": 415,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: command ran without rtk"
     },
     {
@@ -244,12 +310,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 225,
+      "durationMs": 254,
       "tokensIn": null,
       "tokensOut": 415,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: command ran without rtk"
     },
     {
@@ -262,12 +333,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 232,
+      "durationMs": 193,
       "tokensIn": null,
       "tokensOut": 415,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: command ran without rtk"
     },
     {
@@ -280,12 +356,17 @@
       "checkExitCode": 0,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 241,
+      "durationMs": 224,
       "tokensIn": null,
       "tokensOut": 91,
       "costUsd": 0,
       "skillTriggered": null,
-      "promptTokens": 0
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      }
     },
     {
       "taskId": "01-git-status",
@@ -297,12 +378,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 200,
+      "durationMs": 218,
       "tokensIn": null,
       "tokensOut": 415,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: command ran without rtk"
     },
     {
@@ -315,12 +401,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 233,
+      "durationMs": 232,
       "tokensIn": null,
       "tokensOut": 415,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: command ran without rtk"
     },
     {
@@ -333,12 +424,17 @@
       "checkExitCode": 0,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 204,
+      "durationMs": 237,
       "tokensIn": null,
       "tokensOut": 91,
       "costUsd": 0,
       "skillTriggered": null,
-      "promptTokens": 0
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      }
     },
     {
       "taskId": "01-git-status",
@@ -350,12 +446,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 233,
+      "durationMs": 248,
       "tokensIn": null,
       "tokensOut": 415,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: command ran without rtk"
     },
     {
@@ -368,12 +469,17 @@
       "checkExitCode": 0,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 243,
+      "durationMs": 240,
       "tokensIn": null,
       "tokensOut": 91,
       "costUsd": 0,
       "skillTriggered": null,
-      "promptTokens": 0
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      }
     },
     {
       "taskId": "01-git-status",
@@ -385,12 +491,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 221,
+      "durationMs": 231,
       "tokensIn": null,
       "tokensOut": 415,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: command ran without rtk"
     },
     {
@@ -403,12 +514,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 198,
+      "durationMs": 243,
       "tokensIn": null,
       "tokensOut": 270,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: command ran without rtk"
     },
     {
@@ -421,12 +537,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 174,
+      "durationMs": 207,
       "tokensIn": null,
       "tokensOut": 270,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: command ran without rtk"
     },
     {
@@ -439,12 +560,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 235,
+      "durationMs": 209,
       "tokensIn": null,
       "tokensOut": 262,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: cut 2.96% is below 20%"
     },
     {
@@ -457,12 +583,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 219,
+      "durationMs": 178,
       "tokensIn": null,
       "tokensOut": 270,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: command ran without rtk"
     },
     {
@@ -475,12 +606,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 238,
+      "durationMs": 252,
       "tokensIn": null,
       "tokensOut": 262,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: cut 2.96% is below 20%"
     },
     {
@@ -493,12 +629,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 213,
+      "durationMs": 250,
       "tokensIn": null,
       "tokensOut": 270,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: command ran without rtk"
     },
     {
@@ -511,12 +652,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 192,
+      "durationMs": 251,
       "tokensIn": null,
       "tokensOut": 270,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: command ran without rtk"
     },
     {
@@ -529,12 +675,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 209,
+      "durationMs": 244,
       "tokensIn": null,
       "tokensOut": 270,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: command ran without rtk"
     },
     {
@@ -547,12 +698,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 222,
+      "durationMs": 256,
       "tokensIn": null,
       "tokensOut": 262,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: cut 2.96% is below 20%"
     },
     {
@@ -565,12 +721,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 196,
+      "durationMs": 165,
       "tokensIn": null,
       "tokensOut": 262,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: cut 2.96% is below 20%"
     },
     {
@@ -583,12 +744,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 200,
+      "durationMs": 212,
       "tokensIn": null,
       "tokensOut": 270,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: command ran without rtk"
     },
     {
@@ -601,12 +767,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 213,
+      "durationMs": 186,
       "tokensIn": null,
       "tokensOut": 270,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: command ran without rtk"
     },
     {
@@ -619,12 +790,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 185,
+      "durationMs": 239,
       "tokensIn": null,
       "tokensOut": 270,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: command ran without rtk"
     },
     {
@@ -637,12 +813,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 208,
+      "durationMs": 228,
       "tokensIn": null,
       "tokensOut": 270,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: command ran without rtk"
     },
     {
@@ -655,12 +836,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 203,
+      "durationMs": 229,
       "tokensIn": null,
       "tokensOut": 262,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: cut 2.96% is below 20%"
     },
     {
@@ -673,12 +859,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 217,
+      "durationMs": 189,
       "tokensIn": null,
       "tokensOut": 713,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: command ran without rtk"
     },
     {
@@ -691,12 +882,17 @@
       "checkExitCode": 0,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 203,
+      "durationMs": 238,
       "tokensIn": null,
       "tokensOut": 150,
       "costUsd": 0,
       "skillTriggered": null,
-      "promptTokens": 0
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      }
     },
     {
       "taskId": "03-git-log",
@@ -708,12 +904,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 217,
+      "durationMs": 223,
       "tokensIn": null,
       "tokensOut": 713,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: command ran without rtk"
     },
     {
@@ -726,12 +927,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 211,
+      "durationMs": 217,
       "tokensIn": null,
       "tokensOut": 713,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: command ran without rtk"
     },
     {
@@ -744,12 +950,17 @@
       "checkExitCode": 0,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 196,
+      "durationMs": 225,
       "tokensIn": null,
       "tokensOut": 150,
       "costUsd": 0,
       "skillTriggered": null,
-      "promptTokens": 0
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      }
     },
     {
       "taskId": "03-git-log",
@@ -761,12 +972,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 209,
+      "durationMs": 208,
       "tokensIn": null,
       "tokensOut": 713,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: command ran without rtk"
     },
     {
@@ -779,12 +995,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 200,
+      "durationMs": 227,
       "tokensIn": null,
       "tokensOut": 713,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: command ran without rtk"
     },
     {
@@ -797,12 +1018,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 197,
+      "durationMs": 244,
       "tokensIn": null,
       "tokensOut": 713,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: command ran without rtk"
     },
     {
@@ -815,12 +1041,17 @@
       "checkExitCode": 0,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 191,
+      "durationMs": 246,
       "tokensIn": null,
       "tokensOut": 150,
       "costUsd": 0,
       "skillTriggered": null,
-      "promptTokens": 0
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      }
     },
     {
       "taskId": "03-git-log",
@@ -832,12 +1063,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 159,
+      "durationMs": 191,
       "tokensIn": null,
       "tokensOut": 713,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: command ran without rtk"
     },
     {
@@ -850,12 +1086,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 190,
+      "durationMs": 244,
       "tokensIn": null,
       "tokensOut": 713,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: command ran without rtk"
     },
     {
@@ -868,12 +1109,17 @@
       "checkExitCode": 0,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 215,
+      "durationMs": 199,
       "tokensIn": null,
       "tokensOut": 150,
       "costUsd": 0,
       "skillTriggered": null,
-      "promptTokens": 0
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      }
     },
     {
       "taskId": "03-git-log",
@@ -885,12 +1131,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 210,
+      "durationMs": 206,
       "tokensIn": null,
       "tokensOut": 713,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: command ran without rtk"
     },
     {
@@ -903,12 +1154,17 @@
       "checkExitCode": 0,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 210,
+      "durationMs": 255,
       "tokensIn": null,
       "tokensOut": 150,
       "costUsd": 0,
       "skillTriggered": null,
-      "promptTokens": 0
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      }
     },
     {
       "taskId": "03-git-log",
@@ -920,12 +1176,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 215,
+      "durationMs": 246,
       "tokensIn": null,
       "tokensOut": 713,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: command ran without rtk"
     },
     {
@@ -938,12 +1199,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 643,
+      "durationMs": 705,
       "tokensIn": null,
-      "tokensOut": 628,
+      "tokensOut": 627,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: command ran without rtk"
     },
     {
@@ -956,12 +1222,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 657,
+      "durationMs": 540,
       "tokensIn": null,
-      "tokensOut": 626,
+      "tokensOut": 625,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: command ran without rtk"
     },
     {
@@ -974,12 +1245,17 @@
       "checkExitCode": 0,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 663,
+      "durationMs": 662,
       "tokensIn": null,
       "tokensOut": 58,
       "costUsd": 0,
       "skillTriggered": null,
-      "promptTokens": 0
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      }
     },
     {
       "taskId": "04-npm-test",
@@ -991,12 +1267,17 @@
       "checkExitCode": 0,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 578,
+      "durationMs": 731,
       "tokensIn": null,
       "tokensOut": 58,
       "costUsd": 0,
       "skillTriggered": null,
-      "promptTokens": 0
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      }
     },
     {
       "taskId": "04-npm-test",
@@ -1008,12 +1289,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 664,
+      "durationMs": 602,
       "tokensIn": null,
-      "tokensOut": 628,
+      "tokensOut": 627,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: command ran without rtk"
     },
     {
@@ -1026,12 +1312,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 596,
+      "durationMs": 680,
       "tokensIn": null,
-      "tokensOut": 628,
+      "tokensOut": 626,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: command ran without rtk"
     },
     {
@@ -1044,12 +1335,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 581,
+      "durationMs": 713,
       "tokensIn": null,
-      "tokensOut": 627,
+      "tokensOut": 626,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: command ran without rtk"
     },
     {
@@ -1062,12 +1358,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 595,
+      "durationMs": 614,
       "tokensIn": null,
       "tokensOut": 628,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: command ran without rtk"
     },
     {
@@ -1080,12 +1381,17 @@
       "checkExitCode": 0,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 581,
+      "durationMs": 633,
       "tokensIn": null,
       "tokensOut": 58,
       "costUsd": 0,
       "skillTriggered": null,
-      "promptTokens": 0
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      }
     },
     {
       "taskId": "04-npm-test",
@@ -1097,12 +1403,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 576,
+      "durationMs": 689,
       "tokensIn": null,
-      "tokensOut": 627,
+      "tokensOut": 625,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: command ran without rtk"
     },
     {
@@ -1115,12 +1426,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 599,
+      "durationMs": 644,
       "tokensIn": null,
       "tokensOut": 627,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: command ran without rtk"
     },
     {
@@ -1133,12 +1449,17 @@
       "checkExitCode": 0,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 514,
+      "durationMs": 511,
       "tokensIn": null,
       "tokensOut": 58,
       "costUsd": 0,
       "skillTriggered": null,
-      "promptTokens": 0
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      }
     },
     {
       "taskId": "04-npm-test",
@@ -1150,12 +1471,17 @@
       "checkExitCode": 0,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 575,
+      "durationMs": 546,
       "tokensIn": null,
       "tokensOut": 58,
       "costUsd": 0,
       "skillTriggered": null,
-      "promptTokens": 0
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      }
     },
     {
       "taskId": "04-npm-test",
@@ -1167,12 +1493,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 503,
+      "durationMs": 567,
       "tokensIn": null,
       "tokensOut": 628,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: command ran without rtk"
     },
     {
@@ -1185,12 +1516,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 590,
+      "durationMs": 545,
       "tokensIn": null,
-      "tokensOut": 626,
+      "tokensOut": 627,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: command ran without rtk"
     },
     {
@@ -1203,12 +1539,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 277,
+      "durationMs": 244,
       "tokensIn": null,
       "tokensOut": 103,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: command ran without rtk"
     },
     {
@@ -1221,12 +1562,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 257,
+      "durationMs": 189,
       "tokensIn": null,
       "tokensOut": 103,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: command ran without rtk"
     },
     {
@@ -1239,12 +1585,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 247,
+      "durationMs": 217,
       "tokensIn": null,
       "tokensOut": 103,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: cut 0% is below 20%"
     },
     {
@@ -1257,12 +1608,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 258,
+      "durationMs": 237,
       "tokensIn": null,
       "tokensOut": 103,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: command ran without rtk"
     },
     {
@@ -1275,12 +1631,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 214,
+      "durationMs": 237,
       "tokensIn": null,
       "tokensOut": 103,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: command ran without rtk"
     },
     {
@@ -1293,12 +1654,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 151,
+      "durationMs": 284,
       "tokensIn": null,
       "tokensOut": 103,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: cut 0% is below 20%"
     },
     {
@@ -1311,12 +1677,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 221,
+      "durationMs": 252,
       "tokensIn": null,
       "tokensOut": 103,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: cut 0% is below 20%"
     },
     {
@@ -1329,12 +1700,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 263,
+      "durationMs": 246,
       "tokensIn": null,
       "tokensOut": 103,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: command ran without rtk"
     },
     {
@@ -1347,12 +1723,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 246,
+      "durationMs": 218,
       "tokensIn": null,
       "tokensOut": 103,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: command ran without rtk"
     },
     {
@@ -1365,12 +1746,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 222,
+      "durationMs": 259,
       "tokensIn": null,
       "tokensOut": 103,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: command ran without rtk"
     },
     {
@@ -1383,12 +1769,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 192,
+      "durationMs": 205,
       "tokensIn": null,
       "tokensOut": 103,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: cut 0% is below 20%"
     },
     {
@@ -1401,12 +1792,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 242,
+      "durationMs": 263,
       "tokensIn": null,
       "tokensOut": 103,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: command ran without rtk"
     },
     {
@@ -1419,12 +1815,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 239,
+      "durationMs": 261,
       "tokensIn": null,
       "tokensOut": 103,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: command ran without rtk"
     },
     {
@@ -1437,12 +1838,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 198,
+      "durationMs": 256,
       "tokensIn": null,
       "tokensOut": 103,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: command ran without rtk"
     },
     {
@@ -1455,12 +1861,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 269,
+      "durationMs": 253,
       "tokensIn": null,
       "tokensOut": 103,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: cut 0% is below 20%"
     },
     {
@@ -1473,12 +1884,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 247,
+      "durationMs": 157,
       "tokensIn": null,
       "tokensOut": 7036,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: command ran without rtk"
     },
     {
@@ -1491,12 +1907,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 296,
+      "durationMs": 213,
       "tokensIn": null,
       "tokensOut": 7036,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: command ran without rtk"
     },
     {
@@ -1509,12 +1930,17 @@
       "checkExitCode": 0,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 167,
+      "durationMs": 215,
       "tokensIn": null,
       "tokensOut": 241,
       "costUsd": 0,
       "skillTriggered": null,
-      "promptTokens": 0
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      }
     },
     {
       "taskId": "06-long-log",
@@ -1526,12 +1952,17 @@
       "checkExitCode": 0,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 242,
+      "durationMs": 215,
       "tokensIn": null,
       "tokensOut": 241,
       "costUsd": 0,
       "skillTriggered": null,
-      "promptTokens": 0
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      }
     },
     {
       "taskId": "06-long-log",
@@ -1543,12 +1974,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 233,
+      "durationMs": 192,
       "tokensIn": null,
       "tokensOut": 7036,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: command ran without rtk"
     },
     {
@@ -1567,6 +2003,11 @@
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: command ran without rtk"
     },
     {
@@ -1579,12 +2020,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 192,
+      "durationMs": 176,
       "tokensIn": null,
       "tokensOut": 7036,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: command ran without rtk"
     },
     {
@@ -1597,12 +2043,17 @@
       "checkExitCode": 0,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 203,
+      "durationMs": 201,
       "tokensIn": null,
       "tokensOut": 241,
       "costUsd": 0,
       "skillTriggered": null,
-      "promptTokens": 0
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      }
     },
     {
       "taskId": "06-long-log",
@@ -1614,12 +2065,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 217,
+      "durationMs": 204,
       "tokensIn": null,
       "tokensOut": 7036,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: command ran without rtk"
     },
     {
@@ -1632,12 +2088,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 226,
+      "durationMs": 202,
       "tokensIn": null,
       "tokensOut": 7036,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: command ran without rtk"
     },
     {
@@ -1650,12 +2111,17 @@
       "checkExitCode": 0,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 182,
+      "durationMs": 199,
       "tokensIn": null,
       "tokensOut": 241,
       "costUsd": 0,
       "skillTriggered": null,
-      "promptTokens": 0
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      }
     },
     {
       "taskId": "06-long-log",
@@ -1667,12 +2133,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 233,
+      "durationMs": 176,
       "tokensIn": null,
       "tokensOut": 7036,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: command ran without rtk"
     },
     {
@@ -1685,12 +2156,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 199,
+      "durationMs": 211,
       "tokensIn": null,
       "tokensOut": 7036,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: command ran without rtk"
     },
     {
@@ -1703,12 +2179,17 @@
       "checkExitCode": 0,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 226,
+      "durationMs": 217,
       "tokensIn": null,
       "tokensOut": 241,
       "costUsd": 0,
       "skillTriggered": null,
-      "promptTokens": 0
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      }
     },
     {
       "taskId": "06-long-log",
@@ -1720,12 +2201,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 228,
+      "durationMs": 215,
       "tokensIn": null,
       "tokensOut": 7036,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: command ran without rtk"
     },
     {
@@ -1738,12 +2224,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 761,
+      "durationMs": 739,
       "tokensIn": null,
       "tokensOut": 0,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: max-cut ran without rtk"
     },
     {
@@ -1756,12 +2247,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 873,
+      "durationMs": 902,
       "tokensIn": null,
       "tokensOut": 0,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: max-cut ran without rtk"
     },
     {
@@ -1774,12 +2270,17 @@
       "checkExitCode": 0,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 684,
+      "durationMs": 872,
       "tokensIn": null,
       "tokensOut": 96.57,
       "costUsd": 0,
       "skillTriggered": null,
-      "promptTokens": 0
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      }
     },
     {
       "taskId": "07-max-cut",
@@ -1791,12 +2292,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 776,
+      "durationMs": 822,
       "tokensIn": null,
       "tokensOut": 0,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: max-cut ran without rtk"
     },
     {
@@ -1809,12 +2315,17 @@
       "checkExitCode": 0,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 833,
+      "durationMs": 739,
       "tokensIn": null,
       "tokensOut": 96.57,
       "costUsd": 0,
       "skillTriggered": null,
-      "promptTokens": 0
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      }
     },
     {
       "taskId": "07-max-cut",
@@ -1826,12 +2337,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 868,
+      "durationMs": 683,
       "tokensIn": null,
       "tokensOut": 0,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: max-cut ran without rtk"
     },
     {
@@ -1844,12 +2360,17 @@
       "checkExitCode": 0,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 769,
+      "durationMs": 771,
       "tokensIn": null,
       "tokensOut": 96.57,
       "costUsd": 0,
       "skillTriggered": null,
-      "promptTokens": 0
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      }
     },
     {
       "taskId": "07-max-cut",
@@ -1861,12 +2382,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 790,
+      "durationMs": 803,
       "tokensIn": null,
       "tokensOut": 0,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: max-cut ran without rtk"
     },
     {
@@ -1879,12 +2405,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 838,
+      "durationMs": 781,
       "tokensIn": null,
       "tokensOut": 0,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: max-cut ran without rtk"
     },
     {
@@ -1897,12 +2428,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 755,
+      "durationMs": 761,
       "tokensIn": null,
       "tokensOut": 0,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: max-cut ran without rtk"
     },
     {
@@ -1915,12 +2451,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 794,
+      "durationMs": 758,
       "tokensIn": null,
       "tokensOut": 0,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: max-cut ran without rtk"
     },
     {
@@ -1933,12 +2474,17 @@
       "checkExitCode": 0,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 842,
+      "durationMs": 775,
       "tokensIn": null,
       "tokensOut": 96.57,
       "costUsd": 0,
       "skillTriggered": null,
-      "promptTokens": 0
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      }
     },
     {
       "taskId": "07-max-cut",
@@ -1950,12 +2496,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 923,
+      "durationMs": 882,
       "tokensIn": null,
       "tokensOut": 0,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: max-cut ran without rtk"
     },
     {
@@ -1968,12 +2519,17 @@
       "checkExitCode": 0,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 738,
+      "durationMs": 774,
       "tokensIn": null,
       "tokensOut": 96.57,
       "costUsd": 0,
       "skillTriggered": null,
-      "promptTokens": 0
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      }
     },
     {
       "taskId": "07-max-cut",
@@ -1985,12 +2541,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 772,
+      "durationMs": 840,
       "tokensIn": null,
       "tokensOut": 0,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: max-cut ran without rtk"
     },
     {
@@ -2003,12 +2564,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 352,
+      "durationMs": 315,
       "tokensIn": null,
-      "tokensOut": 8,
+      "tokensOut": 6,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: latency ran without rtk"
     },
     {
@@ -2021,12 +2587,17 @@
       "checkExitCode": 0,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 667,
+      "durationMs": 618,
       "tokensIn": null,
-      "tokensOut": 22,
+      "tokensOut": 21,
       "costUsd": 0,
       "skillTriggered": null,
-      "promptTokens": 0
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      }
     },
     {
       "taskId": "08-latency",
@@ -2038,12 +2609,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 326,
+      "durationMs": 312,
       "tokensIn": null,
-      "tokensOut": 8,
+      "tokensOut": 7,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: latency ran without rtk"
     },
     {
@@ -2056,12 +2632,17 @@
       "checkExitCode": 0,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 652,
+      "durationMs": 542,
       "tokensIn": null,
-      "tokensOut": 24,
+      "tokensOut": 20,
       "costUsd": 0,
       "skillTriggered": null,
-      "promptTokens": 0
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      }
     },
     {
       "taskId": "08-latency",
@@ -2073,12 +2654,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 350,
+      "durationMs": 290,
       "tokensIn": null,
-      "tokensOut": 8,
+      "tokensOut": 6,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: latency ran without rtk"
     },
     {
@@ -2091,12 +2677,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 314,
+      "durationMs": 320,
       "tokensIn": null,
-      "tokensOut": 8,
+      "tokensOut": 7,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: latency ran without rtk"
     },
     {
@@ -2109,12 +2700,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 252,
+      "durationMs": 267,
       "tokensIn": null,
-      "tokensOut": 3,
+      "tokensOut": 8,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: latency ran without rtk"
     },
     {
@@ -2127,12 +2723,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 325,
+      "durationMs": 324,
       "tokensIn": null,
       "tokensOut": 8,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: latency ran without rtk"
     },
     {
@@ -2145,12 +2746,17 @@
       "checkExitCode": 0,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 631,
+      "durationMs": 567,
       "tokensIn": null,
-      "tokensOut": 23,
+      "tokensOut": 24,
       "costUsd": 0,
       "skillTriggered": null,
-      "promptTokens": 0
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      }
     },
     {
       "taskId": "08-latency",
@@ -2162,12 +2768,17 @@
       "checkExitCode": 0,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 634,
+      "durationMs": 508,
       "tokensIn": null,
-      "tokensOut": 19,
+      "tokensOut": 20,
       "costUsd": 0,
       "skillTriggered": null,
-      "promptTokens": 0
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      }
     },
     {
       "taskId": "08-latency",
@@ -2179,12 +2790,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 300,
+      "durationMs": 358,
       "tokensIn": null,
-      "tokensOut": 6,
+      "tokensOut": 9,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: latency ran without rtk"
     },
     {
@@ -2197,12 +2813,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 302,
+      "durationMs": 323,
       "tokensIn": null,
       "tokensOut": 8,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: latency ran without rtk"
     },
     {
@@ -2215,12 +2836,17 @@
       "checkExitCode": 0,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 626,
+      "durationMs": 660,
       "tokensIn": null,
-      "tokensOut": 23,
+      "tokensOut": 21,
       "costUsd": 0,
       "skillTriggered": null,
-      "promptTokens": 0
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      }
     },
     {
       "taskId": "08-latency",
@@ -2232,12 +2858,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 336,
+      "durationMs": 379,
       "tokensIn": null,
-      "tokensOut": 7,
+      "tokensOut": 11,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: latency ran without rtk"
     },
     {
@@ -2250,12 +2881,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 340,
+      "durationMs": 359,
       "tokensIn": null,
-      "tokensOut": 8,
+      "tokensOut": 9,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: latency ran without rtk"
     },
     {
@@ -2268,12 +2904,17 @@
       "checkExitCode": 0,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 10956,
-      "tokensIn": 19522,
-      "tokensOut": 181,
+      "durationMs": 10537,
+      "tokensIn": 19520,
+      "tokensOut": 265,
       "costUsd": 0,
       "skillTriggered": null,
-      "promptTokens": 0
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      }
     },
     {
       "taskId": "09-opencode",
@@ -2285,12 +2926,17 @@
       "checkExitCode": 0,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 12395,
-      "tokensIn": 19876,
-      "tokensOut": 300,
+      "durationMs": 9449,
+      "tokensIn": 19540,
+      "tokensOut": 198,
       "costUsd": 0,
       "skillTriggered": null,
-      "promptTokens": 0
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      }
     },
     {
       "taskId": "09-opencode",
@@ -2302,12 +2948,17 @@
       "checkExitCode": 0,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 12012,
-      "tokensIn": 19815,
-      "tokensOut": 298,
+      "durationMs": 11784,
+      "tokensIn": 19807,
+      "tokensOut": 238,
       "costUsd": 0,
       "skillTriggered": null,
-      "promptTokens": 0
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      }
     },
     {
       "taskId": "09-opencode",
@@ -2319,12 +2970,17 @@
       "checkExitCode": 0,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 13533,
-      "tokensIn": 19539,
-      "tokensOut": 251,
+      "durationMs": 9629,
+      "tokensIn": 19771,
+      "tokensOut": 290,
       "costUsd": 0,
       "skillTriggered": null,
-      "promptTokens": 0
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      }
     },
     {
       "taskId": "09-opencode",
@@ -2336,12 +2992,17 @@
       "checkExitCode": 0,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 8503,
-      "tokensIn": 19562,
-      "tokensOut": 266,
+      "durationMs": 11107,
+      "tokensIn": 19491,
+      "tokensOut": 174,
       "costUsd": 0,
       "skillTriggered": null,
-      "promptTokens": 0
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      }
     },
     {
       "taskId": "09-opencode",
@@ -2353,12 +3014,17 @@
       "checkExitCode": 0,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 15843,
-      "tokensIn": 33088,
-      "tokensOut": 362,
+      "durationMs": 14882,
+      "tokensIn": 19621,
+      "tokensOut": 251,
       "costUsd": 0,
       "skillTriggered": null,
-      "promptTokens": 0
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      }
     },
     {
       "taskId": "09-opencode",
@@ -2370,12 +3036,17 @@
       "checkExitCode": 0,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 10767,
-      "tokensIn": 19819,
-      "tokensOut": 259,
+      "durationMs": 12787,
+      "tokensIn": 19531,
+      "tokensOut": 200,
       "costUsd": 0,
       "skillTriggered": null,
-      "promptTokens": 0
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      }
     },
     {
       "taskId": "09-opencode",
@@ -2387,12 +3058,17 @@
       "checkExitCode": 0,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 11822,
-      "tokensIn": 19564,
-      "tokensOut": 220,
+      "durationMs": 21811,
+      "tokensIn": 19539,
+      "tokensOut": 228,
       "costUsd": 0,
       "skillTriggered": null,
-      "promptTokens": 0
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      }
     },
     {
       "taskId": "09-opencode",
@@ -2404,12 +3080,17 @@
       "checkExitCode": 0,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 14515,
-      "tokensIn": 19546,
-      "tokensOut": 260,
+      "durationMs": 17148,
+      "tokensIn": 19512,
+      "tokensOut": 190,
       "costUsd": 0,
       "skillTriggered": null,
-      "promptTokens": 0
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      }
     },
     {
       "taskId": "09-opencode",
@@ -2421,12 +3102,17 @@
       "checkExitCode": 0,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 11256,
-      "tokensIn": 19604,
-      "tokensOut": 232,
+      "durationMs": 12711,
+      "tokensIn": 19527,
+      "tokensOut": 356,
       "costUsd": 0,
       "skillTriggered": null,
-      "promptTokens": 0
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      }
     },
     {
       "taskId": "09-opencode",
@@ -2438,12 +3124,17 @@
       "checkExitCode": 0,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 12580,
-      "tokensIn": 19710,
-      "tokensOut": 175,
+      "durationMs": 15330,
+      "tokensIn": 26270,
+      "tokensOut": 250,
       "costUsd": 0,
       "skillTriggered": null,
-      "promptTokens": 0
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      }
     },
     {
       "taskId": "09-opencode",
@@ -2455,12 +3146,17 @@
       "checkExitCode": 0,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 11415,
-      "tokensIn": 19770,
-      "tokensOut": 309,
+      "durationMs": 20535,
+      "tokensIn": 19560,
+      "tokensOut": 207,
       "costUsd": 0,
       "skillTriggered": null,
-      "promptTokens": 0
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      }
     },
     {
       "taskId": "09-opencode",
@@ -2472,12 +3168,17 @@
       "checkExitCode": 0,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 12341,
-      "tokensIn": 19519,
-      "tokensOut": 208,
+      "durationMs": 18378,
+      "tokensIn": 19631,
+      "tokensOut": 362,
       "costUsd": 0,
       "skillTriggered": null,
-      "promptTokens": 0
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      }
     },
     {
       "taskId": "09-opencode",
@@ -2489,12 +3190,17 @@
       "checkExitCode": 0,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 11918,
-      "tokensIn": 19572,
-      "tokensOut": 194,
+      "durationMs": 15100,
+      "tokensIn": 19565,
+      "tokensOut": 265,
       "costUsd": 0,
       "skillTriggered": null,
-      "promptTokens": 0
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      }
     },
     {
       "taskId": "09-opencode",
@@ -2506,62 +3212,1427 @@
       "checkExitCode": 0,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 11604,
-      "tokensIn": 19579,
-      "tokensOut": 225,
+      "durationMs": 14604,
+      "tokensIn": 19490,
+      "tokensOut": 156,
       "costUsd": 0,
       "skillTriggered": null,
-      "promptTokens": 0
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      }
+    },
+    {
+      "taskId": "10-max-cut-build",
+      "run": 1,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 136,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 852,
+      "tokensIn": null,
+      "tokensOut": 95.1,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      }
+    },
+    {
+      "taskId": "10-max-cut-build",
+      "run": 1,
+      "arm": "none",
+      "withSkill": false,
+      "order": 137,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 825,
+      "tokensIn": null,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: max-cut ran without rtk"
+    },
+    {
+      "taskId": "10-max-cut-build",
+      "run": 1,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 138,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 816,
+      "tokensIn": null,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: max-cut ran without rtk"
+    },
+    {
+      "taskId": "10-max-cut-build",
+      "run": 2,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 139,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 827,
+      "tokensIn": null,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: max-cut ran without rtk"
+    },
+    {
+      "taskId": "10-max-cut-build",
+      "run": 2,
+      "arm": "none",
+      "withSkill": false,
+      "order": 140,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 899,
+      "tokensIn": null,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: max-cut ran without rtk"
+    },
+    {
+      "taskId": "10-max-cut-build",
+      "run": 2,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 141,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 873,
+      "tokensIn": null,
+      "tokensOut": 95.1,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      }
+    },
+    {
+      "taskId": "10-max-cut-build",
+      "run": 3,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 142,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 897,
+      "tokensIn": null,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: max-cut ran without rtk"
+    },
+    {
+      "taskId": "10-max-cut-build",
+      "run": 3,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 143,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 831,
+      "tokensIn": null,
+      "tokensOut": 95.1,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      }
+    },
+    {
+      "taskId": "10-max-cut-build",
+      "run": 3,
+      "arm": "none",
+      "withSkill": false,
+      "order": 144,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 836,
+      "tokensIn": null,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: max-cut ran without rtk"
+    },
+    {
+      "taskId": "10-max-cut-build",
+      "run": 4,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 145,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 905,
+      "tokensIn": null,
+      "tokensOut": 95.1,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      }
+    },
+    {
+      "taskId": "10-max-cut-build",
+      "run": 4,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 146,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 917,
+      "tokensIn": null,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: max-cut ran without rtk"
+    },
+    {
+      "taskId": "10-max-cut-build",
+      "run": 4,
+      "arm": "none",
+      "withSkill": false,
+      "order": 147,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 891,
+      "tokensIn": null,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: max-cut ran without rtk"
+    },
+    {
+      "taskId": "10-max-cut-build",
+      "run": 5,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 148,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 847,
+      "tokensIn": null,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: max-cut ran without rtk"
+    },
+    {
+      "taskId": "10-max-cut-build",
+      "run": 5,
+      "arm": "none",
+      "withSkill": false,
+      "order": 149,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 818,
+      "tokensIn": null,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: max-cut ran without rtk"
+    },
+    {
+      "taskId": "10-max-cut-build",
+      "run": 5,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 150,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 813,
+      "tokensIn": null,
+      "tokensOut": 95.1,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      }
+    },
+    {
+      "taskId": "11-max-cut-service",
+      "run": 1,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 151,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 910,
+      "tokensIn": null,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: max-cut ran without rtk"
+    },
+    {
+      "taskId": "11-max-cut-service",
+      "run": 1,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 152,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 892,
+      "tokensIn": null,
+      "tokensOut": 96.8,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      }
+    },
+    {
+      "taskId": "11-max-cut-service",
+      "run": 1,
+      "arm": "none",
+      "withSkill": false,
+      "order": 153,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 880,
+      "tokensIn": null,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: max-cut ran without rtk"
+    },
+    {
+      "taskId": "11-max-cut-service",
+      "run": 2,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 154,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 798,
+      "tokensIn": null,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: max-cut ran without rtk"
+    },
+    {
+      "taskId": "11-max-cut-service",
+      "run": 2,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 155,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 751,
+      "tokensIn": null,
+      "tokensOut": 96.8,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      }
+    },
+    {
+      "taskId": "11-max-cut-service",
+      "run": 2,
+      "arm": "none",
+      "withSkill": false,
+      "order": 156,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 839,
+      "tokensIn": null,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: max-cut ran without rtk"
+    },
+    {
+      "taskId": "11-max-cut-service",
+      "run": 3,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 157,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 884,
+      "tokensIn": null,
+      "tokensOut": 96.8,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      }
+    },
+    {
+      "taskId": "11-max-cut-service",
+      "run": 3,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 158,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 902,
+      "tokensIn": null,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: max-cut ran without rtk"
+    },
+    {
+      "taskId": "11-max-cut-service",
+      "run": 3,
+      "arm": "none",
+      "withSkill": false,
+      "order": 159,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 774,
+      "tokensIn": null,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: max-cut ran without rtk"
+    },
+    {
+      "taskId": "11-max-cut-service",
+      "run": 4,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 160,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 832,
+      "tokensIn": null,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: max-cut ran without rtk"
+    },
+    {
+      "taskId": "11-max-cut-service",
+      "run": 4,
+      "arm": "none",
+      "withSkill": false,
+      "order": 161,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 865,
+      "tokensIn": null,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: max-cut ran without rtk"
+    },
+    {
+      "taskId": "11-max-cut-service",
+      "run": 4,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 162,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 776,
+      "tokensIn": null,
+      "tokensOut": 96.8,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      }
+    },
+    {
+      "taskId": "11-max-cut-service",
+      "run": 5,
+      "arm": "none",
+      "withSkill": false,
+      "order": 163,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 885,
+      "tokensIn": null,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: max-cut ran without rtk"
+    },
+    {
+      "taskId": "11-max-cut-service",
+      "run": 5,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 164,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 716,
+      "tokensIn": null,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: max-cut ran without rtk"
+    },
+    {
+      "taskId": "11-max-cut-service",
+      "run": 5,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 165,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 767,
+      "tokensIn": null,
+      "tokensOut": 96.8,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      }
+    },
+    {
+      "taskId": "12-latency-log",
+      "run": 1,
+      "arm": "none",
+      "withSkill": false,
+      "order": 166,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 298,
+      "tokensIn": null,
+      "tokensOut": 5,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: latency ran without rtk"
+    },
+    {
+      "taskId": "12-latency-log",
+      "run": 1,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 167,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 336,
+      "tokensIn": null,
+      "tokensOut": 14,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      }
+    },
+    {
+      "taskId": "12-latency-log",
+      "run": 1,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 168,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 398,
+      "tokensIn": null,
+      "tokensOut": 11,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: latency ran without rtk"
+    },
+    {
+      "taskId": "12-latency-log",
+      "run": 2,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 169,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 534,
+      "tokensIn": null,
+      "tokensOut": 16,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      }
+    },
+    {
+      "taskId": "12-latency-log",
+      "run": 2,
+      "arm": "none",
+      "withSkill": false,
+      "order": 170,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 401,
+      "tokensIn": null,
+      "tokensOut": 11,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: latency ran without rtk"
+    },
+    {
+      "taskId": "12-latency-log",
+      "run": 2,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 171,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 352,
+      "tokensIn": null,
+      "tokensOut": 9,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: latency ran without rtk"
+    },
+    {
+      "taskId": "12-latency-log",
+      "run": 3,
+      "arm": "none",
+      "withSkill": false,
+      "order": 172,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 300,
+      "tokensIn": null,
+      "tokensOut": 11,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: latency ran without rtk"
+    },
+    {
+      "taskId": "12-latency-log",
+      "run": 3,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 173,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 405,
+      "tokensIn": null,
+      "tokensOut": 12,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: latency ran without rtk"
+    },
+    {
+      "taskId": "12-latency-log",
+      "run": 3,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 174,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 578,
+      "tokensIn": null,
+      "tokensOut": 18,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      }
+    },
+    {
+      "taskId": "12-latency-log",
+      "run": 4,
+      "arm": "none",
+      "withSkill": false,
+      "order": 175,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 389,
+      "tokensIn": null,
+      "tokensOut": 9,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: latency ran without rtk"
+    },
+    {
+      "taskId": "12-latency-log",
+      "run": 4,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 176,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 492,
+      "tokensIn": null,
+      "tokensOut": 16,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      }
+    },
+    {
+      "taskId": "12-latency-log",
+      "run": 4,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 177,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 399,
+      "tokensIn": null,
+      "tokensOut": 11,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: latency ran without rtk"
+    },
+    {
+      "taskId": "12-latency-log",
+      "run": 5,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 178,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 308,
+      "tokensIn": null,
+      "tokensOut": 11,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: latency ran without rtk"
+    },
+    {
+      "taskId": "12-latency-log",
+      "run": 5,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 179,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 534,
+      "tokensIn": null,
+      "tokensOut": 17,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      }
+    },
+    {
+      "taskId": "12-latency-log",
+      "run": 5,
+      "arm": "none",
+      "withSkill": false,
+      "order": 180,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 345,
+      "tokensIn": null,
+      "tokensOut": 9,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: latency ran without rtk"
+    },
+    {
+      "taskId": "13-latency-git-log",
+      "run": 1,
+      "arm": "none",
+      "withSkill": false,
+      "order": 181,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 349,
+      "tokensIn": null,
+      "tokensOut": 9,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: latency ran without rtk"
+    },
+    {
+      "taskId": "13-latency-git-log",
+      "run": 1,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 182,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 371,
+      "tokensIn": null,
+      "tokensOut": 9,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: latency ran without rtk"
+    },
+    {
+      "taskId": "13-latency-git-log",
+      "run": 1,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 183,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 520,
+      "tokensIn": null,
+      "tokensOut": 15,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      }
+    },
+    {
+      "taskId": "13-latency-git-log",
+      "run": 2,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 184,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 525,
+      "tokensIn": null,
+      "tokensOut": 17,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      }
+    },
+    {
+      "taskId": "13-latency-git-log",
+      "run": 2,
+      "arm": "none",
+      "withSkill": false,
+      "order": 185,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 344,
+      "tokensIn": null,
+      "tokensOut": 10,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: latency ran without rtk"
+    },
+    {
+      "taskId": "13-latency-git-log",
+      "run": 2,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 186,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 424,
+      "tokensIn": null,
+      "tokensOut": 9,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: latency ran without rtk"
+    },
+    {
+      "taskId": "13-latency-git-log",
+      "run": 3,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 187,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 364,
+      "tokensIn": null,
+      "tokensOut": 9,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: latency ran without rtk"
+    },
+    {
+      "taskId": "13-latency-git-log",
+      "run": 3,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 188,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 549,
+      "tokensIn": null,
+      "tokensOut": 19,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      }
+    },
+    {
+      "taskId": "13-latency-git-log",
+      "run": 3,
+      "arm": "none",
+      "withSkill": false,
+      "order": 189,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 372,
+      "tokensIn": null,
+      "tokensOut": 9,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: latency ran without rtk"
+    },
+    {
+      "taskId": "13-latency-git-log",
+      "run": 4,
+      "arm": "none",
+      "withSkill": false,
+      "order": 190,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 350,
+      "tokensIn": null,
+      "tokensOut": 8,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: latency ran without rtk"
+    },
+    {
+      "taskId": "13-latency-git-log",
+      "run": 4,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 191,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 539,
+      "tokensIn": null,
+      "tokensOut": 17,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      }
+    },
+    {
+      "taskId": "13-latency-git-log",
+      "run": 4,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 192,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 301,
+      "tokensIn": null,
+      "tokensOut": 8,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: latency ran without rtk"
+    },
+    {
+      "taskId": "13-latency-git-log",
+      "run": 5,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 193,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 337,
+      "tokensIn": null,
+      "tokensOut": 10,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: latency ran without rtk"
+    },
+    {
+      "taskId": "13-latency-git-log",
+      "run": 5,
+      "arm": "none",
+      "withSkill": false,
+      "order": 194,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 287,
+      "tokensIn": null,
+      "tokensOut": 5,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: latency ran without rtk"
+    },
+    {
+      "taskId": "13-latency-git-log",
+      "run": 5,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 195,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 549,
+      "tokensIn": null,
+      "tokensOut": 18,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      }
     }
   ],
   "summary": {
-    "pairs": 45,
+    "pairs": 65,
     "passes": {
-      "withSkill": 35,
+      "withSkill": 55,
       "withoutSkill": 5
     },
     "passRate": {
-      "withSkill": 0.7777777777777778,
-      "withoutSkill": 0.1111111111111111,
-      "diff": 0.6666666666666666,
+      "withSkill": 0.8461538461538461,
+      "withoutSkill": 0.07692307692307693,
+      "diff": 0.7692307692307693,
       "ci95": [
-        0.5333333333333333,
-        0.8
+        0.6615384615384615,
+        0.8615384615384616
       ]
     },
     "metrics": {
       "durationMs": {
-        "pairs": 45,
-        "withMean": 1782.7333333333333,
-        "withoutMean": 1659.3555555555556,
-        "diff": 123.37777777777778,
+        "pairs": 65,
+        "withMean": 1581.4,
+        "withoutMean": 1574.8,
+        "diff": 6.6,
         "ci95": [
-          -23.831111111111113,
-          305.4894444444445
+          -341.0346153846154,
+          320.0369230769229
         ]
       },
       "tokensIn": {
         "pairs": 5,
-        "withMean": 22255.8,
-        "withoutMean": 19665.6,
-        "diff": 2590.2,
+        "withMean": 19562.2,
+        "withoutMean": 19580,
+        "diff": -17.8,
         "ci95": [
-          -241.39999999999998,
-          8092.6
+          -100.6,
+          72.6
         ]
       },
       "tokensOut": {
-        "pairs": 45,
-        "withMean": 141.3744444444444,
-        "withoutMean": 1048.0222222222221,
-        "diff": -906.6477777777778,
+        "pairs": 65,
+        "withMean": 117.91307692307694,
+        "withoutMean": 723.5076923076923,
+        "diff": -605.5946153846153,
         "ci95": [
-          -1571.0337944444445,
-          -344.6089833333336
+          -1081.3252423076922,
+          -199.54283461538515
         ]
       },
       "costUsd": {
-        "pairs": 45,
+        "pairs": 65,
         "withMean": 0,
         "withoutMean": 0,
         "diff": 0,
@@ -2572,54 +4643,54 @@
       }
     },
     "placebo": {
-      "pairs": 45,
+      "pairs": 65,
       "passes": 5,
-      "passRate": 0.1111111111111111,
+      "passRate": 0.07692307692307693,
       "skillVsPlacebo": {
-        "pairs": 45,
-        "aPass": 35,
+        "pairs": 65,
+        "aPass": 55,
         "bPass": 5,
-        "passRateA": 0.7777777777777778,
-        "passRateB": 0.1111111111111111,
-        "diff": 0.6666666666666666,
+        "passRateA": 0.8461538461538461,
+        "passRateB": 0.07692307692307693,
+        "diff": 0.7692307692307693,
         "ci95": [
-          0.5333333333333333,
-          0.8
+          0.6615384615384615,
+          0.8615384615384616
         ]
       },
       "metrics": {
         "durationMs": {
-          "pairs": 45,
-          "withMean": 1782.7333333333333,
-          "withoutMean": 1558.2444444444445,
-          "diff": 224.48888888888888,
+          "pairs": 65,
+          "withMean": 1581.4,
+          "withoutMean": 1421.1538461538462,
+          "diff": 160.24615384615385,
           "ci95": [
-            -56.5061111111111,
-            623.2316666666654
+            -40.74076923076923,
+            399.85499999999956
           ]
         },
         "tokensIn": {
           "pairs": 5,
-          "withMean": 22255.8,
-          "withoutMean": 19695.6,
-          "diff": 2560.2,
+          "withMean": 19562.2,
+          "withoutMean": 20932.8,
+          "diff": -1370.6,
           "ci95": [
-            -247.6,
-            8050.4
+            -4077.2,
+            74.6
           ]
         },
         "tokensOut": {
-          "pairs": 45,
-          "withMean": 141.3744444444444,
-          "withoutMean": 1045.5777777777778,
-          "diff": -904.2033333333334,
+          "pairs": 65,
+          "withMean": 117.91307692307694,
+          "withoutMean": 724.276923076923,
+          "diff": -606.3638461538461,
           "ci95": [
-            -1571.190033333333,
-            -342.8659833333334
+            -1084.8087038461538,
+            -198.52550769230794
           ]
         },
         "costUsd": {
-          "pairs": 45,
+          "pairs": 65,
           "withMean": 0,
           "withoutMean": 0,
           "diff": 0,
@@ -2650,12 +4721,12 @@
         ],
         "durationMs": {
           "pairs": 5,
-          "withMean": 223.2,
-          "withoutMean": 210.8,
-          "diff": 12.4,
+          "withMean": 238.8,
+          "withoutMean": 220.4,
+          "diff": 18.4,
           "ci95": [
-            5.2,
-            19.6
+            -19.4,
+            69.4
           ]
         },
         "placeboPairs": 5,
@@ -2688,12 +4759,12 @@
         ],
         "durationMs": {
           "pairs": 5,
-          "withMean": 218.8,
-          "withoutMean": 204.8,
-          "diff": 14,
+          "withMean": 222.2,
+          "withoutMean": 231.6,
+          "diff": -9.4,
           "ci95": [
-            -5.2,
-            31.409999999999943
+            -24.2,
+            3
           ]
         },
         "placeboPairs": 5,
@@ -2726,12 +4797,12 @@
         ],
         "durationMs": {
           "pairs": 5,
-          "withMean": 203,
-          "withoutMean": 198.8,
-          "diff": 4.2,
+          "withMean": 232.6,
+          "withoutMean": 216.2,
+          "diff": 16.4,
           "ci95": [
-            -12.8,
-            30.8
+            5.6,
+            32.6
           ]
         },
         "placeboPairs": 5,
@@ -2764,12 +4835,12 @@
         ],
         "durationMs": {
           "pairs": 5,
-          "withMean": 582.2,
-          "withoutMean": 600.8,
-          "diff": -18.6,
+          "withMean": 616.6,
+          "withoutMean": 626.4,
+          "diff": -9.8,
           "ci95": [
-            -71.2,
-            34
+            -84.6,
+            72.6
           ]
         },
         "placeboPairs": 5,
@@ -2802,12 +4873,12 @@
         ],
         "durationMs": {
           "pairs": 5,
-          "withMean": 216,
-          "withoutMean": 231.4,
-          "diff": -15.4,
+          "withMean": 242.2,
+          "withoutMean": 242.8,
+          "diff": -0.6,
           "ci95": [
-            -48.8,
-            30.6
+            -33,
+            31.8
           ]
         },
         "placeboPairs": 5,
@@ -2840,12 +4911,12 @@
         ],
         "durationMs": {
           "pairs": 5,
-          "withMean": 204,
-          "withoutMean": 227.8,
-          "diff": -23.8,
+          "withMean": 209.4,
+          "withoutMean": 193.2,
+          "diff": 16.2,
           "ci95": [
-            -58.6,
-            7.6
+            -0.4,
+            39.6
           ]
         },
         "placeboPairs": 5,
@@ -2878,12 +4949,12 @@
         ],
         "durationMs": {
           "pairs": 5,
-          "withMean": 773.2,
-          "withoutMean": 793.2,
-          "diff": -20,
+          "withMean": 786.2,
+          "withoutMean": 825.6,
+          "diff": -39.4,
           "ci95": [
-            -108.8,
-            53.4
+            -69,
+            -10.8
           ]
         },
         "placeboPairs": 5,
@@ -2916,12 +4987,12 @@
         ],
         "durationMs": {
           "pairs": 5,
-          "withMean": 642,
-          "withoutMean": 312.8,
-          "diff": 329.2,
+          "withMean": 579,
+          "withoutMean": 321.2,
+          "diff": 257.8,
           "ci95": [
-            303.6,
-            356.3199999999993
+            202.4,
+            298.6
           ]
         },
         "placeboPairs": 5,
@@ -2954,12 +5025,12 @@
         ],
         "durationMs": {
           "pairs": 5,
-          "withMean": 12982.2,
-          "withoutMean": 12153.8,
-          "diff": 828.4,
+          "withMean": 14731.2,
+          "withoutMean": 15205.6,
+          "diff": -474.4,
           "ci95": [
-            -568.6,
-            2148.6
+            -4872.2,
+            3828.4
           ]
         },
         "placeboPairs": 5,
@@ -2977,21 +5048,173 @@
             0
           ]
         }
+      },
+      {
+        "taskId": "10-max-cut-build",
+        "pairs": 5,
+        "withPass": 5,
+        "withoutPass": 0,
+        "passRateWith": 1,
+        "passRateWithout": 0,
+        "diff": 1,
+        "ci95": [
+          1,
+          1
+        ],
+        "durationMs": {
+          "pairs": 5,
+          "withMean": 854.8,
+          "withoutMean": 853.8,
+          "diff": 1,
+          "ci95": [
+            -13.8,
+            18
+          ]
+        },
+        "placeboPairs": 5,
+        "placeboPass": 0,
+        "passRatePlacebo": 0,
+        "skillVsPlacebo": {
+          "pairs": 5,
+          "aPass": 5,
+          "bPass": 0,
+          "passRateA": 1,
+          "passRateB": 0,
+          "diff": 1,
+          "ci95": [
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "taskId": "11-max-cut-service",
+        "pairs": 5,
+        "withPass": 5,
+        "withoutPass": 0,
+        "passRateWith": 1,
+        "passRateWithout": 0,
+        "diff": 1,
+        "ci95": [
+          1,
+          1
+        ],
+        "durationMs": {
+          "pairs": 5,
+          "withMean": 814,
+          "withoutMean": 848.6,
+          "diff": -34.6,
+          "ci95": [
+            -100.6,
+            50.6
+          ]
+        },
+        "placeboPairs": 5,
+        "placeboPass": 0,
+        "passRatePlacebo": 0,
+        "skillVsPlacebo": {
+          "pairs": 5,
+          "aPass": 5,
+          "bPass": 0,
+          "passRateA": 1,
+          "passRateB": 0,
+          "diff": 1,
+          "ci95": [
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "taskId": "12-latency-log",
+        "pairs": 5,
+        "withPass": 5,
+        "withoutPass": 0,
+        "passRateWith": 1,
+        "passRateWithout": 0,
+        "diff": 1,
+        "ci95": [
+          1,
+          1
+        ],
+        "durationMs": {
+          "pairs": 5,
+          "withMean": 494.8,
+          "withoutMean": 346.6,
+          "diff": 148.2,
+          "ci95": [
+            81.2,
+            224.6
+          ]
+        },
+        "placeboPairs": 5,
+        "placeboPass": 0,
+        "passRatePlacebo": 0,
+        "skillVsPlacebo": {
+          "pairs": 5,
+          "aPass": 5,
+          "bPass": 0,
+          "passRateA": 1,
+          "passRateB": 0,
+          "diff": 1,
+          "ci95": [
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "taskId": "13-latency-git-log",
+        "pairs": 5,
+        "withPass": 5,
+        "withoutPass": 0,
+        "passRateWith": 1,
+        "passRateWithout": 0,
+        "diff": 1,
+        "ci95": [
+          1,
+          1
+        ],
+        "durationMs": {
+          "pairs": 5,
+          "withMean": 536.4,
+          "withoutMean": 340.4,
+          "diff": 196,
+          "ci95": [
+            175.4,
+            229.6
+          ]
+        },
+        "placeboPairs": 5,
+        "placeboPass": 0,
+        "passRatePlacebo": 0,
+        "skillVsPlacebo": {
+          "pairs": 5,
+          "aPass": 5,
+          "bPass": 0,
+          "passRateA": 1,
+          "passRateB": 0,
+          "diff": 1,
+          "ci95": [
+            1,
+            1
+          ]
+        }
       }
     ],
     "verdict": "helped",
     "verdictNote": "The 95% interval for the pass-rate difference is above zero.",
     "promptLeak": {
-      "tasks": 9,
+      "tasks": 13,
       "checked": 0,
       "clean": true,
       "leakedTasks": []
     }
   },
   "preregistration": {
-    "manifestSha256": "7fc6897579f8cc1b8b20b425c9e9b556dfa818d82a307010d45afdee60090eb4",
+    "manifestSha256": "41a2e4588f05f40aed6f9abd6926a3a63bbf0041c0ff8d893754e7d48d7a0706",
     "manifestPath": "benchmarks/rtk/manifest.json",
-    "hashedAt": "2026-12-31T21:54:00.605Z"
+    "hashedAt": "2026-12-31T22:22:11.701Z"
   },
   "claim": {
     "skill": "rtk",
@@ -3009,7 +5232,9 @@
           "expected": 1,
           "tolerance": 0,
           "tasks": [
-            "07-max-cut"
+            "07-max-cut",
+            "10-max-cut-build",
+            "11-max-cut-service"
           ]
         }
       },
@@ -3064,7 +5289,9 @@
           "expected": 1,
           "tolerance": 0,
           "tasks": [
-            "08-latency"
+            "08-latency",
+            "12-latency-log",
+            "13-latency-git-log"
           ]
         }
       },
@@ -3109,14 +5336,13 @@
         "expected": 1,
         "tolerance": 0,
         "observed": 1,
-        "pairs": 5,
-        "tasks": 1,
+        "pairs": 15,
+        "tasks": 3,
         "ci95": [
           1,
           1
         ],
-        "verdict": "inconclusive",
-        "reason": "Inconclusive: n=5 (<6); 1 task(s) (<3). Measured 1 compared with expected >= 1."
+        "verdict": "supported"
       },
       {
         "id": "rtk-compress",
@@ -3166,14 +5392,13 @@
         "expected": 1,
         "tolerance": 0,
         "observed": 1,
-        "pairs": 5,
-        "tasks": 1,
+        "pairs": 15,
+        "tasks": 3,
         "ci95": [
           1,
           1
         ],
-        "verdict": "inconclusive",
-        "reason": "Inconclusive: n=5 (<6); 1 task(s) (<3). Measured 1 compared with expected >= 1."
+        "verdict": "supported"
       },
       {
         "id": "rtk-opencode-plugin",
@@ -3184,15 +5409,15 @@
         "op": ">",
         "expected": 0,
         "tolerance": 0,
-        "observed": -13,
+        "observed": 6.55,
         "pairs": 5,
         "tasks": 1,
         "ci95": [
-          -40.87,
-          1.26
+          -0.36,
+          19.48
         ],
         "verdict": "inconclusive",
-        "reason": "Inconclusive: n=5 (<6); 1 task(s) (<3); 95% interval [-4087.0%, 126.0%] crosses zero. Measured -13 compared with expected > 0."
+        "reason": "Inconclusive: n=5 (<6); 1 task(s) (<3); 95% interval [-36.0%, 1948.0%] crosses zero. Measured 6.55 compared with expected > 0."
       },
       {
         "id": "rtk-honest-note",

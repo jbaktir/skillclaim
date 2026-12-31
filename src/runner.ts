@@ -4,7 +4,7 @@ import path from "node:path";
 import { evaluateClaims } from "./claims.js";
 import { expandCheck, loadTasks } from "./tasks.js";
 import { pairedBootstrapCI, pairedPassDiffCI } from "./stats.js";
-import { instructionWords, makeNeutralInstruction } from "./placebo.js";
+import { instructionTokens, makeNeutralInstruction } from "./placebo.js";
 import type {
   AgentAdapter,
   Arm,
@@ -411,12 +411,24 @@ export async function runSuite(opts: RunOptions): Promise<Results> {
     skillSha256 = sha256Hex(singleSkillText);
   }
   // Instruction word count per arm. The placebo gets neutral filler of the same length.
-  const skillInstructionWords = skillLayout === "skills-dir"
-    ? Object.values(bundleSkillTexts).reduce((s, t) => s + instructionWords(t), 0)
-    : skillLayout === "none" ? 0 : instructionWords(singleSkillText);
-  const promptWordsByArm: Record<Arm, number> = {
-    skill: skillInstructionWords,
-    placebo: skillInstructionWords,
+  const skillInstructionTokens = skillLayout === "skills-dir"
+    ? Object.values(bundleSkillTexts).reduce((s, t) => s + instructionTokens(t), 0)
+    : skillLayout === "none" ? 0 : instructionTokens(singleSkillText);
+  // Precompute the matched placebo text per skill folder (token-matched, within 2%).
+  const placeboTexts: Record<string, string> = {};
+  if (skillLayout === "skills-dir") {
+    for (const name of bundleSkillDirs) {
+      placeboTexts[name] = makeNeutralInstruction(name, instructionTokens(bundleSkillTexts[name] ?? ""));
+    }
+  } else if (skillLayout === "single") {
+    placeboTexts[skillName] = makeNeutralInstruction(skillName, instructionTokens(singleSkillText));
+  }
+  const placeboInstructionTokens = skillLayout === "skills-dir"
+    ? Object.values(placeboTexts).reduce((s, t) => s + instructionTokens(t), 0)
+    : skillLayout === "none" ? 0 : instructionTokens(placeboTexts[skillName] ?? "");
+  const promptTokensByArm: Record<Arm, number> = {
+    skill: skillInstructionTokens,
+    placebo: placeboInstructionTokens,
     none: 0,
   };
 
@@ -432,7 +444,7 @@ export async function runSuite(opts: RunOptions): Promise<Results> {
       for (const arm of armOrder) {
         order++;
         const withSkill = arm === "skill";
-        const workdir = await copyWorkspace(repoDir, {
+        const workdir = await copyWorkspace(task.repoDir ?? repoDir, {
           excludeAbs: [outDir],
           skipNames: [".git", "node_modules"],
         });
@@ -452,7 +464,7 @@ export async function runSuite(opts: RunOptions): Promise<Results> {
                 await mkdir(dir, { recursive: true });
                 await writeFile(
                   path.join(dir, "SKILL.md"),
-                  makeNeutralInstruction(name, instructionWords(bundleSkillTexts[name] ?? "")),
+                  placeboTexts[name] ?? makeNeutralInstruction(name, 0),
                   "utf8",
                 );
               }
@@ -469,7 +481,7 @@ export async function runSuite(opts: RunOptions): Promise<Results> {
             await mkdir(dest, { recursive: true });
             await writeFile(
               path.join(dest, "SKILL.md"),
-              makeNeutralInstruction(skillName, instructionWords(singleSkillText)),
+              placeboTexts[skillName] ?? makeNeutralInstruction(skillName, 0),
               "utf8",
             );
             armSkillDir = dest;
@@ -499,7 +511,7 @@ export async function runSuite(opts: RunOptions): Promise<Results> {
           const durationMs = Date.now() - started;
           const skillTriggered = agentResult.skillTriggered ?? null;
           const loaded = agentResult.loaded ?? null;
-          const promptTokens = promptWordsByArm[arm];
+          const promptTokens = promptTokensByArm[arm];
 
           const checkCmd = expandCheck(task.check, task.dir, workdir);
           const check = await runProcess(checkCmd, [], {
@@ -538,6 +550,7 @@ export async function runSuite(opts: RunOptions): Promise<Results> {
             skillTriggered,
             ...(loaded !== null ? { loaded } : {}),
             promptTokens,
+            promptTokensByArm: { ...promptTokensByArm },
             ...(error ? { error } : {}),
           };
           runsData.push(result);

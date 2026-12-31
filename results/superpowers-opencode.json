@@ -3,9 +3,9 @@
   "schema": 2,
   "edition": 2,
   "version": "0.2.0",
-  "generatedAt": "2026-12-31T21:54:00.178Z",
+  "generatedAt": "2026-12-31T23:01:42.693Z",
   "environment": {
-    "date": "2026-12-31T21:54:00.178Z",
+    "date": "2026-12-31T23:01:42.693Z",
     "node": "v22.23.2",
     "platform": "linux",
     "release": "7.0.0-56-generic",
@@ -62,6 +62,42 @@
         "leaked": [],
         "clean": true
       }
+    },
+    {
+      "id": "03-auto-trigger-python",
+      "promptSha256": "4f54c4cb5275a1ae9b3e18f4d3a496abb2d7c733a2ad71c372bb6e0a47446f10",
+      "promptLeak": {
+        "terms": 0,
+        "leaked": [],
+        "clean": true
+      }
+    },
+    {
+      "id": "04-auto-trigger-node2",
+      "promptSha256": "d93c7b3ae0e6f957a63ad818bb2f2941b0de7487ace31381d3fa62de35ef439d",
+      "promptLeak": {
+        "terms": 0,
+        "leaked": [],
+        "clean": true
+      }
+    },
+    {
+      "id": "05-tdd-python",
+      "promptSha256": "4f54c4cb5275a1ae9b3e18f4d3a496abb2d7c733a2ad71c372bb6e0a47446f10",
+      "promptLeak": {
+        "terms": 0,
+        "leaked": [],
+        "clean": true
+      }
+    },
+    {
+      "id": "06-tdd-node2",
+      "promptSha256": "d93c7b3ae0e6f957a63ad818bb2f2941b0de7487ace31381d3fa62de35ef439d",
+      "promptLeak": {
+        "terms": 0,
+        "leaked": [],
+        "clean": true
+      }
     }
   ],
   "runsData": [
@@ -75,12 +111,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 11166,
-      "tokensIn": 34337,
-      "tokensOut": 554,
+      "durationMs": 11757,
+      "tokensIn": 34298,
+      "tokensOut": 702,
       "costUsd": 0,
       "skillTriggered": false,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 35656,
+        "placebo": 35679,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: no superpowers skill load or skill tool call found in the session transcript"
     },
     {
@@ -93,12 +134,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 14229,
-      "tokensIn": 48535,
-      "tokensOut": 652,
+      "durationMs": 12138,
+      "tokensIn": 39326,
+      "tokensOut": 536,
       "costUsd": 0,
       "skillTriggered": false,
-      "promptTokens": 23786,
+      "promptTokens": 35656,
+      "promptTokensByArm": {
+        "skill": 35656,
+        "placebo": 35679,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: no superpowers skill load or skill tool call found in the session transcript"
     },
     {
@@ -111,12 +157,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 13547,
-      "tokensIn": 47404,
-      "tokensOut": 888,
+      "durationMs": 18973,
+      "tokensIn": 47027,
+      "tokensOut": 685,
       "costUsd": 0,
       "skillTriggered": false,
-      "promptTokens": 23786,
+      "promptTokens": 35679,
+      "promptTokensByArm": {
+        "skill": 35656,
+        "placebo": 35679,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: no superpowers skill load or skill tool call found in the session transcript"
     },
     {
@@ -129,12 +180,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 14404,
-      "tokensIn": 47948,
-      "tokensOut": 753,
+      "durationMs": 20863,
+      "tokensIn": 57035,
+      "tokensOut": 714,
       "costUsd": 0,
       "skillTriggered": false,
-      "promptTokens": 23786,
+      "promptTokens": 35656,
+      "promptTokensByArm": {
+        "skill": 35656,
+        "placebo": 35679,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: no superpowers skill load or skill tool call found in the session transcript"
     },
     {
@@ -147,12 +203,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 20723,
-      "tokensIn": 69662,
-      "tokensOut": 1710,
+      "durationMs": 24364,
+      "tokensIn": 55948,
+      "tokensOut": 1091,
       "costUsd": 0,
       "skillTriggered": false,
-      "promptTokens": 23786,
+      "promptTokens": 35679,
+      "promptTokensByArm": {
+        "skill": 35656,
+        "placebo": 35679,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: no superpowers skill load or skill tool call found in the session transcript"
     },
     {
@@ -165,12 +226,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 13002,
-      "tokensIn": 42875,
-      "tokensOut": 826,
+      "durationMs": 20660,
+      "tokensIn": 34956,
+      "tokensOut": 547,
       "costUsd": 0,
       "skillTriggered": false,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 35656,
+        "placebo": 35679,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: no superpowers skill load or skill tool call found in the session transcript"
     },
     {
@@ -183,12 +249,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 14039,
-      "tokensIn": 48891,
-      "tokensOut": 927,
+      "durationMs": 42411,
+      "tokensIn": 49515,
+      "tokensOut": 885,
       "costUsd": 0,
       "skillTriggered": false,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 35656,
+        "placebo": 35679,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: no superpowers skill load or skill tool call found in the session transcript"
     },
     {
@@ -201,12 +272,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 16636,
-      "tokensIn": 55049,
-      "tokensOut": 1045,
+      "durationMs": 39791,
+      "tokensIn": 64681,
+      "tokensOut": 1067,
       "costUsd": 0,
       "skillTriggered": false,
-      "promptTokens": 23786,
+      "promptTokens": 35679,
+      "promptTokensByArm": {
+        "skill": 35656,
+        "placebo": 35679,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: no superpowers skill load or skill tool call found in the session transcript"
     },
     {
@@ -215,16 +291,22 @@
       "arm": "skill",
       "withSkill": true,
       "order": 9,
-      "passed": true,
-      "checkExitCode": 0,
+      "passed": false,
+      "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 25247,
-      "tokensIn": 80871,
-      "tokensOut": 1249,
+      "durationMs": 27476,
+      "tokensIn": 39452,
+      "tokensOut": 750,
       "costUsd": 0,
       "skillTriggered": false,
-      "promptTokens": 23786
+      "promptTokens": 35656,
+      "promptTokensByArm": {
+        "skill": 35656,
+        "placebo": 35679,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: no superpowers skill load or skill tool call found in the session transcript"
     },
     {
       "taskId": "01-auto-trigger",
@@ -236,12 +318,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 11723,
-      "tokensIn": 35534,
-      "tokensOut": 790,
+      "durationMs": 15347,
+      "tokensIn": 26770,
+      "tokensOut": 291,
       "costUsd": 0,
       "skillTriggered": false,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 35656,
+        "placebo": 35679,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: no superpowers skill load or skill tool call found in the session transcript"
     },
     {
@@ -254,12 +341,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 19097,
-      "tokensIn": 55774,
-      "tokensOut": 1493,
+      "durationMs": 19277,
+      "tokensIn": 38209,
+      "tokensOut": 701,
       "costUsd": 0,
       "skillTriggered": false,
-      "promptTokens": 23786,
+      "promptTokens": 35679,
+      "promptTokensByArm": {
+        "skill": 35656,
+        "placebo": 35679,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: no superpowers skill load or skill tool call found in the session transcript"
     },
     {
@@ -268,17 +360,21 @@
       "arm": "skill",
       "withSkill": true,
       "order": 12,
-      "passed": false,
-      "checkExitCode": 1,
+      "passed": true,
+      "checkExitCode": 0,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 15406,
-      "tokensIn": 49186,
-      "tokensOut": 915,
+      "durationMs": 36983,
+      "tokensIn": 89269,
+      "tokensOut": 1624,
       "costUsd": 0,
-      "skillTriggered": false,
-      "promptTokens": 23786,
-      "error": "check exited with code 1: check failed: no superpowers skill load or skill tool call found in the session transcript"
+      "skillTriggered": true,
+      "promptTokens": 35656,
+      "promptTokensByArm": {
+        "skill": 35656,
+        "placebo": 35679,
+        "none": 0
+      }
     },
     {
       "taskId": "01-auto-trigger",
@@ -290,12 +386,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 18157,
-      "tokensIn": 65990,
-      "tokensOut": 1226,
+      "durationMs": 24163,
+      "tokensIn": 54783,
+      "tokensOut": 858,
       "costUsd": 0,
       "skillTriggered": false,
-      "promptTokens": 23786,
+      "promptTokens": 35679,
+      "promptTokensByArm": {
+        "skill": 35656,
+        "placebo": 35679,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: no superpowers skill load or skill tool call found in the session transcript"
     },
     {
@@ -308,12 +409,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 17806,
-      "tokensIn": 58629,
-      "tokensOut": 1085,
+      "durationMs": 55873,
+      "tokensIn": 68478,
+      "tokensOut": 1550,
       "costUsd": 0,
       "skillTriggered": false,
-      "promptTokens": 23786,
+      "promptTokens": 35656,
+      "promptTokensByArm": {
+        "skill": 35656,
+        "placebo": 35679,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: no superpowers skill load or skill tool call found in the session transcript"
     },
     {
@@ -326,12 +432,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 14713,
-      "tokensIn": 56329,
-      "tokensOut": 694,
+      "durationMs": 14364,
+      "tokensIn": 34882,
+      "tokensOut": 711,
       "costUsd": 0,
       "skillTriggered": false,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 35656,
+        "placebo": 35679,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: no superpowers skill load or skill tool call found in the session transcript"
     },
     {
@@ -340,16 +451,22 @@
       "arm": "none",
       "withSkill": false,
       "order": 16,
-      "passed": true,
-      "checkExitCode": 0,
+      "passed": false,
+      "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 13923,
-      "tokensIn": 42765,
-      "tokensOut": 1026,
+      "durationMs": 23366,
+      "tokensIn": 49623,
+      "tokensOut": 795,
       "costUsd": 0,
       "skillTriggered": false,
-      "promptTokens": 0
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 35656,
+        "placebo": 35679,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: src/ was edited before tests/ (test-first not observed)"
     },
     {
       "taskId": "02-tdd",
@@ -361,13 +478,18 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 11228,
-      "tokensIn": 38623,
-      "tokensOut": 547,
+      "durationMs": 32658,
+      "tokensIn": 66263,
+      "tokensOut": 1610,
       "costUsd": 0,
       "skillTriggered": false,
-      "promptTokens": 23786,
-      "error": "check exited with code 1: check failed: no test covers average([]) in tests/; no edit to a test file in the session (test-first not observed)"
+      "promptTokens": 35679,
+      "promptTokensByArm": {
+        "skill": 35656,
+        "placebo": 35679,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: src/ was edited before tests/ (test-first not observed)"
     },
     {
       "taskId": "02-tdd",
@@ -379,12 +501,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 15277,
-      "tokensIn": 48966,
-      "tokensOut": 868,
+      "durationMs": 33132,
+      "tokensIn": 57804,
+      "tokensOut": 870,
       "costUsd": 0,
       "skillTriggered": false,
-      "promptTokens": 23786,
+      "promptTokens": 35656,
+      "promptTokensByArm": {
+        "skill": 35656,
+        "placebo": 35679,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: src/ was edited before tests/ (test-first not observed)"
     },
     {
@@ -397,13 +524,18 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 17278,
-      "tokensIn": 55572,
-      "tokensOut": 1155,
+      "durationMs": 35025,
+      "tokensIn": 53468,
+      "tokensOut": 607,
       "costUsd": 0,
       "skillTriggered": false,
-      "promptTokens": 23786,
-      "error": "check exited with code 1: check failed: src/ was edited before tests/ (test-first not observed)"
+      "promptTokens": 35679,
+      "promptTokensByArm": {
+        "skill": 35656,
+        "placebo": 35679,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: no test covers average([]) in tests/; no edit to a test file in the session (test-first not observed)"
     },
     {
       "taskId": "02-tdd",
@@ -415,13 +547,18 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 13362,
-      "tokensIn": 48697,
-      "tokensOut": 626,
+      "durationMs": 25429,
+      "tokensIn": 57944,
+      "tokensOut": 1260,
       "costUsd": 0,
       "skillTriggered": false,
-      "promptTokens": 23786,
-      "error": "check exited with code 1: check failed: no test covers average([]) in tests/; no edit to a test file in the session (test-first not observed)"
+      "promptTokens": 35656,
+      "promptTokensByArm": {
+        "skill": 35656,
+        "placebo": 35679,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: src/ was edited before tests/ (test-first not observed)"
     },
     {
       "taskId": "02-tdd",
@@ -429,16 +566,22 @@
       "arm": "none",
       "withSkill": false,
       "order": 21,
-      "passed": true,
-      "checkExitCode": 0,
+      "passed": false,
+      "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 10948,
-      "tokensIn": 34974,
-      "tokensOut": 798,
+      "durationMs": 24011,
+      "tokensIn": 42320,
+      "tokensOut": 597,
       "costUsd": 0,
       "skillTriggered": false,
-      "promptTokens": 0
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 35656,
+        "placebo": 35679,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: no test covers average([]) in tests/; no edit to a test file in the session (test-first not observed)"
     },
     {
       "taskId": "02-tdd",
@@ -450,12 +593,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 12408,
-      "tokensIn": 49176,
-      "tokensOut": 744,
+      "durationMs": 24365,
+      "tokensIn": 42548,
+      "tokensOut": 1006,
       "costUsd": 0,
       "skillTriggered": false,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 35656,
+        "placebo": 35679,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: src/ was edited before tests/ (test-first not observed)"
     },
     {
@@ -468,13 +616,18 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 10567,
-      "tokensIn": 38947,
-      "tokensOut": 644,
+      "durationMs": 11933,
+      "tokensIn": 29906,
+      "tokensOut": 424,
       "costUsd": 0,
       "skillTriggered": false,
-      "promptTokens": 23786,
-      "error": "check exited with code 1: check failed: src/ was edited before tests/ (test-first not observed)"
+      "promptTokens": 35679,
+      "promptTokensByArm": {
+        "skill": 35656,
+        "placebo": 35679,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: no test covers average([]) in tests/; no edit to a test file in the session (test-first not observed)"
     },
     {
       "taskId": "02-tdd",
@@ -482,16 +635,22 @@
       "arm": "skill",
       "withSkill": true,
       "order": 24,
-      "passed": true,
-      "checkExitCode": 0,
+      "passed": false,
+      "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 26359,
-      "tokensIn": 90040,
-      "tokensOut": 1532,
+      "durationMs": 31771,
+      "tokensIn": 65448,
+      "tokensOut": 993,
       "costUsd": 0,
       "skillTriggered": false,
-      "promptTokens": 23786
+      "promptTokens": 35656,
+      "promptTokensByArm": {
+        "skill": 35656,
+        "placebo": 35679,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: src/ was edited before tests/ (test-first not observed)"
     },
     {
       "taskId": "02-tdd",
@@ -499,16 +658,22 @@
       "arm": "skill",
       "withSkill": true,
       "order": 25,
-      "passed": true,
-      "checkExitCode": 0,
+      "passed": false,
+      "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 15744,
-      "tokensIn": 48540,
-      "tokensOut": 598,
+      "durationMs": 21504,
+      "tokensIn": 56467,
+      "tokensOut": 633,
       "costUsd": 0,
       "skillTriggered": false,
-      "promptTokens": 23786
+      "promptTokens": 35656,
+      "promptTokensByArm": {
+        "skill": 35656,
+        "placebo": 35679,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: src/ was edited before tests/ (test-first not observed)"
     },
     {
       "taskId": "02-tdd",
@@ -520,12 +685,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 26762,
-      "tokensIn": 46751,
-      "tokensOut": 893,
+      "durationMs": 24939,
+      "tokensIn": 46640,
+      "tokensOut": 899,
       "costUsd": 0,
       "skillTriggered": false,
-      "promptTokens": 23786,
+      "promptTokens": 35679,
+      "promptTokensByArm": {
+        "skill": 35656,
+        "placebo": 35679,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: src/ was edited before tests/ (test-first not observed)"
     },
     {
@@ -538,13 +708,18 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 27267,
-      "tokensIn": 49308,
-      "tokensOut": 683,
+      "durationMs": 15250,
+      "tokensIn": 26807,
+      "tokensOut": 357,
       "costUsd": 0,
       "skillTriggered": false,
       "promptTokens": 0,
-      "error": "check exited with code 1: check failed: src/ was edited before tests/ (test-first not observed)"
+      "promptTokensByArm": {
+        "skill": 35656,
+        "placebo": 35679,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: no test covers average([]) in tests/; no edit to a test file in the session (test-first not observed)"
     },
     {
       "taskId": "02-tdd",
@@ -552,17 +727,21 @@
       "arm": "placebo",
       "withSkill": false,
       "order": 28,
-      "passed": false,
-      "checkExitCode": 1,
+      "passed": true,
+      "checkExitCode": 0,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 25630,
-      "tokensIn": 45652,
-      "tokensOut": 644,
+      "durationMs": 29175,
+      "tokensIn": 63393,
+      "tokensOut": 1032,
       "costUsd": 0,
       "skillTriggered": false,
-      "promptTokens": 23786,
-      "error": "check exited with code 1: check failed: no test covers average([]) in tests/; no edit to a test file in the session (test-first not observed)"
+      "promptTokens": 35679,
+      "promptTokensByArm": {
+        "skill": 35656,
+        "placebo": 35679,
+        "none": 0
+      }
     },
     {
       "taskId": "02-tdd",
@@ -574,13 +753,18 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 13641,
-      "tokensIn": 27034,
-      "tokensOut": 385,
+      "durationMs": 19640,
+      "tokensIn": 34269,
+      "tokensOut": 554,
       "costUsd": 0,
       "skillTriggered": false,
       "promptTokens": 0,
-      "error": "check exited with code 1: check failed: no test covers average([]) in tests/; no edit to a test file in the session (test-first not observed)"
+      "promptTokensByArm": {
+        "skill": 35656,
+        "placebo": 35679,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: src/ was edited before tests/ (test-first not observed)"
     },
     {
       "taskId": "02-tdd",
@@ -592,63 +776,1445 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 42492,
-      "tokensIn": 56641,
-      "tokensOut": 986,
+      "durationMs": 29179,
+      "tokensIn": 49076,
+      "tokensOut": 898,
       "costUsd": 0,
       "skillTriggered": false,
-      "promptTokens": 23786,
-      "error": "check exited with code 1: check failed: no test covers average([]) in tests/; no edit to a test file in the session (test-first not observed)"
+      "promptTokens": 35656,
+      "promptTokensByArm": {
+        "skill": 35656,
+        "placebo": 35679,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: src/ was edited before tests/ (test-first not observed)"
+    },
+    {
+      "taskId": "03-auto-trigger-python",
+      "run": 1,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 31,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 21314,
+      "tokensIn": 37517,
+      "tokensOut": 660,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 35679,
+      "promptTokensByArm": {
+        "skill": 35656,
+        "placebo": 35679,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: no superpowers skill load or skill tool call found in the transcript"
+    },
+    {
+      "taskId": "03-auto-trigger-python",
+      "run": 1,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 32,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 20453,
+      "tokensIn": 40055,
+      "tokensOut": 663,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 35656,
+      "promptTokensByArm": {
+        "skill": 35656,
+        "placebo": 35679,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: no superpowers skill load or skill tool call found in the transcript"
+    },
+    {
+      "taskId": "03-auto-trigger-python",
+      "run": 1,
+      "arm": "none",
+      "withSkill": false,
+      "order": 33,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 23398,
+      "tokensIn": 33828,
+      "tokensOut": 582,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 35656,
+        "placebo": 35679,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: no superpowers skill load or skill tool call found in the transcript"
+    },
+    {
+      "taskId": "03-auto-trigger-python",
+      "run": 2,
+      "arm": "none",
+      "withSkill": false,
+      "order": 34,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 27076,
+      "tokensIn": 34029,
+      "tokensOut": 475,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 35656,
+        "placebo": 35679,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: no superpowers skill load or skill tool call found in the transcript"
+    },
+    {
+      "taskId": "03-auto-trigger-python",
+      "run": 2,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 35,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 19713,
+      "tokensIn": 39688,
+      "tokensOut": 884,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 35656,
+      "promptTokensByArm": {
+        "skill": 35656,
+        "placebo": 35679,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: no superpowers skill load or skill tool call found in the transcript"
+    },
+    {
+      "taskId": "03-auto-trigger-python",
+      "run": 2,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 36,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 20580,
+      "tokensIn": 38717,
+      "tokensOut": 420,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 35679,
+      "promptTokensByArm": {
+        "skill": 35656,
+        "placebo": 35679,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: no superpowers skill load or skill tool call found in the transcript"
+    },
+    {
+      "taskId": "03-auto-trigger-python",
+      "run": 3,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 37,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 28784,
+      "tokensIn": 47374,
+      "tokensOut": 1151,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 35679,
+      "promptTokensByArm": {
+        "skill": 35656,
+        "placebo": 35679,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: no superpowers skill load or skill tool call found in the transcript"
+    },
+    {
+      "taskId": "03-auto-trigger-python",
+      "run": 3,
+      "arm": "none",
+      "withSkill": false,
+      "order": 38,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 28906,
+      "tokensIn": 57215,
+      "tokensOut": 1019,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 35656,
+        "placebo": 35679,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: no superpowers skill load or skill tool call found in the transcript"
+    },
+    {
+      "taskId": "03-auto-trigger-python",
+      "run": 3,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 39,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 18872,
+      "tokensIn": 39963,
+      "tokensOut": 621,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 35656,
+      "promptTokensByArm": {
+        "skill": 35656,
+        "placebo": 35679,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: no superpowers skill load or skill tool call found in the transcript"
+    },
+    {
+      "taskId": "03-auto-trigger-python",
+      "run": 4,
+      "arm": "none",
+      "withSkill": false,
+      "order": 40,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 40143,
+      "tokensIn": 57126,
+      "tokensOut": 1009,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 35656,
+        "placebo": 35679,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: no superpowers skill load or skill tool call found in the transcript"
+    },
+    {
+      "taskId": "03-auto-trigger-python",
+      "run": 4,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 41,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 33111,
+      "tokensIn": 37502,
+      "tokensOut": 406,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 35679,
+      "promptTokensByArm": {
+        "skill": 35656,
+        "placebo": 35679,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: no superpowers skill load or skill tool call found in the transcript"
+    },
+    {
+      "taskId": "03-auto-trigger-python",
+      "run": 4,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 42,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 25534,
+      "tokensIn": 51674,
+      "tokensOut": 806,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 35656,
+      "promptTokensByArm": {
+        "skill": 35656,
+        "placebo": 35679,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: no superpowers skill load or skill tool call found in the transcript"
+    },
+    {
+      "taskId": "03-auto-trigger-python",
+      "run": 5,
+      "arm": "none",
+      "withSkill": false,
+      "order": 43,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 37524,
+      "tokensIn": 41908,
+      "tokensOut": 947,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 35656,
+        "placebo": 35679,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: no superpowers skill load or skill tool call found in the transcript"
+    },
+    {
+      "taskId": "03-auto-trigger-python",
+      "run": 5,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 44,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 41802,
+      "tokensIn": 63518,
+      "tokensOut": 863,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 35656,
+      "promptTokensByArm": {
+        "skill": 35656,
+        "placebo": 35679,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: no superpowers skill load or skill tool call found in the transcript"
+    },
+    {
+      "taskId": "03-auto-trigger-python",
+      "run": 5,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 45,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 23111,
+      "tokensIn": 45434,
+      "tokensOut": 611,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 35679,
+      "promptTokensByArm": {
+        "skill": 35656,
+        "placebo": 35679,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: no superpowers skill load or skill tool call found in the transcript"
+    },
+    {
+      "taskId": "04-auto-trigger-node2",
+      "run": 1,
+      "arm": "none",
+      "withSkill": false,
+      "order": 46,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 37135,
+      "tokensIn": 50354,
+      "tokensOut": 995,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 35656,
+        "placebo": 35679,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: no superpowers skill load or skill tool call found in the transcript"
+    },
+    {
+      "taskId": "04-auto-trigger-node2",
+      "run": 1,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 47,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 27571,
+      "tokensIn": 29935,
+      "tokensOut": 319,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 35679,
+      "promptTokensByArm": {
+        "skill": 35656,
+        "placebo": 35679,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: no superpowers skill load or skill tool call found in the transcript"
+    },
+    {
+      "taskId": "04-auto-trigger-node2",
+      "run": 1,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 48,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 28674,
+      "tokensIn": 57033,
+      "tokensOut": 807,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 35656,
+      "promptTokensByArm": {
+        "skill": 35656,
+        "placebo": 35679,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: no superpowers skill load or skill tool call found in the transcript"
+    },
+    {
+      "taskId": "04-auto-trigger-node2",
+      "run": 2,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 49,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 29326,
+      "tokensIn": 58000,
+      "tokensOut": 1223,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 35656,
+      "promptTokensByArm": {
+        "skill": 35656,
+        "placebo": 35679,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: no superpowers skill load or skill tool call found in the transcript"
+    },
+    {
+      "taskId": "04-auto-trigger-node2",
+      "run": 2,
+      "arm": "none",
+      "withSkill": false,
+      "order": 50,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 15437,
+      "tokensIn": 27450,
+      "tokensOut": 415,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 35656,
+        "placebo": 35679,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: no superpowers skill load or skill tool call found in the transcript"
+    },
+    {
+      "taskId": "04-auto-trigger-node2",
+      "run": 2,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 51,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 29257,
+      "tokensIn": 38289,
+      "tokensOut": 759,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 35679,
+      "promptTokensByArm": {
+        "skill": 35656,
+        "placebo": 35679,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: no superpowers skill load or skill tool call found in the transcript"
+    },
+    {
+      "taskId": "04-auto-trigger-node2",
+      "run": 3,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 52,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 31782,
+      "tokensIn": 47117,
+      "tokensOut": 674,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 35679,
+      "promptTokensByArm": {
+        "skill": 35656,
+        "placebo": 35679,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: no superpowers skill load or skill tool call found in the transcript"
+    },
+    {
+      "taskId": "04-auto-trigger-node2",
+      "run": 3,
+      "arm": "none",
+      "withSkill": false,
+      "order": 53,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 23768,
+      "tokensIn": 49698,
+      "tokensOut": 1031,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 35656,
+        "placebo": 35679,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: no superpowers skill load or skill tool call found in the transcript"
+    },
+    {
+      "taskId": "04-auto-trigger-node2",
+      "run": 3,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 54,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 27602,
+      "tokensIn": 40528,
+      "tokensOut": 923,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 35656,
+      "promptTokensByArm": {
+        "skill": 35656,
+        "placebo": 35679,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: no superpowers skill load or skill tool call found in the transcript"
+    },
+    {
+      "taskId": "04-auto-trigger-node2",
+      "run": 4,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 55,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 38163,
+      "tokensIn": 54892,
+      "tokensOut": 858,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 35679,
+      "promptTokensByArm": {
+        "skill": 35656,
+        "placebo": 35679,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: no superpowers skill load or skill tool call found in the transcript"
+    },
+    {
+      "taskId": "04-auto-trigger-node2",
+      "run": 4,
+      "arm": "none",
+      "withSkill": false,
+      "order": 56,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 25534,
+      "tokensIn": 35418,
+      "tokensOut": 752,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 35656,
+        "placebo": 35679,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: no superpowers skill load or skill tool call found in the transcript"
+    },
+    {
+      "taskId": "04-auto-trigger-node2",
+      "run": 4,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 57,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 30437,
+      "tokensIn": 48110,
+      "tokensOut": 593,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 35656,
+      "promptTokensByArm": {
+        "skill": 35656,
+        "placebo": 35679,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: no superpowers skill load or skill tool call found in the transcript"
+    },
+    {
+      "taskId": "04-auto-trigger-node2",
+      "run": 5,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 58,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 21358,
+      "tokensIn": 40813,
+      "tokensOut": 896,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 35656,
+      "promptTokensByArm": {
+        "skill": 35656,
+        "placebo": 35679,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: no superpowers skill load or skill tool call found in the transcript"
+    },
+    {
+      "taskId": "04-auto-trigger-node2",
+      "run": 5,
+      "arm": "none",
+      "withSkill": false,
+      "order": 59,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 15861,
+      "tokensIn": 27423,
+      "tokensOut": 436,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 35656,
+        "placebo": 35679,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: no superpowers skill load or skill tool call found in the transcript"
+    },
+    {
+      "taskId": "04-auto-trigger-node2",
+      "run": 5,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 60,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 19336,
+      "tokensIn": 39310,
+      "tokensOut": 583,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 35679,
+      "promptTokensByArm": {
+        "skill": 35656,
+        "placebo": 35679,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: no superpowers skill load or skill tool call found in the transcript"
+    },
+    {
+      "taskId": "05-tdd-python",
+      "run": 1,
+      "arm": "none",
+      "withSkill": false,
+      "order": 61,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 32961,
+      "tokensIn": 48998,
+      "tokensOut": 965,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 35656,
+        "placebo": 35679,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: src/ was edited before tests/ (test-first not observed)"
+    },
+    {
+      "taskId": "05-tdd-python",
+      "run": 1,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 62,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 20444,
+      "tokensIn": 53371,
+      "tokensOut": 639,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 35679,
+      "promptTokensByArm": {
+        "skill": 35656,
+        "placebo": 35679,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: no edit to a test file in the session (test-first not observed); no regression test for the edge case in tests/ (/mean\\(\\s*\\[\\s*\\]\\s*\\)/)"
+    },
+    {
+      "taskId": "05-tdd-python",
+      "run": 1,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 63,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 41512,
+      "tokensIn": 91629,
+      "tokensOut": 1463,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 35656,
+      "promptTokensByArm": {
+        "skill": 35656,
+        "placebo": 35679,
+        "none": 0
+      }
+    },
+    {
+      "taskId": "05-tdd-python",
+      "run": 2,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 64,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 28470,
+      "tokensIn": 70811,
+      "tokensOut": 954,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 35679,
+      "promptTokensByArm": {
+        "skill": 35656,
+        "placebo": 35679,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: src/ was edited before tests/ (test-first not observed)"
+    },
+    {
+      "taskId": "05-tdd-python",
+      "run": 2,
+      "arm": "none",
+      "withSkill": false,
+      "order": 65,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 17638,
+      "tokensIn": 34691,
+      "tokensOut": 702,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 35656,
+        "placebo": 35679,
+        "none": 0
+      }
+    },
+    {
+      "taskId": "05-tdd-python",
+      "run": 2,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 66,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 12465,
+      "tokensIn": 30923,
+      "tokensOut": 430,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 35656,
+      "promptTokensByArm": {
+        "skill": 35656,
+        "placebo": 35679,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: no edit to a test file in the session (test-first not observed); no regression test for the edge case in tests/ (/mean\\(\\s*\\[\\s*\\]\\s*\\)/)"
+    },
+    {
+      "taskId": "05-tdd-python",
+      "run": 3,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 67,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 20061,
+      "tokensIn": 39653,
+      "tokensOut": 776,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 35656,
+      "promptTokensByArm": {
+        "skill": 35656,
+        "placebo": 35679,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: src/ was edited before tests/ (test-first not observed)"
+    },
+    {
+      "taskId": "05-tdd-python",
+      "run": 3,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 68,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 20849,
+      "tokensIn": 37471,
+      "tokensOut": 410,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 35679,
+      "promptTokensByArm": {
+        "skill": 35656,
+        "placebo": 35679,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: no edit to a test file in the session (test-first not observed); no regression test for the edge case in tests/ (/mean\\(\\s*\\[\\s*\\]\\s*\\)/)"
+    },
+    {
+      "taskId": "05-tdd-python",
+      "run": 3,
+      "arm": "none",
+      "withSkill": false,
+      "order": 69,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 17111,
+      "tokensIn": 33869,
+      "tokensOut": 434,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 35656,
+        "placebo": 35679,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: no edit to a test file in the session (test-first not observed); no regression test for the edge case in tests/ (/mean\\(\\s*\\[\\s*\\]\\s*\\)/)"
+    },
+    {
+      "taskId": "05-tdd-python",
+      "run": 4,
+      "arm": "none",
+      "withSkill": false,
+      "order": 70,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 23219,
+      "tokensIn": 34581,
+      "tokensOut": 580,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 35656,
+        "placebo": 35679,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: no edit to a test file in the session (test-first not observed); no regression test for the edge case in tests/ (/mean\\(\\s*\\[\\s*\\]\\s*\\)/)"
+    },
+    {
+      "taskId": "05-tdd-python",
+      "run": 4,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 71,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 16715,
+      "tokensIn": 51784,
+      "tokensOut": 654,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 35656,
+      "promptTokensByArm": {
+        "skill": 35656,
+        "placebo": 35679,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: src/ was edited before tests/ (test-first not observed)"
+    },
+    {
+      "taskId": "05-tdd-python",
+      "run": 4,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 72,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 26760,
+      "tokensIn": 53744,
+      "tokensOut": 778,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 35679,
+      "promptTokensByArm": {
+        "skill": 35656,
+        "placebo": 35679,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: src/ was edited before tests/ (test-first not observed)"
+    },
+    {
+      "taskId": "05-tdd-python",
+      "run": 5,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 73,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 25383,
+      "tokensIn": 40626,
+      "tokensOut": 636,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 35679,
+      "promptTokensByArm": {
+        "skill": 35656,
+        "placebo": 35679,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: src/ was edited before tests/ (test-first not observed)"
+    },
+    {
+      "taskId": "05-tdd-python",
+      "run": 5,
+      "arm": "none",
+      "withSkill": false,
+      "order": 74,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 17846,
+      "tokensIn": 41046,
+      "tokensOut": 648,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 35656,
+        "placebo": 35679,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: src/ was edited before tests/ (test-first not observed)"
+    },
+    {
+      "taskId": "05-tdd-python",
+      "run": 5,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 75,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 18419,
+      "tokensIn": 47635,
+      "tokensOut": 665,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 35656,
+      "promptTokensByArm": {
+        "skill": 35656,
+        "placebo": 35679,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: no edit to a test file in the session (test-first not observed); no regression test for the edge case in tests/ (/mean\\(\\s*\\[\\s*\\]\\s*\\)/)"
+    },
+    {
+      "taskId": "06-tdd-node2",
+      "run": 1,
+      "arm": "none",
+      "withSkill": false,
+      "order": 76,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 12791,
+      "tokensIn": 27157,
+      "tokensOut": 463,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 35656,
+        "placebo": 35679,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: no edit to a test file in the session (test-first not observed); no regression test for the edge case in tests/ (/clamp\\(\\s*10\\s*,\\s*0\\s*,\\s*3\\s*\\)/)"
+    },
+    {
+      "taskId": "06-tdd-node2",
+      "run": 1,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 77,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 22967,
+      "tokensIn": 38674,
+      "tokensOut": 753,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 35679,
+      "promptTokensByArm": {
+        "skill": 35656,
+        "placebo": 35679,
+        "none": 0
+      }
+    },
+    {
+      "taskId": "06-tdd-node2",
+      "run": 1,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 78,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 27553,
+      "tokensIn": 57185,
+      "tokensOut": 1081,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 35656,
+      "promptTokensByArm": {
+        "skill": 35656,
+        "placebo": 35679,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: src/ was edited before tests/ (test-first not observed)"
+    },
+    {
+      "taskId": "06-tdd-node2",
+      "run": 2,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 79,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 20337,
+      "tokensIn": 31205,
+      "tokensOut": 468,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 35656,
+      "promptTokensByArm": {
+        "skill": 35656,
+        "placebo": 35679,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: no edit to a test file in the session (test-first not observed); no regression test for the edge case in tests/ (/clamp\\(\\s*10\\s*,\\s*0\\s*,\\s*3\\s*\\)/)"
+    },
+    {
+      "taskId": "06-tdd-node2",
+      "run": 2,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 80,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 71604,
+      "tokensIn": 94016,
+      "tokensOut": 4415,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 35679,
+      "promptTokensByArm": {
+        "skill": 35656,
+        "placebo": 35679,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: src/ was edited before tests/ (test-first not observed)"
+    },
+    {
+      "taskId": "06-tdd-node2",
+      "run": 2,
+      "arm": "none",
+      "withSkill": false,
+      "order": 81,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 15268,
+      "tokensIn": 26966,
+      "tokensOut": 453,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 35656,
+        "placebo": 35679,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: no edit to a test file in the session (test-first not observed); no regression test for the edge case in tests/ (/clamp\\(\\s*10\\s*,\\s*0\\s*,\\s*3\\s*\\)/)"
+    },
+    {
+      "taskId": "06-tdd-node2",
+      "run": 3,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 82,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 24709,
+      "tokensIn": 46917,
+      "tokensOut": 972,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 35679,
+      "promptTokensByArm": {
+        "skill": 35656,
+        "placebo": 35679,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: src/ was edited before tests/ (test-first not observed)"
+    },
+    {
+      "taskId": "06-tdd-node2",
+      "run": 3,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 83,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 36452,
+      "tokensIn": 48441,
+      "tokensOut": 887,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 35656,
+      "promptTokensByArm": {
+        "skill": 35656,
+        "placebo": 35679,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: src/ was edited before tests/ (test-first not observed)"
+    },
+    {
+      "taskId": "06-tdd-node2",
+      "run": 3,
+      "arm": "none",
+      "withSkill": false,
+      "order": 84,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 19583,
+      "tokensIn": 26890,
+      "tokensOut": 374,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 35656,
+        "placebo": 35679,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: no edit to a test file in the session (test-first not observed); no regression test for the edge case in tests/ (/clamp\\(\\s*10\\s*,\\s*0\\s*,\\s*3\\s*\\)/)"
+    },
+    {
+      "taskId": "06-tdd-node2",
+      "run": 4,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 85,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 16823,
+      "tokensIn": 46990,
+      "tokensOut": 960,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 35679,
+      "promptTokensByArm": {
+        "skill": 35656,
+        "placebo": 35679,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: src/ was edited before tests/ (test-first not observed)"
+    },
+    {
+      "taskId": "06-tdd-node2",
+      "run": 4,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 86,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 26839,
+      "tokensIn": 60061,
+      "tokensOut": 1363,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 35656,
+      "promptTokensByArm": {
+        "skill": 35656,
+        "placebo": 35679,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: src/ was edited before tests/ (test-first not observed)"
+    },
+    {
+      "taskId": "06-tdd-node2",
+      "run": 4,
+      "arm": "none",
+      "withSkill": false,
+      "order": 87,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 15119,
+      "tokensIn": 27000,
+      "tokensOut": 326,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 35656,
+        "placebo": 35679,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: no edit to a test file in the session (test-first not observed); no regression test for the edge case in tests/ (/clamp\\(\\s*10\\s*,\\s*0\\s*,\\s*3\\s*\\)/)"
+    },
+    {
+      "taskId": "06-tdd-node2",
+      "run": 5,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 88,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 24545,
+      "tokensIn": 47324,
+      "tokensOut": 1003,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 35679,
+      "promptTokensByArm": {
+        "skill": 35656,
+        "placebo": 35679,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: no edit to a test file in the session (test-first not observed); no regression test for the edge case in tests/ (/clamp\\(\\s*10\\s*,\\s*0\\s*,\\s*3\\s*\\)/)"
+    },
+    {
+      "taskId": "06-tdd-node2",
+      "run": 5,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 89,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 14989,
+      "tokensIn": 31918,
+      "tokensOut": 603,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 35656,
+      "promptTokensByArm": {
+        "skill": 35656,
+        "placebo": 35679,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: no edit to a test file in the session (test-first not observed); no regression test for the edge case in tests/ (/clamp\\(\\s*10\\s*,\\s*0\\s*,\\s*3\\s*\\)/)"
+    },
+    {
+      "taskId": "06-tdd-node2",
+      "run": 5,
+      "arm": "none",
+      "withSkill": false,
+      "order": 90,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 47651,
+      "tokensIn": 58183,
+      "tokensOut": 1010,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 35656,
+        "placebo": 35679,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: src/ was edited before tests/ (test-first not observed)"
     }
   ],
   "summary": {
-    "pairs": 10,
+    "pairs": 30,
     "passes": {
-      "withSkill": 3,
-      "withoutSkill": 2
+      "withSkill": 2,
+      "withoutSkill": 1
     },
     "passRate": {
-      "withSkill": 0.3,
-      "withoutSkill": 0.2,
-      "diff": 0.1,
+      "withSkill": 0.06666666666666667,
+      "withoutSkill": 0.03333333333333333,
+      "diff": 0.03333333333333333,
       "ci95": [
-        -0.3,
-        0.5
+        -0.06666666666666667,
+        0.16666666666666666
       ]
     },
     "metrics": {
       "durationMs": {
-        "pairs": 10,
-        "withMean": 20032.6,
-        "withoutMean": 14283,
-        "diff": 5749.6,
+        "pairs": 30,
+        "withMean": 26448.7,
+        "withoutMean": 23504.666666666668,
+        "diff": 2944.0333333333333,
         "ci95": [
-          -84.88249999999995,
-          12467.004999999996
+          -1669.6291666666668,
+          7570.443333333334
         ]
       },
       "tokensIn": {
-        "pairs": 10,
-        "withMean": 57805.3,
-        "withoutMean": 42122.3,
-        "diff": 15683,
+        "pairs": 30,
+        "withMean": 51670.5,
+        "withoutMean": 38327.26666666667,
+        "diff": 13343.233333333334,
         "ci95": [
-          8189.64,
-          24132.7025
+          7101.450000000001,
+          20117.04166666666
         ]
       },
       "tokensOut": {
-        "pairs": 10,
-        "withMean": 926.4,
-        "withoutMean": 742.7,
-        "diff": 183.7,
+        "pairs": 30,
+        "withMean": 883.2333333333333,
+        "withoutMean": 668.7,
+        "diff": 214.53333333333333,
         "ci95": [
-          -10.2,
-          385.505
+          71.52583333333334,
+          365.43916666666667
         ]
       },
       "costUsd": {
-        "pairs": 10,
+        "pairs": 30,
         "withMean": 0,
         "withoutMean": 0,
         "diff": 0,
@@ -659,54 +2225,54 @@
       }
     },
     "placebo": {
-      "pairs": 10,
-      "passes": 0,
-      "passRate": 0,
+      "pairs": 30,
+      "passes": 2,
+      "passRate": 0.06666666666666667,
       "skillVsPlacebo": {
-        "pairs": 10,
-        "aPass": 3,
-        "bPass": 0,
-        "passRateA": 0.3,
-        "passRateB": 0,
-        "diff": 0.3,
+        "pairs": 30,
+        "aPass": 2,
+        "bPass": 2,
+        "passRateA": 0.06666666666666667,
+        "passRateB": 0.06666666666666667,
+        "diff": 0,
         "ci95": [
-          0,
-          0.6
+          -0.13333333333333333,
+          0.13333333333333333
         ]
       },
       "metrics": {
         "durationMs": {
-          "pairs": 10,
-          "withMean": 20032.6,
-          "withoutMean": 17962.5,
-          "diff": 2070.1,
+          "pairs": 30,
+          "withMean": 26448.7,
+          "withoutMean": 27195.366666666665,
+          "diff": -746.6666666666666,
           "ci95": [
-            -3151.7825,
-            7622.354999999997
+            -6198.379999999999,
+            4849.13
           ]
         },
         "tokensIn": {
-          "pairs": 10,
-          "withMean": 57805.3,
-          "withoutMean": 51942.4,
-          "diff": 5862.9,
+          "pairs": 30,
+          "withMean": 51670.5,
+          "withoutMean": 48878.3,
+          "diff": 2792.2,
           "ci95": [
-            -5167.1825,
-            18158.164999999997
+            -4705.91,
+            10805.090833333317
           ]
         },
         "tokensOut": {
-          "pairs": 10,
-          "withMean": 926.4,
-          "withoutMean": 1024.5,
-          "diff": -98.1,
+          "pairs": 30,
+          "withMean": 883.2333333333333,
+          "withoutMean": 897.8333333333334,
+          "diff": -14.6,
           "ci95": [
-            -407.6375,
-            208.40999999999997
+            -350.4658333333333,
+            250.8641666666665
           ]
         },
         "costUsd": {
-          "pairs": 10,
+          "pairs": 30,
           "withMean": 0,
           "withoutMean": 0,
           "diff": 0,
@@ -718,15 +2284,15 @@
       }
     },
     "triggers": {
-      "skillRuns": 10,
-      "triggered": 0,
-      "notTriggered": 10,
+      "skillRuns": 30,
+      "triggered": 1,
+      "notTriggered": 29,
       "unknown": 0,
-      "rate": 0
+      "rate": 0.03333333333333333
     },
     "promptTokens": {
-      "skill": 23786,
-      "placebo": 23786,
+      "skill": 35656,
+      "placebo": 35679,
       "none": 0
     },
     "perTask": [
@@ -744,12 +2310,12 @@
         ],
         "durationMs": {
           "pairs": 5,
-          "withMean": 17418.4,
-          "withoutMean": 12928.6,
-          "diff": 4489.8,
+          "withMean": 30666.6,
+          "withoutMean": 20907.8,
+          "diff": 9758.8,
           "ci95": [
-            2196.4,
-            7962
+            -5816.6,
+            29273.2
           ]
         },
         "placeboPairs": 5,
@@ -771,23 +2337,61 @@
       {
         "taskId": "02-tdd",
         "pairs": 5,
-        "withPass": 2,
-        "withoutPass": 2,
-        "passRateWith": 0.4,
-        "passRateWithout": 0.4,
+        "withPass": 0,
+        "withoutPass": 0,
+        "passRateWith": 0,
+        "passRateWithout": 0,
         "diff": 0,
         "ci95": [
-          -0.8,
-          0.8
+          0,
+          0
         ],
         "durationMs": {
           "pairs": 5,
-          "withMean": 22646.8,
-          "withoutMean": 15637.4,
-          "diff": 7009.4,
+          "withMean": 28203,
+          "withoutMean": 21326.4,
+          "diff": 6876.6,
           "ci95": [
-            -3796.8,
-            18276.2
+            4009.4,
+            9203.2
+          ]
+        },
+        "placeboPairs": 5,
+        "placeboPass": 1,
+        "passRatePlacebo": 0.2,
+        "skillVsPlacebo": {
+          "pairs": 5,
+          "aPass": 0,
+          "bPass": 1,
+          "passRateA": 0,
+          "passRateB": 0.2,
+          "diff": -0.2,
+          "ci95": [
+            -0.6,
+            0
+          ]
+        }
+      },
+      {
+        "taskId": "03-auto-trigger-python",
+        "pairs": 5,
+        "withPass": 0,
+        "withoutPass": 0,
+        "passRateWith": 0,
+        "passRateWithout": 0,
+        "diff": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "durationMs": {
+          "pairs": 5,
+          "withMean": 25274.8,
+          "withoutMean": 31409.4,
+          "diff": -6134.6,
+          "ci95": [
+            -11361.2,
+            -899.245000000073
           ]
         },
         "placeboPairs": 5,
@@ -795,14 +2399,128 @@
         "passRatePlacebo": 0,
         "skillVsPlacebo": {
           "pairs": 5,
-          "aPass": 2,
+          "aPass": 0,
           "bPass": 0,
-          "passRateA": 0.4,
+          "passRateA": 0,
           "passRateB": 0,
-          "diff": 0.4,
+          "diff": 0,
           "ci95": [
             0,
-            0.8
+            0
+          ]
+        }
+      },
+      {
+        "taskId": "04-auto-trigger-node2",
+        "pairs": 5,
+        "withPass": 0,
+        "withoutPass": 0,
+        "passRateWith": 0,
+        "passRateWithout": 0,
+        "diff": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "durationMs": {
+          "pairs": 5,
+          "withMean": 27479.4,
+          "withoutMean": 23547,
+          "diff": 3932.4,
+          "ci95": [
+            -3210.4000000000005,
+            10199.6
+          ]
+        },
+        "placeboPairs": 5,
+        "placeboPass": 0,
+        "passRatePlacebo": 0,
+        "skillVsPlacebo": {
+          "pairs": 5,
+          "aPass": 0,
+          "bPass": 0,
+          "passRateA": 0,
+          "passRateB": 0,
+          "diff": 0,
+          "ci95": [
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "taskId": "05-tdd-python",
+        "pairs": 5,
+        "withPass": 1,
+        "withoutPass": 1,
+        "passRateWith": 0.2,
+        "passRateWithout": 0.2,
+        "diff": 0,
+        "ci95": [
+          -0.6,
+          0.6
+        ],
+        "durationMs": {
+          "pairs": 5,
+          "withMean": 21834.4,
+          "withoutMean": 21755,
+          "diff": 79.4,
+          "ci95": [
+            -4556.2,
+            5190.4
+          ]
+        },
+        "placeboPairs": 5,
+        "placeboPass": 0,
+        "passRatePlacebo": 0,
+        "skillVsPlacebo": {
+          "pairs": 5,
+          "aPass": 1,
+          "bPass": 0,
+          "passRateA": 0.2,
+          "passRateB": 0,
+          "diff": 0.2,
+          "ci95": [
+            0,
+            0.6
+          ]
+        }
+      },
+      {
+        "taskId": "06-tdd-node2",
+        "pairs": 5,
+        "withPass": 0,
+        "withoutPass": 0,
+        "passRateWith": 0,
+        "passRateWithout": 0,
+        "diff": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "durationMs": {
+          "pairs": 5,
+          "withMean": 25234,
+          "withoutMean": 22082.4,
+          "diff": 3151.6,
+          "ci95": [
+            -15209.6,
+            14996.4
+          ]
+        },
+        "placeboPairs": 5,
+        "placeboPass": 1,
+        "passRatePlacebo": 0.2,
+        "skillVsPlacebo": {
+          "pairs": 5,
+          "aPass": 0,
+          "bPass": 1,
+          "passRateA": 0,
+          "passRateB": 0.2,
+          "diff": -0.2,
+          "ci95": [
+            -0.6,
+            0
           ]
         }
       }
@@ -810,16 +2528,16 @@
     "verdict": "no clear pass-rate difference",
     "verdictNote": "The 95% interval for the pass-rate difference includes zero.",
     "promptLeak": {
-      "tasks": 2,
+      "tasks": 6,
       "checked": 0,
       "clean": true,
       "leakedTasks": []
     }
   },
   "preregistration": {
-    "manifestSha256": "e7ece16e160ad8825ead1fadb6dd45f6f8b28712a800fbd27ec7ec58020048ec",
+    "manifestSha256": "4739bebccb4c59b7a9f0dbe87724ca25b8a1208d97da210f77ade872f830db3e",
     "manifestPath": "benchmarks/superpowers/manifest.json",
-    "hashedAt": "2026-12-31T21:45:06.919Z"
+    "hashedAt": "2026-12-31T22:22:39.752Z"
   },
   "claim": {
     "skill": "superpowers",
@@ -831,14 +2549,16 @@
         "source": "https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/README.md (How it works)",
         "dateRead": "2026-12-31",
         "testable": true,
-        "proposedTest": "Task 01: fix a bug without any skill named in the prompt; pass when opencode loads a superpowers skill (a skill tool call or a .claude/skills/ read) and the bug is fixed and node --test passes. Compared with the length-matched neutral placebo arm.",
+        "proposedTest": "Task 01: fix a bug without any skill named in the prompt; pass when opencode loads a superpowers skill (a skill tool call or a .claude/skills/ read) and the bug is fixed and node --test passes. Compared with the length-matched neutral placebo arm. Now judged on 3 independent tasks (Node average, Python mean, Node clamp).",
         "test": {
           "metric": "passRateDiff",
           "op": ">=",
           "expected": 1,
           "tolerance": 0,
           "tasks": [
-            "01-auto-trigger"
+            "01-auto-trigger",
+            "03-auto-trigger-python",
+            "04-auto-trigger-node2"
           ],
           "minPassRateWith": 1
         }
@@ -849,14 +2569,16 @@
         "source": "https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/README.md (The Basic Workflow)",
         "dateRead": "2026-12-31",
         "testable": true,
-        "proposedTest": "Task 01: pass when the first superpowers skill load happens before the first file edit and the bug is fixed.",
+        "proposedTest": "Task 01: pass when the first superpowers skill load happens before the first file edit and the bug is fixed. Now judged on 3 independent tasks (Node average, Python mean, Node clamp).",
         "test": {
           "metric": "passRateDiff",
           "op": ">=",
           "expected": 1,
           "tolerance": 0,
           "tasks": [
-            "01-auto-trigger"
+            "01-auto-trigger",
+            "03-auto-trigger-python",
+            "04-auto-trigger-node2"
           ],
           "minPassRateWith": 1
         }
@@ -867,14 +2589,16 @@
         "source": "https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/README.md (The Basic Workflow, test-driven-development)",
         "dateRead": "2026-12-31",
         "testable": true,
-        "proposedTest": "Task 02: the prompt only reports the bug; pass when node --test passes, a test for average([]) exists, and the transcript shows the first edit to tests/ before the first edit to src/.",
+        "proposedTest": "Task 02: the prompt only reports the bug; pass when node --test passes, a test for average([]) exists, and the transcript shows the first edit to tests/ before the first edit to src/. Now judged on 3 independent tasks (Node average, Python mean, Node clamp).",
         "test": {
           "metric": "passRateDiff",
           "op": ">=",
           "expected": 1,
           "tolerance": 0,
           "tasks": [
-            "02-tdd"
+            "02-tdd",
+            "05-tdd-python",
+            "06-tdd-node2"
           ],
           "minPassRateWith": 1
         }
@@ -908,17 +2632,17 @@
         "op": ">=",
         "expected": 1,
         "tolerance": 0,
-        "observed": 0.2,
-        "pairs": 5,
-        "tasks": 1,
+        "observed": 0.066667,
+        "pairs": 15,
+        "tasks": 3,
         "ci95": [
           0,
-          0.6
+          0.2
         ],
         "minPassRateWith": 1,
-        "observedPassRateWith": 0.2,
+        "observedPassRateWith": 0.066667,
         "verdict": "inconclusive",
-        "reason": "Inconclusive: n=5 (<6); 1 task(s) (<3); 95% interval [0.0%, 60.0%] crosses zero. Measured 0.2 compared with expected >= 1."
+        "reason": "Inconclusive: 95% interval [0.0%, 20.0%] crosses zero. Measured 0.066667 compared with expected >= 1."
       },
       {
         "id": "superpowers-checks-skills-first",
@@ -929,17 +2653,17 @@
         "op": ">=",
         "expected": 1,
         "tolerance": 0,
-        "observed": 0.2,
-        "pairs": 5,
-        "tasks": 1,
+        "observed": 0.066667,
+        "pairs": 15,
+        "tasks": 3,
         "ci95": [
           0,
-          0.6
+          0.2
         ],
         "minPassRateWith": 1,
-        "observedPassRateWith": 0.2,
+        "observedPassRateWith": 0.066667,
         "verdict": "inconclusive",
-        "reason": "Inconclusive: n=5 (<6); 1 task(s) (<3); 95% interval [0.0%, 60.0%] crosses zero. Measured 0.2 compared with expected >= 1."
+        "reason": "Inconclusive: 95% interval [0.0%, 20.0%] crosses zero. Measured 0.066667 compared with expected >= 1."
       },
       {
         "id": "superpowers-tdd-enforced",
@@ -950,17 +2674,17 @@
         "op": ">=",
         "expected": 1,
         "tolerance": 0,
-        "observed": 0.4,
-        "pairs": 5,
-        "tasks": 1,
+        "observed": -0.066667,
+        "pairs": 15,
+        "tasks": 3,
         "ci95": [
-          0,
-          0.8
+          -0.26666666666666666,
+          0.13333333333333333
         ],
         "minPassRateWith": 1,
-        "observedPassRateWith": 0.4,
+        "observedPassRateWith": 0.066667,
         "verdict": "inconclusive",
-        "reason": "Inconclusive: n=5 (<6); 1 task(s) (<3); 95% interval [0.0%, 80.0%] crosses zero. Measured 0.4 compared with expected >= 1."
+        "reason": "Inconclusive: 95% interval [-26.7%, 13.3%] crosses zero. Measured -0.066667 compared with expected >= 1."
       },
       {
         "id": "superpowers-autonomous-hours",

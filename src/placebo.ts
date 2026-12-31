@@ -1,8 +1,10 @@
+import { countTokens } from "./tokenizer.js";
+
 /**
- * Length-matched neutral placebo text. It has the same word count as a skill's
- * instruction text and a similar imperative tone, but no skill content, no
- * domain words and no scripts. Words are a neutral proxy for tokens, the same
- * count used by the headroom benchmark.
+ * Token-matched neutral placebo text. It has (within 2%) the same cl100k token
+ * count as a skill's instruction text and a similar imperative tone, but no
+ * skill content, no domain words and no scripts. The same tokenizer is used for
+ * both arms: cl100k_base through js-tiktoken (src/tokenizer.ts).
  */
 
 const FILLER = [
@@ -31,12 +33,7 @@ function fillerWords(count: number): string[] {
   return out.slice(0, Math.max(0, count));
 }
 
-/**
- * Build a neutral SKILL.md with the same total word count as `targetWords`.
- * The header gives a name and a neutral description so skill discovery still
- * sees a folder, but the text teaches nothing about the task.
- */
-export function makeNeutralInstruction(name: string, targetWords: number): string {
+function build(name: string, bodyWords: string[]): string {
   const safeName = name.replace(/[^a-zA-Z0-9_-]/g, "-") || "skill";
   const header = [
     "---",
@@ -45,13 +42,45 @@ export function makeNeutralInstruction(name: string, targetWords: number): strin
     "---",
     "",
   ].join("\n");
-  const headerWords = wordCount(header);
-  const bodyWords = fillerWords(targetWords - headerWords);
-  const text = `${header}${bodyWords.join(" ")}\n`;
-  return text;
+  return `${header}${bodyWords.join(" ")}${bodyWords.length ? "\n" : ""}`;
 }
 
-/** Word count of the instruction text after trimming, for recorded prompt tokens. */
-export function instructionWords(text: string): number {
-  return wordCount(text);
+/**
+ * Build a neutral SKILL.md whose cl100k token count is within 2% of
+ * targetTokens (normally within 1%). The header gives a name and a neutral
+ * description so skill discovery still sees a folder, but the text teaches
+ * nothing about the task.
+ */
+export function makeNeutralInstruction(name: string, targetTokens: number): string {
+  if (targetTokens <= 0) return build(name, []);
+  const header = build(name, []);
+  const headerTokens = countTokens(header);
+  let words = Math.max(0, targetTokens - headerTokens);
+  let bestText = build(name, fillerWords(words));
+  let bestDelta = Math.abs(countTokens(bestText) - targetTokens);
+
+  for (let i = 0; i < 80; i++) {
+    const body = fillerWords(words);
+    const text = build(name, body);
+    const tokens = countTokens(text);
+    const delta = targetTokens - tokens;
+    const abs = Math.abs(delta);
+    if (abs < bestDelta) {
+      bestText = text;
+      bestDelta = abs;
+    }
+    if (abs <= Math.max(1, Math.floor(targetTokens * 0.005))) break;
+    // Tokens per filler word is near 1.2 in cl100k for this plain text.
+    const ratio = body.length > 0 ? tokens / (body.length + 1) : 1.2;
+    const step = Math.max(1, Math.round(abs / Math.max(0.5, ratio)));
+    const next = delta > 0 ? words + step : Math.max(0, words - step);
+    if (next === words) break;
+    words = next;
+  }
+  return bestText;
+}
+
+/** Token count of the instruction text, for recorded prompt tokens. */
+export function instructionTokens(text: string): number {
+  return countTokens(text);
 }

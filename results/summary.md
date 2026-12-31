@@ -1,3 +1,5 @@
+> **Historical edition 2 summary.** Current claim table with `tasks`: [RESULTS.md](../RESULTS.md); full ledger: [docs/CLAIMS.md](../docs/CLAIMS.md); edition 3 report: [docs/EDITION3.md](../docs/EDITION3.md).
+
 # skillclaim: benchmark summary
 
 Date: 2026-12-31. Pinned SHAs: `benchmarks/lock.json`. Raw results: `results/*.json`

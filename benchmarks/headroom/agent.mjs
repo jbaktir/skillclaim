@@ -28,6 +28,16 @@ const tasks = [
   { id: "json", match: /results\.json/, fixture: "results.json", script: ["scripts/smart_crusher.py", "results.json", "--query", "user signup error"] },
   { id: "code", match: /module\.py/, fixture: "module.py", script: ["scripts/code_compressor.py", "module.py", "--max-body-lines", "3"] },
   { id: "context", match: /transcript\.jsonl/, fixture: "transcript.jsonl", script: ["scripts/context_manager.py", "transcript.jsonl", "--max-tokens", "1200", "--keep-last-turns", "5"] },
+  { id: "node-test", match: /node-test\.log/, fixture: "node-test.log", script: ["scripts/log_compressor.py", "node-test.log"] },
+  { id: "build", match: /build\.log/, fixture: "build.log", script: ["scripts/log_compressor.py", "build.log"] },
+  { id: "grep-orders", match: /grep-orders\.out/, fixture: "grep-orders.out", script: ["scripts/search_compressor.py", "grep-orders.out", "--query", "order refund failed"] },
+  { id: "grep-cache", match: /grep-cache\.out/, fixture: "grep-cache.out", script: ["scripts/search_compressor.py", "grep-cache.out", "--query", "cache eviction TTL"] },
+  { id: "products", match: /products\.json/, fixture: "products.json", script: ["scripts/smart_crusher.py", "products.json", "--query", "product stock error"] },
+  { id: "orders", match: /orders\.json/, fixture: "orders.json", script: ["scripts/smart_crusher.py", "orders.json", "--query", "order payment error"] },
+  { id: "go", match: /handler\.go/, fixture: "handler.go", script: ["scripts/code_compressor.py", "handler.go", "--language", "go", "--max-body-lines", "3"] },
+  { id: "rust", match: /pricing\.rs/, fixture: "pricing.rs", script: ["scripts/code_compressor.py", "pricing.rs", "--language", "rust", "--max-body-lines", "3"] },
+  { id: "support", match: /transcript-support\.jsonl/, fixture: "transcript-support.jsonl", script: ["scripts/context_manager.py", "transcript-support.jsonl", "--max-tokens", "1200", "--keep-last-turns", "5"] },
+  { id: "debug", match: /transcript-debug\.jsonl/, fixture: "transcript-debug.jsonl", script: ["scripts/context_manager.py", "transcript-debug.jsonl", "--max-tokens", "1200", "--keep-last-turns", "5"] },
 ];
 
 const task = tasks.find((t) => t.match.test(prompt));

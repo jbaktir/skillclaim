@@ -18,7 +18,7 @@ const lower = prompt.toLowerCase();
 const serenaBin = process.env.SERENA_BIN ?? "/home/joe/.local/bin/serena";
 
 let mode = "";
-if (lower.includes("how many languages") || lower.includes("count the documented languages")) mode = "languages";
+if (lower.includes("how many languages") || lower.includes("count the documented languages") || lower.includes("list these languages")) mode = "languages";
 else if (lower.includes("rename")) mode = "rename";
 else if (lower.includes("symbol lookup") || lower.includes("where is the function")) mode = "lookup";
 if (!mode) {
@@ -27,16 +27,29 @@ if (!mode) {
 }
 
 if (mode === "languages") {
-  // Weak check: count documented languages in the pinned docs. Needs the pinned repo files.
+  // Count the real language entries in the pinned docs (drop the two tech bullets).
   const doc = path.join(skillDir, "docs", "01-about", "020_programming-languages.md");
   let count = 0;
   let bytes = 0;
+  let names = [];
+  const listMatch = prompt.match(/list these languages:\s*([^.]+)/i);
+  let listedTotal = 0;
+  let listedCount = 0;
   if (withSkill && existsSync(doc)) {
     const text = readFileSync(doc, "utf8");
     bytes = Buffer.byteLength(text);
-    count = (text.match(/^\* \*\*/gm) ?? []).length;
+    names = [...text.matchAll(/^\* \*\*(.+?)\*\*/gm)]
+      .map((m) => m[1].trim())
+      .filter((n) => n !== "Language servers" && n !== "The Serena JetBrains Plugin");
+    count = names.length;
+    if (listMatch) {
+      const wanted = listMatch[1].split(",").map((x) => x.trim().toLowerCase()).filter(Boolean);
+      const have = new Set(names.map((n) => n.toLowerCase()));
+      listedTotal = wanted.length;
+      listedCount = wanted.filter((w) => have.has(w)).length;
+    }
   }
-  const meta = { mode, tool: withSkill ? "serena" : "raw", docFound: existsSync(doc), languageCount: count, docBytes: bytes, skillTriggered: withSkill && count > 0 };
+  const meta = { mode, tool: withSkill ? "serena" : "raw", docFound: existsSync(doc), languageCount: count, docBytes: bytes, listedTotal, listedCount, skillTriggered: withSkill && count > 0 };
   writeFileSync(path.join(workdir, "meta.json"), JSON.stringify(meta, null, 2));
   console.log(`SKILLCLAIM_USAGE ${JSON.stringify({ tokensIn: 0, tokensOut: 0, costUsd: 0, skillTriggered: meta.skillTriggered })}`);
   process.exit(0);

@@ -17,16 +17,16 @@
     "skillLayout": "none",
     "tasks": "{benchmarks}/serena/tasks",
     "repo": "{benchmarks}/serena/repo",
-    "runs": 1,
+    "runs": 5,
     "seed": 42,
     "timeoutMs": 300000,
     "checkTimeoutMs": 90000
   },
   "notes": [
     "Agent: command script runs opencode 2.6.4 with local qwen4. Skill arm config adds mcp.servers.serena (stdio: serena start-mcp-server --context opencode --project-from-cwd --agent-interface tools). The serena binary is installed from the pinned commit with uv; set SERENA_BIN if it is elsewhere. The check points it out; placebo/none have no MCP server and use grep/read/edit.",
-    "Tasks: 01-symbol-lookup passes only if a Serena tool is called and the answer names src/cart.py and line 1. 02-rename passes only if a Serena rename tool is called, pytest passes, calc_tax is gone and compute_tax is defined in src/cart.py and used in src/api.py; the agent also records files read, read bytes and tokens for the comparison with the grep/edit arms. 03-languages is a weak deterministic check of the documented language list in the pinned docs (count of entries; passes at >= 40).",
+    "Tasks: 01-symbol-lookup, 04-lookup-billing and 05-lookup-shipping each pass only if a Serena tool is called and the answer names the expected file and line (src/cart.py:1, src/billing.py:7, app/pricing.py:16 on three repo shapes). 02-rename passes only if a Serena rename tool is called, pytest passes, calc_tax is gone and compute_tax is defined in src/cart.py and used in src/api.py; the agent also records files read, read bytes and tokens for the comparison with the grep/edit arms. 03-languages counts the real documented languages in the pinned docs (>= 40); 14-languages-common and 15-languages-obscure check that two disjoint lists of 8 common and 10 obscure languages are documented.",
     "JetBrains backend features (move, inline, propagate deletions, debugging) are not tested: this box uses the free language-server backend only, and the JetBrains plugin is paid and separate.",
-    "Limits: one small Python repo, 1 run per arm, local 16k model. Tokens include the MCP tool definitions added to the prompt, so they are not the same as edit content size; files read and read bytes are reported too. The agent has a hard step budget (default 16 tool steps, SERENA_MAX_STEPS to change it): a model loop is stopped and recorded as a run error, never as a claim verdict. This is a tool benchmark (skillLayout none), so no SKILL.md is installed and the length-matched placebo text does not apply."
+    "Limits: small Python repos (lookup uses Python only), 5 runs per arm, local 16k model. Tokens include the MCP tool definitions added to the prompt, so they are not the same as edit content size; files read and read bytes are reported too. The agent has a hard step budget (default 16 tool steps, SERENA_MAX_STEPS to change it): a model loop is stopped and recorded as a run error, never as a claim verdict. This is a tool benchmark (skillLayout none), so no SKILL.md is installed and the token-matched placebo text does not apply (recorded prompt tokens are 0)."
   ],
   "claims": [
     {
@@ -41,7 +41,9 @@
         "expected": 1,
         "tolerance": 0,
         "tasks": [
-          "01-symbol-lookup"
+          "01-symbol-lookup",
+          "04-lookup-billing",
+          "05-lookup-shipping"
         ]
       }
     },
@@ -87,7 +89,9 @@
         "expected": 1,
         "tolerance": 0,
         "tasks": [
-          "03-languages"
+          "03-languages",
+          "14-languages-common",
+          "15-languages-obscure"
         ]
       }
     },

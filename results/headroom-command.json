@@ -3,9 +3,9 @@
   "schema": 2,
   "edition": 2,
   "version": "0.2.0",
-  "generatedAt": "2026-12-31T21:44:58.610Z",
+  "generatedAt": "2026-12-31T22:29:07.080Z",
   "environment": {
-    "date": "2026-12-31T21:44:58.610Z",
+    "date": "2026-12-31T22:29:07.080Z",
     "node": "v22.23.2",
     "platform": "linux",
     "release": "7.0.0-56-generic",
@@ -89,6 +89,96 @@
         "leaked": [],
         "clean": true
       }
+    },
+    {
+      "id": "06-log-compress-node",
+      "promptSha256": "40d6acfdb64dfbb8b4804f17836dfbfcb604ef4c784010ebc127f2d1b4a253cc",
+      "promptLeak": {
+        "terms": 0,
+        "leaked": [],
+        "clean": true
+      }
+    },
+    {
+      "id": "07-log-compress-build",
+      "promptSha256": "107924e27a23d3427ec418c33f2c235744c0c3e874611158682379d12d9220c4",
+      "promptLeak": {
+        "terms": 0,
+        "leaked": [],
+        "clean": true
+      }
+    },
+    {
+      "id": "08-search-compress-orders",
+      "promptSha256": "3ec05ecd83c44749c9ece9c96f6981ca5db1249d36aaf409e37fe845d45ae23f",
+      "promptLeak": {
+        "terms": 0,
+        "leaked": [],
+        "clean": true
+      }
+    },
+    {
+      "id": "09-search-compress-cache",
+      "promptSha256": "6e894d87fdb2c4ca1dea0fdcb7d6cb0b57859353f3c91166c7651db251adbb6d",
+      "promptLeak": {
+        "terms": 0,
+        "leaked": [],
+        "clean": true
+      }
+    },
+    {
+      "id": "10-json-compress-products",
+      "promptSha256": "eef8d7543a39eb3b9dd6ace6962b9619fc4e77762d5d916a10a871b86bceb0a6",
+      "promptLeak": {
+        "terms": 0,
+        "leaked": [],
+        "clean": true
+      }
+    },
+    {
+      "id": "11-json-compress-orders",
+      "promptSha256": "5628c26613eb0424ff76a1d28365f4dba508b3491ad7c9fbe1b0e6a8983a154c",
+      "promptLeak": {
+        "terms": 0,
+        "leaked": [],
+        "clean": true
+      }
+    },
+    {
+      "id": "12-code-compress-go",
+      "promptSha256": "1b3cb960bf37621ccb7c8f4340b5642630ed6f36fdecc33a0e593326dc97d985",
+      "promptLeak": {
+        "terms": 0,
+        "leaked": [],
+        "clean": true
+      }
+    },
+    {
+      "id": "13-code-compress-rust",
+      "promptSha256": "473164b863733af64e46d38b70cb0e34dcc36ee3e9e54c95b15084ab1d708c9a",
+      "promptLeak": {
+        "terms": 0,
+        "leaked": [],
+        "clean": true
+      }
+    },
+    {
+      "id": "14-context-window-support",
+      "promptSha256": "878f27291f90086ca550131d3497dfdc32dee336c156e4e8b8985a84dbcb34c1",
+      "promptLeak": {
+        "terms": 0,
+        "leaked": [],
+        "clean": true
+      }
+    },
+    {
+      "id": "15-context-window-debug",
+      "promptSha256": "b914adde3d66d40598b85a15085a93d8a7b7b3dc4f4a48c46baf99e6aff601ac",
+      "promptLeak": {
+        "terms": 0,
+        "leaked": [],
+        "clean": true
+      }
     }
   ],
   "runsData": [
@@ -102,12 +192,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 78,
+      "durationMs": 88,
       "tokensIn": 0,
       "tokensOut": 1096,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: 78 PASSED line(s) kept; only 0.0% fewer words (need 40%)"
     },
     {
@@ -116,17 +211,21 @@
       "arm": "skill",
       "withSkill": true,
       "order": 2,
-      "passed": false,
-      "checkExitCode": 1,
+      "passed": true,
+      "checkExitCode": 0,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 175,
+      "durationMs": 124,
       "tokensIn": 0,
       "tokensOut": 615,
       "costUsd": 0,
       "skillTriggered": null,
-      "promptTokens": 1121,
-      "error": "check exited with code 1: check failed: missing: AssertionError"
+      "promptTokens": 1894,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      }
     },
     {
       "taskId": "01-log-compress",
@@ -138,12 +237,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 88,
+      "durationMs": 64,
       "tokensIn": 0,
       "tokensOut": 1096,
       "costUsd": 0,
       "skillTriggered": null,
-      "promptTokens": 1121,
+      "promptTokens": 1895,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: 78 PASSED line(s) kept; only 0.0% fewer words (need 40%)"
     },
     {
@@ -152,17 +256,21 @@
       "arm": "skill",
       "withSkill": true,
       "order": 4,
-      "passed": false,
-      "checkExitCode": 1,
+      "passed": true,
+      "checkExitCode": 0,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 121,
+      "durationMs": 202,
       "tokensIn": 0,
       "tokensOut": 615,
       "costUsd": 0,
       "skillTriggered": null,
-      "promptTokens": 1121,
-      "error": "check exited with code 1: check failed: missing: AssertionError"
+      "promptTokens": 1894,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      }
     },
     {
       "taskId": "01-log-compress",
@@ -174,12 +282,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 86,
+      "durationMs": 80,
       "tokensIn": 0,
       "tokensOut": 1096,
       "costUsd": 0,
       "skillTriggered": null,
-      "promptTokens": 1121,
+      "promptTokens": 1895,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: 78 PASSED line(s) kept; only 0.0% fewer words (need 40%)"
     },
     {
@@ -192,12 +305,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 47,
+      "durationMs": 86,
       "tokensIn": 0,
       "tokensOut": 1096,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: 78 PASSED line(s) kept; only 0.0% fewer words (need 40%)"
     },
     {
@@ -210,12 +328,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 47,
+      "durationMs": 81,
       "tokensIn": 0,
       "tokensOut": 1096,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: 78 PASSED line(s) kept; only 0.0% fewer words (need 40%)"
     },
     {
@@ -228,12 +351,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 63,
+      "durationMs": 55,
       "tokensIn": 0,
       "tokensOut": 1096,
       "costUsd": 0,
       "skillTriggered": null,
-      "promptTokens": 1121,
+      "promptTokens": 1895,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: 78 PASSED line(s) kept; only 0.0% fewer words (need 40%)"
     },
     {
@@ -242,17 +370,21 @@
       "arm": "skill",
       "withSkill": true,
       "order": 9,
-      "passed": false,
-      "checkExitCode": 1,
+      "passed": true,
+      "checkExitCode": 0,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 146,
+      "durationMs": 216,
       "tokensIn": 0,
       "tokensOut": 615,
       "costUsd": 0,
       "skillTriggered": null,
-      "promptTokens": 1121,
-      "error": "check exited with code 1: check failed: missing: AssertionError"
+      "promptTokens": 1894,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      }
     },
     {
       "taskId": "01-log-compress",
@@ -264,12 +396,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 93,
+      "durationMs": 77,
       "tokensIn": 0,
       "tokensOut": 1096,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: 78 PASSED line(s) kept; only 0.0% fewer words (need 40%)"
     },
     {
@@ -287,7 +424,12 @@
       "tokensOut": 1096,
       "costUsd": 0,
       "skillTriggered": null,
-      "promptTokens": 1121,
+      "promptTokens": 1895,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: 78 PASSED line(s) kept; only 0.0% fewer words (need 40%)"
     },
     {
@@ -296,17 +438,21 @@
       "arm": "skill",
       "withSkill": true,
       "order": 12,
-      "passed": false,
-      "checkExitCode": 1,
+      "passed": true,
+      "checkExitCode": 0,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 220,
+      "durationMs": 210,
       "tokensIn": 0,
       "tokensOut": 615,
       "costUsd": 0,
       "skillTriggered": null,
-      "promptTokens": 1121,
-      "error": "check exited with code 1: check failed: missing: AssertionError"
+      "promptTokens": 1894,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      }
     },
     {
       "taskId": "01-log-compress",
@@ -318,12 +464,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 79,
+      "durationMs": 72,
       "tokensIn": 0,
       "tokensOut": 1096,
       "costUsd": 0,
       "skillTriggered": null,
-      "promptTokens": 1121,
+      "promptTokens": 1895,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: 78 PASSED line(s) kept; only 0.0% fewer words (need 40%)"
     },
     {
@@ -332,17 +483,21 @@
       "arm": "skill",
       "withSkill": true,
       "order": 14,
-      "passed": false,
-      "checkExitCode": 1,
+      "passed": true,
+      "checkExitCode": 0,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 203,
+      "durationMs": 197,
       "tokensIn": 0,
       "tokensOut": 615,
       "costUsd": 0,
       "skillTriggered": null,
-      "promptTokens": 1121,
-      "error": "check exited with code 1: check failed: missing: AssertionError"
+      "promptTokens": 1894,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      }
     },
     {
       "taskId": "01-log-compress",
@@ -354,12 +509,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 83,
+      "durationMs": 71,
       "tokensIn": 0,
       "tokensOut": 1096,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: 78 PASSED line(s) kept; only 0.0% fewer words (need 40%)"
     },
     {
@@ -372,12 +532,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 85,
+      "durationMs": 70,
       "tokensIn": 0,
       "tokensOut": 844,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: 120 lines kept (max 60); only 0.0% fewer words (need 50%)"
     },
     {
@@ -390,12 +555,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 57,
+      "durationMs": 95,
       "tokensIn": 0,
       "tokensOut": 844,
       "costUsd": 0,
       "skillTriggered": null,
-      "promptTokens": 1121,
+      "promptTokens": 1895,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: 120 lines kept (max 60); only 0.0% fewer words (need 50%)"
     },
     {
@@ -408,12 +578,17 @@
       "checkExitCode": 0,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 184,
+      "durationMs": 126,
       "tokensIn": 0,
       "tokensOut": 310,
       "costUsd": 0,
       "skillTriggered": null,
-      "promptTokens": 1121
+      "promptTokens": 1894,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      }
     },
     {
       "taskId": "02-search-compress",
@@ -425,12 +600,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 75,
+      "durationMs": 62,
       "tokensIn": 0,
       "tokensOut": 844,
       "costUsd": 0,
       "skillTriggered": null,
-      "promptTokens": 1121,
+      "promptTokens": 1895,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: 120 lines kept (max 60); only 0.0% fewer words (need 50%)"
     },
     {
@@ -443,12 +623,17 @@
       "checkExitCode": 0,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 191,
+      "durationMs": 118,
       "tokensIn": 0,
       "tokensOut": 310,
       "costUsd": 0,
       "skillTriggered": null,
-      "promptTokens": 1121
+      "promptTokens": 1894,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      }
     },
     {
       "taskId": "02-search-compress",
@@ -460,12 +645,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 75,
+      "durationMs": 48,
       "tokensIn": 0,
       "tokensOut": 844,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: 120 lines kept (max 60); only 0.0% fewer words (need 50%)"
     },
     {
@@ -478,12 +668,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 83,
+      "durationMs": 77,
       "tokensIn": 0,
       "tokensOut": 844,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: 120 lines kept (max 60); only 0.0% fewer words (need 50%)"
     },
     {
@@ -496,12 +691,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 76,
+      "durationMs": 71,
       "tokensIn": 0,
       "tokensOut": 844,
       "costUsd": 0,
       "skillTriggered": null,
-      "promptTokens": 1121,
+      "promptTokens": 1895,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: 120 lines kept (max 60); only 0.0% fewer words (need 50%)"
     },
     {
@@ -514,12 +714,17 @@
       "checkExitCode": 0,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 186,
+      "durationMs": 194,
       "tokensIn": 0,
       "tokensOut": 310,
       "costUsd": 0,
       "skillTriggered": null,
-      "promptTokens": 1121
+      "promptTokens": 1894,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      }
     },
     {
       "taskId": "02-search-compress",
@@ -531,12 +736,17 @@
       "checkExitCode": 0,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 193,
+      "durationMs": 173,
       "tokensIn": 0,
       "tokensOut": 310,
       "costUsd": 0,
       "skillTriggered": null,
-      "promptTokens": 1121
+      "promptTokens": 1894,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      }
     },
     {
       "taskId": "02-search-compress",
@@ -548,12 +758,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 70,
+      "durationMs": 74,
       "tokensIn": 0,
       "tokensOut": 844,
       "costUsd": 0,
       "skillTriggered": null,
-      "promptTokens": 1121,
+      "promptTokens": 1895,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: 120 lines kept (max 60); only 0.0% fewer words (need 50%)"
     },
     {
@@ -566,12 +781,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 74,
+      "durationMs": 83,
       "tokensIn": 0,
       "tokensOut": 844,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: 120 lines kept (max 60); only 0.0% fewer words (need 50%)"
     },
     {
@@ -584,12 +804,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 79,
+      "durationMs": 78,
       "tokensIn": 0,
       "tokensOut": 844,
       "costUsd": 0,
       "skillTriggered": null,
-      "promptTokens": 1121,
+      "promptTokens": 1895,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: 120 lines kept (max 60); only 0.0% fewer words (need 50%)"
     },
     {
@@ -602,12 +827,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 77,
+      "durationMs": 74,
       "tokensIn": 0,
       "tokensOut": 844,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: 120 lines kept (max 60); only 0.0% fewer words (need 50%)"
     },
     {
@@ -620,12 +850,17 @@
       "checkExitCode": 0,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 171,
+      "durationMs": 148,
       "tokensIn": 0,
       "tokensOut": 310,
       "costUsd": 0,
       "skillTriggered": null,
-      "promptTokens": 1121
+      "promptTokens": 1894,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      }
     },
     {
       "taskId": "03-json-compress",
@@ -637,12 +872,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 82,
+      "durationMs": 62,
       "tokensIn": 0,
       "tokensOut": 4010,
       "costUsd": 0,
       "skillTriggered": null,
-      "promptTokens": 1121,
+      "promptTokens": 1895,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: 200 rows kept (max 60); only 0.0% fewer words (need 60%)"
     },
     {
@@ -655,12 +895,17 @@
       "checkExitCode": 0,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 211,
+      "durationMs": 276,
       "tokensIn": 0,
       "tokensOut": 270,
       "costUsd": 0,
       "skillTriggered": null,
-      "promptTokens": 1121
+      "promptTokens": 1894,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      }
     },
     {
       "taskId": "03-json-compress",
@@ -672,12 +917,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 82,
+      "durationMs": 80,
       "tokensIn": 0,
       "tokensOut": 4010,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: 200 rows kept (max 60); only 0.0% fewer words (need 60%)"
     },
     {
@@ -690,12 +940,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 83,
+      "durationMs": 84,
       "tokensIn": 0,
       "tokensOut": 4010,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: 200 rows kept (max 60); only 0.0% fewer words (need 60%)"
     },
     {
@@ -713,7 +968,12 @@
       "tokensOut": 270,
       "costUsd": 0,
       "skillTriggered": null,
-      "promptTokens": 1121
+      "promptTokens": 1894,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      }
     },
     {
       "taskId": "03-json-compress",
@@ -725,12 +985,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 69,
+      "durationMs": 87,
       "tokensIn": 0,
       "tokensOut": 4010,
       "costUsd": 0,
       "skillTriggered": null,
-      "promptTokens": 1121,
+      "promptTokens": 1895,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: 200 rows kept (max 60); only 0.0% fewer words (need 60%)"
     },
     {
@@ -743,12 +1008,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 84,
+      "durationMs": 82,
       "tokensIn": 0,
       "tokensOut": 4010,
       "costUsd": 0,
       "skillTriggered": null,
-      "promptTokens": 1121,
+      "promptTokens": 1895,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: 200 rows kept (max 60); only 0.0% fewer words (need 60%)"
     },
     {
@@ -761,12 +1031,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 81,
+      "durationMs": 99,
       "tokensIn": 0,
       "tokensOut": 4010,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: 200 rows kept (max 60); only 0.0% fewer words (need 60%)"
     },
     {
@@ -779,12 +1054,17 @@
       "checkExitCode": 0,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 138,
+      "durationMs": 228,
       "tokensIn": 0,
       "tokensOut": 270,
       "costUsd": 0,
       "skillTriggered": null,
-      "promptTokens": 1121
+      "promptTokens": 1894,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      }
     },
     {
       "taskId": "03-json-compress",
@@ -796,12 +1076,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 93,
+      "durationMs": 88,
       "tokensIn": 0,
       "tokensOut": 4010,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: 200 rows kept (max 60); only 0.0% fewer words (need 60%)"
     },
     {
@@ -814,12 +1099,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 92,
+      "durationMs": 89,
       "tokensIn": 0,
       "tokensOut": 4010,
       "costUsd": 0,
       "skillTriggered": null,
-      "promptTokens": 1121,
+      "promptTokens": 1895,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: 200 rows kept (max 60); only 0.0% fewer words (need 60%)"
     },
     {
@@ -832,12 +1122,17 @@
       "checkExitCode": 0,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 201,
+      "durationMs": 208,
       "tokensIn": 0,
       "tokensOut": 270,
       "costUsd": 0,
       "skillTriggered": null,
-      "promptTokens": 1121
+      "promptTokens": 1894,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      }
     },
     {
       "taskId": "03-json-compress",
@@ -849,12 +1144,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 82,
+      "durationMs": 80,
       "tokensIn": 0,
       "tokensOut": 4010,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: 200 rows kept (max 60); only 0.0% fewer words (need 60%)"
     },
     {
@@ -867,12 +1167,17 @@
       "checkExitCode": 0,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 205,
+      "durationMs": 210,
       "tokensIn": 0,
       "tokensOut": 270,
       "costUsd": 0,
       "skillTriggered": null,
-      "promptTokens": 1121
+      "promptTokens": 1894,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      }
     },
     {
       "taskId": "03-json-compress",
@@ -884,12 +1189,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 87,
+      "durationMs": 83,
       "tokensIn": 0,
       "tokensOut": 4010,
       "costUsd": 0,
       "skillTriggered": null,
-      "promptTokens": 1121,
+      "promptTokens": 1895,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: 200 rows kept (max 60); only 0.0% fewer words (need 60%)"
     },
     {
@@ -902,12 +1212,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 82,
+      "durationMs": 80,
       "tokensIn": 0,
       "tokensOut": 736,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: body line kept: total += amount * weight; body line kept: for row in rows:; body line kept: return float(round(total, 2)); only 0.0% fewer words (need 40%)"
     },
     {
@@ -920,12 +1235,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 84,
+      "durationMs": 70,
       "tokensIn": 0,
       "tokensOut": 736,
       "costUsd": 0,
       "skillTriggered": null,
-      "promptTokens": 1121,
+      "promptTokens": 1895,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: body line kept: total += amount * weight; body line kept: for row in rows:; body line kept: return float(round(total, 2)); only 0.0% fewer words (need 40%)"
     },
     {
@@ -938,12 +1258,17 @@
       "checkExitCode": 0,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 199,
+      "durationMs": 106,
       "tokensIn": 0,
       "tokensOut": 236,
       "costUsd": 0,
       "skillTriggered": null,
-      "promptTokens": 1121
+      "promptTokens": 1894,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      }
     },
     {
       "taskId": "04-code-compress",
@@ -955,12 +1280,17 @@
       "checkExitCode": 0,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 190,
+      "durationMs": 196,
       "tokensIn": 0,
       "tokensOut": 236,
       "costUsd": 0,
       "skillTriggered": null,
-      "promptTokens": 1121
+      "promptTokens": 1894,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      }
     },
     {
       "taskId": "04-code-compress",
@@ -972,12 +1302,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 70,
+      "durationMs": 90,
       "tokensIn": 0,
       "tokensOut": 736,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: body line kept: total += amount * weight; body line kept: for row in rows:; body line kept: return float(round(total, 2)); only 0.0% fewer words (need 40%)"
     },
     {
@@ -990,12 +1325,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 82,
+      "durationMs": 88,
       "tokensIn": 0,
       "tokensOut": 736,
       "costUsd": 0,
       "skillTriggered": null,
-      "promptTokens": 1121,
+      "promptTokens": 1895,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: body line kept: total += amount * weight; body line kept: for row in rows:; body line kept: return float(round(total, 2)); only 0.0% fewer words (need 40%)"
     },
     {
@@ -1008,12 +1348,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 51,
+      "durationMs": 86,
       "tokensIn": 0,
       "tokensOut": 736,
       "costUsd": 0,
       "skillTriggered": null,
-      "promptTokens": 1121,
+      "promptTokens": 1895,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: body line kept: total += amount * weight; body line kept: for row in rows:; body line kept: return float(round(total, 2)); only 0.0% fewer words (need 40%)"
     },
     {
@@ -1026,12 +1371,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 77,
+      "durationMs": 76,
       "tokensIn": 0,
       "tokensOut": 736,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: body line kept: total += amount * weight; body line kept: for row in rows:; body line kept: return float(round(total, 2)); only 0.0% fewer words (need 40%)"
     },
     {
@@ -1044,12 +1394,17 @@
       "checkExitCode": 0,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 190,
+      "durationMs": 165,
       "tokensIn": 0,
       "tokensOut": 236,
       "costUsd": 0,
       "skillTriggered": null,
-      "promptTokens": 1121
+      "promptTokens": 1894,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      }
     },
     {
       "taskId": "04-code-compress",
@@ -1061,12 +1416,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 75,
+      "durationMs": 79,
       "tokensIn": 0,
       "tokensOut": 736,
       "costUsd": 0,
       "skillTriggered": null,
-      "promptTokens": 1121,
+      "promptTokens": 1895,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: body line kept: total += amount * weight; body line kept: for row in rows:; body line kept: return float(round(total, 2)); only 0.0% fewer words (need 40%)"
     },
     {
@@ -1079,12 +1439,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 62,
+      "durationMs": 71,
       "tokensIn": 0,
       "tokensOut": 736,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: body line kept: total += amount * weight; body line kept: for row in rows:; body line kept: return float(round(total, 2)); only 0.0% fewer words (need 40%)"
     },
     {
@@ -1097,12 +1462,17 @@
       "checkExitCode": 0,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 150,
+      "durationMs": 197,
       "tokensIn": 0,
       "tokensOut": 236,
       "costUsd": 0,
       "skillTriggered": null,
-      "promptTokens": 1121
+      "promptTokens": 1894,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      }
     },
     {
       "taskId": "04-code-compress",
@@ -1114,12 +1484,17 @@
       "checkExitCode": 0,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 140,
+      "durationMs": 223,
       "tokensIn": 0,
       "tokensOut": 236,
       "costUsd": 0,
       "skillTriggered": null,
-      "promptTokens": 1121
+      "promptTokens": 1894,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      }
     },
     {
       "taskId": "04-code-compress",
@@ -1131,12 +1506,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 65,
+      "durationMs": 81,
       "tokensIn": 0,
       "tokensOut": 736,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: body line kept: total += amount * weight; body line kept: for row in rows:; body line kept: return float(round(total, 2)); only 0.0% fewer words (need 40%)"
     },
     {
@@ -1149,12 +1529,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 90,
+      "durationMs": 82,
       "tokensIn": 0,
       "tokensOut": 736,
       "costUsd": 0,
       "skillTriggered": null,
-      "promptTokens": 1121,
+      "promptTokens": 1895,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: body line kept: total += amount * weight; body line kept: for row in rows:; body line kept: return float(round(total, 2)); only 0.0% fewer words (need 40%)"
     },
     {
@@ -1167,12 +1552,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 79,
+      "durationMs": 92,
       "tokensIn": 0,
       "tokensOut": 4902,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: oldest tool output kept (should drop oldest first); no messages dropped (61 in, 61 out); only 0.0% fewer words (need 50%)"
     },
     {
@@ -1185,12 +1575,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 82,
+      "durationMs": 66,
       "tokensIn": 0,
       "tokensOut": 4902,
       "costUsd": 0,
       "skillTriggered": null,
-      "promptTokens": 1121,
+      "promptTokens": 1895,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: oldest tool output kept (should drop oldest first); no messages dropped (61 in, 61 out); only 0.0% fewer words (need 50%)"
     },
     {
@@ -1203,12 +1598,17 @@
       "checkExitCode": 0,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 172,
+      "durationMs": 204,
       "tokensIn": 0,
       "tokensOut": 356,
       "costUsd": 0,
       "skillTriggered": null,
-      "promptTokens": 1121
+      "promptTokens": 1894,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      }
     },
     {
       "taskId": "05-context-window",
@@ -1220,12 +1620,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 85,
+      "durationMs": 49,
       "tokensIn": 0,
       "tokensOut": 4902,
       "costUsd": 0,
       "skillTriggered": null,
-      "promptTokens": 1121,
+      "promptTokens": 1895,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: oldest tool output kept (should drop oldest first); no messages dropped (61 in, 61 out); only 0.0% fewer words (need 50%)"
     },
     {
@@ -1238,12 +1643,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 50,
+      "durationMs": 45,
       "tokensIn": 0,
       "tokensOut": 4902,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: oldest tool output kept (should drop oldest first); no messages dropped (61 in, 61 out); only 0.0% fewer words (need 50%)"
     },
     {
@@ -1256,12 +1666,17 @@
       "checkExitCode": 0,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 157,
+      "durationMs": 108,
       "tokensIn": 0,
       "tokensOut": 356,
       "costUsd": 0,
       "skillTriggered": null,
-      "promptTokens": 1121
+      "promptTokens": 1894,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      }
     },
     {
       "taskId": "05-context-window",
@@ -1273,12 +1688,17 @@
       "checkExitCode": 0,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 189,
+      "durationMs": 201,
       "tokensIn": 0,
       "tokensOut": 356,
       "costUsd": 0,
       "skillTriggered": null,
-      "promptTokens": 1121
+      "promptTokens": 1894,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      }
     },
     {
       "taskId": "05-context-window",
@@ -1290,12 +1710,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 75,
+      "durationMs": 85,
       "tokensIn": 0,
       "tokensOut": 4902,
       "costUsd": 0,
       "skillTriggered": null,
-      "promptTokens": 1121,
+      "promptTokens": 1895,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: oldest tool output kept (should drop oldest first); no messages dropped (61 in, 61 out); only 0.0% fewer words (need 50%)"
     },
     {
@@ -1308,12 +1733,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 92,
+      "durationMs": 82,
       "tokensIn": 0,
       "tokensOut": 4902,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: oldest tool output kept (should drop oldest first); no messages dropped (61 in, 61 out); only 0.0% fewer words (need 50%)"
     },
     {
@@ -1326,12 +1756,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 97,
+      "durationMs": 134,
       "tokensIn": 0,
       "tokensOut": 4902,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: oldest tool output kept (should drop oldest first); no messages dropped (61 in, 61 out); only 0.0% fewer words (need 50%)"
     },
     {
@@ -1344,12 +1779,17 @@
       "checkExitCode": 0,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 241,
+      "durationMs": 161,
       "tokensIn": 0,
       "tokensOut": 356,
       "costUsd": 0,
       "skillTriggered": null,
-      "promptTokens": 1121
+      "promptTokens": 1894,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      }
     },
     {
       "taskId": "05-context-window",
@@ -1361,12 +1801,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 97,
+      "durationMs": 44,
       "tokensIn": 0,
       "tokensOut": 4902,
       "costUsd": 0,
       "skillTriggered": null,
-      "promptTokens": 1121,
+      "promptTokens": 1895,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: oldest tool output kept (should drop oldest first); no messages dropped (61 in, 61 out); only 0.0% fewer words (need 50%)"
     },
     {
@@ -1379,12 +1824,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 52,
+      "durationMs": 80,
       "tokensIn": 0,
       "tokensOut": 4902,
       "costUsd": 0,
       "skillTriggered": null,
-      "promptTokens": 1121,
+      "promptTokens": 1895,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: oldest tool output kept (should drop oldest first); no messages dropped (61 in, 61 out); only 0.0% fewer words (need 50%)"
     },
     {
@@ -1397,12 +1847,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 94,
+      "durationMs": 73,
       "tokensIn": 0,
       "tokensOut": 4902,
       "costUsd": 0,
       "skillTriggered": null,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: oldest tool output kept (should drop oldest first); no messages dropped (61 in, 61 out); only 0.0% fewer words (need 50%)"
     },
     {
@@ -1415,42 +1870,3447 @@
       "checkExitCode": 0,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 175,
+      "durationMs": 157,
       "tokensIn": 0,
       "tokensOut": 356,
       "costUsd": 0,
       "skillTriggered": null,
-      "promptTokens": 1121
+      "promptTokens": 1894,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      }
+    },
+    {
+      "taskId": "06-log-compress-node",
+      "run": 1,
+      "arm": "none",
+      "withSkill": false,
+      "order": 76,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 79,
+      "tokensIn": 0,
+      "tokensOut": 401,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: passing line kept; only 0.0% fewer words (need 50%)"
+    },
+    {
+      "taskId": "06-log-compress-node",
+      "run": 1,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 77,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 60,
+      "tokensIn": 0,
+      "tokensOut": 401,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 1895,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: passing line kept; only 0.0% fewer words (need 50%)"
+    },
+    {
+      "taskId": "06-log-compress-node",
+      "run": 1,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 78,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 198,
+      "tokensIn": 0,
+      "tokensOut": 57,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 1894,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      }
+    },
+    {
+      "taskId": "06-log-compress-node",
+      "run": 2,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 79,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 190,
+      "tokensIn": 0,
+      "tokensOut": 57,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 1894,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      }
+    },
+    {
+      "taskId": "06-log-compress-node",
+      "run": 2,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 80,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 84,
+      "tokensIn": 0,
+      "tokensOut": 401,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 1895,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: passing line kept; only 0.0% fewer words (need 50%)"
+    },
+    {
+      "taskId": "06-log-compress-node",
+      "run": 2,
+      "arm": "none",
+      "withSkill": false,
+      "order": 81,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 74,
+      "tokensIn": 0,
+      "tokensOut": 401,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: passing line kept; only 0.0% fewer words (need 50%)"
+    },
+    {
+      "taskId": "06-log-compress-node",
+      "run": 3,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 82,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 80,
+      "tokensIn": 0,
+      "tokensOut": 401,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 1895,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: passing line kept; only 0.0% fewer words (need 50%)"
+    },
+    {
+      "taskId": "06-log-compress-node",
+      "run": 3,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 83,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 184,
+      "tokensIn": 0,
+      "tokensOut": 57,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 1894,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      }
+    },
+    {
+      "taskId": "06-log-compress-node",
+      "run": 3,
+      "arm": "none",
+      "withSkill": false,
+      "order": 84,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 59,
+      "tokensIn": 0,
+      "tokensOut": 401,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: passing line kept; only 0.0% fewer words (need 50%)"
+    },
+    {
+      "taskId": "06-log-compress-node",
+      "run": 4,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 85,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 88,
+      "tokensIn": 0,
+      "tokensOut": 401,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 1895,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: passing line kept; only 0.0% fewer words (need 50%)"
+    },
+    {
+      "taskId": "06-log-compress-node",
+      "run": 4,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 86,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 195,
+      "tokensIn": 0,
+      "tokensOut": 57,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 1894,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      }
+    },
+    {
+      "taskId": "06-log-compress-node",
+      "run": 4,
+      "arm": "none",
+      "withSkill": false,
+      "order": 87,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 60,
+      "tokensIn": 0,
+      "tokensOut": 401,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: passing line kept; only 0.0% fewer words (need 50%)"
+    },
+    {
+      "taskId": "06-log-compress-node",
+      "run": 5,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 88,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 86,
+      "tokensIn": 0,
+      "tokensOut": 401,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 1895,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: passing line kept; only 0.0% fewer words (need 50%)"
+    },
+    {
+      "taskId": "06-log-compress-node",
+      "run": 5,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 89,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 184,
+      "tokensIn": 0,
+      "tokensOut": 57,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 1894,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      }
+    },
+    {
+      "taskId": "06-log-compress-node",
+      "run": 5,
+      "arm": "none",
+      "withSkill": false,
+      "order": 90,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 57,
+      "tokensIn": 0,
+      "tokensOut": 401,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: passing line kept; only 0.0% fewer words (need 50%)"
+    },
+    {
+      "taskId": "07-log-compress-build",
+      "run": 1,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 91,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 78,
+      "tokensIn": 0,
+      "tokensOut": 255,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 1895,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: passing line kept; only 0.0% fewer words (need 50%)"
+    },
+    {
+      "taskId": "07-log-compress-build",
+      "run": 1,
+      "arm": "none",
+      "withSkill": false,
+      "order": 92,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 79,
+      "tokensIn": 0,
+      "tokensOut": 255,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: passing line kept; only 0.0% fewer words (need 50%)"
+    },
+    {
+      "taskId": "07-log-compress-build",
+      "run": 1,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 93,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 185,
+      "tokensIn": 0,
+      "tokensOut": 62,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 1894,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      }
+    },
+    {
+      "taskId": "07-log-compress-build",
+      "run": 2,
+      "arm": "none",
+      "withSkill": false,
+      "order": 94,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 77,
+      "tokensIn": 0,
+      "tokensOut": 255,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: passing line kept; only 0.0% fewer words (need 50%)"
+    },
+    {
+      "taskId": "07-log-compress-build",
+      "run": 2,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 95,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 161,
+      "tokensIn": 0,
+      "tokensOut": 62,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 1894,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      }
+    },
+    {
+      "taskId": "07-log-compress-build",
+      "run": 2,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 96,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 84,
+      "tokensIn": 0,
+      "tokensOut": 255,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 1895,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: passing line kept; only 0.0% fewer words (need 50%)"
+    },
+    {
+      "taskId": "07-log-compress-build",
+      "run": 3,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 97,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 199,
+      "tokensIn": 0,
+      "tokensOut": 62,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 1894,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      }
+    },
+    {
+      "taskId": "07-log-compress-build",
+      "run": 3,
+      "arm": "none",
+      "withSkill": false,
+      "order": 98,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 86,
+      "tokensIn": 0,
+      "tokensOut": 255,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: passing line kept; only 0.0% fewer words (need 50%)"
+    },
+    {
+      "taskId": "07-log-compress-build",
+      "run": 3,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 99,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 84,
+      "tokensIn": 0,
+      "tokensOut": 255,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 1895,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: passing line kept; only 0.0% fewer words (need 50%)"
+    },
+    {
+      "taskId": "07-log-compress-build",
+      "run": 4,
+      "arm": "none",
+      "withSkill": false,
+      "order": 100,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 70,
+      "tokensIn": 0,
+      "tokensOut": 255,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: passing line kept; only 0.0% fewer words (need 50%)"
+    },
+    {
+      "taskId": "07-log-compress-build",
+      "run": 4,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 101,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 79,
+      "tokensIn": 0,
+      "tokensOut": 255,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 1895,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: passing line kept; only 0.0% fewer words (need 50%)"
+    },
+    {
+      "taskId": "07-log-compress-build",
+      "run": 4,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 102,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 190,
+      "tokensIn": 0,
+      "tokensOut": 62,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 1894,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      }
+    },
+    {
+      "taskId": "07-log-compress-build",
+      "run": 5,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 103,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 81,
+      "tokensIn": 0,
+      "tokensOut": 255,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 1895,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: passing line kept; only 0.0% fewer words (need 50%)"
+    },
+    {
+      "taskId": "07-log-compress-build",
+      "run": 5,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 104,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 194,
+      "tokensIn": 0,
+      "tokensOut": 62,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 1894,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      }
+    },
+    {
+      "taskId": "07-log-compress-build",
+      "run": 5,
+      "arm": "none",
+      "withSkill": false,
+      "order": 105,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 83,
+      "tokensIn": 0,
+      "tokensOut": 255,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: passing line kept; only 0.0% fewer words (need 50%)"
+    },
+    {
+      "taskId": "08-search-compress-orders",
+      "run": 1,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 106,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 65,
+      "tokensIn": 0,
+      "tokensOut": 1103,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 1895,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: 140 lines kept (max 70); only 0.0% fewer words (need 50%)"
+    },
+    {
+      "taskId": "08-search-compress-orders",
+      "run": 1,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 107,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 178,
+      "tokensIn": 0,
+      "tokensOut": 441,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 1894,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      }
+    },
+    {
+      "taskId": "08-search-compress-orders",
+      "run": 1,
+      "arm": "none",
+      "withSkill": false,
+      "order": 108,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 72,
+      "tokensIn": 0,
+      "tokensOut": 1103,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: 140 lines kept (max 70); only 0.0% fewer words (need 50%)"
+    },
+    {
+      "taskId": "08-search-compress-orders",
+      "run": 2,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 109,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 183,
+      "tokensIn": 0,
+      "tokensOut": 441,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 1894,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      }
+    },
+    {
+      "taskId": "08-search-compress-orders",
+      "run": 2,
+      "arm": "none",
+      "withSkill": false,
+      "order": 110,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 82,
+      "tokensIn": 0,
+      "tokensOut": 1103,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: 140 lines kept (max 70); only 0.0% fewer words (need 50%)"
+    },
+    {
+      "taskId": "08-search-compress-orders",
+      "run": 2,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 111,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 93,
+      "tokensIn": 0,
+      "tokensOut": 1103,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 1895,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: 140 lines kept (max 70); only 0.0% fewer words (need 50%)"
+    },
+    {
+      "taskId": "08-search-compress-orders",
+      "run": 3,
+      "arm": "none",
+      "withSkill": false,
+      "order": 112,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 85,
+      "tokensIn": 0,
+      "tokensOut": 1103,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: 140 lines kept (max 70); only 0.0% fewer words (need 50%)"
+    },
+    {
+      "taskId": "08-search-compress-orders",
+      "run": 3,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 113,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 86,
+      "tokensIn": 0,
+      "tokensOut": 1103,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 1895,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: 140 lines kept (max 70); only 0.0% fewer words (need 50%)"
+    },
+    {
+      "taskId": "08-search-compress-orders",
+      "run": 3,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 114,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 180,
+      "tokensIn": 0,
+      "tokensOut": 441,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 1894,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      }
+    },
+    {
+      "taskId": "08-search-compress-orders",
+      "run": 4,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 115,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 193,
+      "tokensIn": 0,
+      "tokensOut": 441,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 1894,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      }
+    },
+    {
+      "taskId": "08-search-compress-orders",
+      "run": 4,
+      "arm": "none",
+      "withSkill": false,
+      "order": 116,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 79,
+      "tokensIn": 0,
+      "tokensOut": 1103,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: 140 lines kept (max 70); only 0.0% fewer words (need 50%)"
+    },
+    {
+      "taskId": "08-search-compress-orders",
+      "run": 4,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 117,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 84,
+      "tokensIn": 0,
+      "tokensOut": 1103,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 1895,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: 140 lines kept (max 70); only 0.0% fewer words (need 50%)"
+    },
+    {
+      "taskId": "08-search-compress-orders",
+      "run": 5,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 118,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 177,
+      "tokensIn": 0,
+      "tokensOut": 441,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 1894,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      }
+    },
+    {
+      "taskId": "08-search-compress-orders",
+      "run": 5,
+      "arm": "none",
+      "withSkill": false,
+      "order": 119,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 63,
+      "tokensIn": 0,
+      "tokensOut": 1103,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: 140 lines kept (max 70); only 0.0% fewer words (need 50%)"
+    },
+    {
+      "taskId": "08-search-compress-orders",
+      "run": 5,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 120,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 85,
+      "tokensIn": 0,
+      "tokensOut": 1103,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 1895,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: 140 lines kept (max 70); only 0.0% fewer words (need 50%)"
+    },
+    {
+      "taskId": "09-search-compress-cache",
+      "run": 1,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 121,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 203,
+      "tokensIn": 0,
+      "tokensOut": 454,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 1894,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      }
+    },
+    {
+      "taskId": "09-search-compress-cache",
+      "run": 1,
+      "arm": "none",
+      "withSkill": false,
+      "order": 122,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 96,
+      "tokensIn": 0,
+      "tokensOut": 1116,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: 140 lines kept (max 70); only 0.0% fewer words (need 50%)"
+    },
+    {
+      "taskId": "09-search-compress-cache",
+      "run": 1,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 123,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 72,
+      "tokensIn": 0,
+      "tokensOut": 1116,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 1895,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: 140 lines kept (max 70); only 0.0% fewer words (need 50%)"
+    },
+    {
+      "taskId": "09-search-compress-cache",
+      "run": 2,
+      "arm": "none",
+      "withSkill": false,
+      "order": 124,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 75,
+      "tokensIn": 0,
+      "tokensOut": 1116,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: 140 lines kept (max 70); only 0.0% fewer words (need 50%)"
+    },
+    {
+      "taskId": "09-search-compress-cache",
+      "run": 2,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 125,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 52,
+      "tokensIn": 0,
+      "tokensOut": 1116,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 1895,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: 140 lines kept (max 70); only 0.0% fewer words (need 50%)"
+    },
+    {
+      "taskId": "09-search-compress-cache",
+      "run": 2,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 126,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 146,
+      "tokensIn": 0,
+      "tokensOut": 454,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 1894,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      }
+    },
+    {
+      "taskId": "09-search-compress-cache",
+      "run": 3,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 127,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 94,
+      "tokensIn": 0,
+      "tokensOut": 1116,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 1895,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: 140 lines kept (max 70); only 0.0% fewer words (need 50%)"
+    },
+    {
+      "taskId": "09-search-compress-cache",
+      "run": 3,
+      "arm": "none",
+      "withSkill": false,
+      "order": 128,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 88,
+      "tokensIn": 0,
+      "tokensOut": 1116,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: 140 lines kept (max 70); only 0.0% fewer words (need 50%)"
+    },
+    {
+      "taskId": "09-search-compress-cache",
+      "run": 3,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 129,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 155,
+      "tokensIn": 0,
+      "tokensOut": 454,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 1894,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      }
+    },
+    {
+      "taskId": "09-search-compress-cache",
+      "run": 4,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 130,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 144,
+      "tokensIn": 0,
+      "tokensOut": 454,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 1894,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      }
+    },
+    {
+      "taskId": "09-search-compress-cache",
+      "run": 4,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 131,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 75,
+      "tokensIn": 0,
+      "tokensOut": 1116,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 1895,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: 140 lines kept (max 70); only 0.0% fewer words (need 50%)"
+    },
+    {
+      "taskId": "09-search-compress-cache",
+      "run": 4,
+      "arm": "none",
+      "withSkill": false,
+      "order": 132,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 58,
+      "tokensIn": 0,
+      "tokensOut": 1116,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: 140 lines kept (max 70); only 0.0% fewer words (need 50%)"
+    },
+    {
+      "taskId": "09-search-compress-cache",
+      "run": 5,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 133,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 137,
+      "tokensIn": 0,
+      "tokensOut": 454,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 1894,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      }
+    },
+    {
+      "taskId": "09-search-compress-cache",
+      "run": 5,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 134,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 90,
+      "tokensIn": 0,
+      "tokensOut": 1116,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 1895,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: 140 lines kept (max 70); only 0.0% fewer words (need 50%)"
+    },
+    {
+      "taskId": "09-search-compress-cache",
+      "run": 5,
+      "arm": "none",
+      "withSkill": false,
+      "order": 135,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 84,
+      "tokensIn": 0,
+      "tokensOut": 1116,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: 140 lines kept (max 70); only 0.0% fewer words (need 50%)"
+    },
+    {
+      "taskId": "10-json-compress-products",
+      "run": 1,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 136,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 188,
+      "tokensIn": 0,
+      "tokensOut": 272,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 1894,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      }
+    },
+    {
+      "taskId": "10-json-compress-products",
+      "run": 1,
+      "arm": "none",
+      "withSkill": false,
+      "order": 137,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 95,
+      "tokensIn": 0,
+      "tokensOut": 4322,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: 240 rows kept (max 60); only 0.0% fewer words (need 60%)"
+    },
+    {
+      "taskId": "10-json-compress-products",
+      "run": 1,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 138,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 67,
+      "tokensIn": 0,
+      "tokensOut": 4322,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 1895,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: 240 rows kept (max 60); only 0.0% fewer words (need 60%)"
+    },
+    {
+      "taskId": "10-json-compress-products",
+      "run": 2,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 139,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 97,
+      "tokensIn": 0,
+      "tokensOut": 4322,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 1895,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: 240 rows kept (max 60); only 0.0% fewer words (need 60%)"
+    },
+    {
+      "taskId": "10-json-compress-products",
+      "run": 2,
+      "arm": "none",
+      "withSkill": false,
+      "order": 140,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 87,
+      "tokensIn": 0,
+      "tokensOut": 4322,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: 240 rows kept (max 60); only 0.0% fewer words (need 60%)"
+    },
+    {
+      "taskId": "10-json-compress-products",
+      "run": 2,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 141,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 213,
+      "tokensIn": 0,
+      "tokensOut": 272,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 1894,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      }
+    },
+    {
+      "taskId": "10-json-compress-products",
+      "run": 3,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 142,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 47,
+      "tokensIn": 0,
+      "tokensOut": 4322,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 1895,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: 240 rows kept (max 60); only 0.0% fewer words (need 60%)"
+    },
+    {
+      "taskId": "10-json-compress-products",
+      "run": 3,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 143,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 137,
+      "tokensIn": 0,
+      "tokensOut": 272,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 1894,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      }
+    },
+    {
+      "taskId": "10-json-compress-products",
+      "run": 3,
+      "arm": "none",
+      "withSkill": false,
+      "order": 144,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 86,
+      "tokensIn": 0,
+      "tokensOut": 4322,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: 240 rows kept (max 60); only 0.0% fewer words (need 60%)"
+    },
+    {
+      "taskId": "10-json-compress-products",
+      "run": 4,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 145,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 135,
+      "tokensIn": 0,
+      "tokensOut": 272,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 1894,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      }
+    },
+    {
+      "taskId": "10-json-compress-products",
+      "run": 4,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 146,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 73,
+      "tokensIn": 0,
+      "tokensOut": 4322,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 1895,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: 240 rows kept (max 60); only 0.0% fewer words (need 60%)"
+    },
+    {
+      "taskId": "10-json-compress-products",
+      "run": 4,
+      "arm": "none",
+      "withSkill": false,
+      "order": 147,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 70,
+      "tokensIn": 0,
+      "tokensOut": 4322,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: 240 rows kept (max 60); only 0.0% fewer words (need 60%)"
+    },
+    {
+      "taskId": "10-json-compress-products",
+      "run": 5,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 148,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 62,
+      "tokensIn": 0,
+      "tokensOut": 4322,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 1895,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: 240 rows kept (max 60); only 0.0% fewer words (need 60%)"
+    },
+    {
+      "taskId": "10-json-compress-products",
+      "run": 5,
+      "arm": "none",
+      "withSkill": false,
+      "order": 149,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 62,
+      "tokensIn": 0,
+      "tokensOut": 4322,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: 240 rows kept (max 60); only 0.0% fewer words (need 60%)"
+    },
+    {
+      "taskId": "10-json-compress-products",
+      "run": 5,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 150,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 133,
+      "tokensIn": 0,
+      "tokensOut": 272,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 1894,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      }
+    },
+    {
+      "taskId": "11-json-compress-orders",
+      "run": 1,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 151,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 64,
+      "tokensIn": 0,
+      "tokensOut": 4322,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 1895,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: 240 rows kept (max 60); only 0.0% fewer words (need 60%)"
+    },
+    {
+      "taskId": "11-json-compress-orders",
+      "run": 1,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 152,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 218,
+      "tokensIn": 0,
+      "tokensOut": 236,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 1894,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      }
+    },
+    {
+      "taskId": "11-json-compress-orders",
+      "run": 1,
+      "arm": "none",
+      "withSkill": false,
+      "order": 153,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 88,
+      "tokensIn": 0,
+      "tokensOut": 4322,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: 240 rows kept (max 60); only 0.0% fewer words (need 60%)"
+    },
+    {
+      "taskId": "11-json-compress-orders",
+      "run": 2,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 154,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 88,
+      "tokensIn": 0,
+      "tokensOut": 4322,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 1895,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: 240 rows kept (max 60); only 0.0% fewer words (need 60%)"
+    },
+    {
+      "taskId": "11-json-compress-orders",
+      "run": 2,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 155,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 209,
+      "tokensIn": 0,
+      "tokensOut": 236,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 1894,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      }
+    },
+    {
+      "taskId": "11-json-compress-orders",
+      "run": 2,
+      "arm": "none",
+      "withSkill": false,
+      "order": 156,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 82,
+      "tokensIn": 0,
+      "tokensOut": 4322,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: 240 rows kept (max 60); only 0.0% fewer words (need 60%)"
+    },
+    {
+      "taskId": "11-json-compress-orders",
+      "run": 3,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 157,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 171,
+      "tokensIn": 0,
+      "tokensOut": 236,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 1894,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      }
+    },
+    {
+      "taskId": "11-json-compress-orders",
+      "run": 3,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 158,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 64,
+      "tokensIn": 0,
+      "tokensOut": 4322,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 1895,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: 240 rows kept (max 60); only 0.0% fewer words (need 60%)"
+    },
+    {
+      "taskId": "11-json-compress-orders",
+      "run": 3,
+      "arm": "none",
+      "withSkill": false,
+      "order": 159,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 95,
+      "tokensIn": 0,
+      "tokensOut": 4322,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: 240 rows kept (max 60); only 0.0% fewer words (need 60%)"
+    },
+    {
+      "taskId": "11-json-compress-orders",
+      "run": 4,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 160,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 53,
+      "tokensIn": 0,
+      "tokensOut": 4322,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 1895,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: 240 rows kept (max 60); only 0.0% fewer words (need 60%)"
+    },
+    {
+      "taskId": "11-json-compress-orders",
+      "run": 4,
+      "arm": "none",
+      "withSkill": false,
+      "order": 161,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 86,
+      "tokensIn": 0,
+      "tokensOut": 4322,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: 240 rows kept (max 60); only 0.0% fewer words (need 60%)"
+    },
+    {
+      "taskId": "11-json-compress-orders",
+      "run": 4,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 162,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 191,
+      "tokensIn": 0,
+      "tokensOut": 236,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 1894,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      }
+    },
+    {
+      "taskId": "11-json-compress-orders",
+      "run": 5,
+      "arm": "none",
+      "withSkill": false,
+      "order": 163,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 87,
+      "tokensIn": 0,
+      "tokensOut": 4322,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: 240 rows kept (max 60); only 0.0% fewer words (need 60%)"
+    },
+    {
+      "taskId": "11-json-compress-orders",
+      "run": 5,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 164,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 75,
+      "tokensIn": 0,
+      "tokensOut": 4322,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 1895,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: 240 rows kept (max 60); only 0.0% fewer words (need 60%)"
+    },
+    {
+      "taskId": "11-json-compress-orders",
+      "run": 5,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 165,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 215,
+      "tokensIn": 0,
+      "tokensOut": 236,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 1894,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      }
+    },
+    {
+      "taskId": "12-code-compress-go",
+      "run": 1,
+      "arm": "none",
+      "withSkill": false,
+      "order": 166,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 84,
+      "tokensIn": 0,
+      "tokensOut": 303,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: body line kept: logLineA :=; body line kept: logLineD :=; body line kept: fmt.Println(logLineA; only 0.0% fewer words (need 40%)"
+    },
+    {
+      "taskId": "12-code-compress-go",
+      "run": 1,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 167,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 111,
+      "tokensIn": 0,
+      "tokensOut": 127,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 1894,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      }
+    },
+    {
+      "taskId": "12-code-compress-go",
+      "run": 1,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 168,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 86,
+      "tokensIn": 0,
+      "tokensOut": 303,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 1895,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: body line kept: logLineA :=; body line kept: logLineD :=; body line kept: fmt.Println(logLineA; only 0.0% fewer words (need 40%)"
+    },
+    {
+      "taskId": "12-code-compress-go",
+      "run": 2,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 169,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 196,
+      "tokensIn": 0,
+      "tokensOut": 127,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 1894,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      }
+    },
+    {
+      "taskId": "12-code-compress-go",
+      "run": 2,
+      "arm": "none",
+      "withSkill": false,
+      "order": 170,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 88,
+      "tokensIn": 0,
+      "tokensOut": 303,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: body line kept: logLineA :=; body line kept: logLineD :=; body line kept: fmt.Println(logLineA; only 0.0% fewer words (need 40%)"
+    },
+    {
+      "taskId": "12-code-compress-go",
+      "run": 2,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 171,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 52,
+      "tokensIn": 0,
+      "tokensOut": 303,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 1895,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: body line kept: logLineA :=; body line kept: logLineD :=; body line kept: fmt.Println(logLineA; only 0.0% fewer words (need 40%)"
+    },
+    {
+      "taskId": "12-code-compress-go",
+      "run": 3,
+      "arm": "none",
+      "withSkill": false,
+      "order": 172,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 50,
+      "tokensIn": 0,
+      "tokensOut": 303,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: body line kept: logLineA :=; body line kept: logLineD :=; body line kept: fmt.Println(logLineA; only 0.0% fewer words (need 40%)"
+    },
+    {
+      "taskId": "12-code-compress-go",
+      "run": 3,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 173,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 54,
+      "tokensIn": 0,
+      "tokensOut": 303,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 1895,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: body line kept: logLineA :=; body line kept: logLineD :=; body line kept: fmt.Println(logLineA; only 0.0% fewer words (need 40%)"
+    },
+    {
+      "taskId": "12-code-compress-go",
+      "run": 3,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 174,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 190,
+      "tokensIn": 0,
+      "tokensOut": 127,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 1894,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      }
+    },
+    {
+      "taskId": "12-code-compress-go",
+      "run": 4,
+      "arm": "none",
+      "withSkill": false,
+      "order": 175,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 59,
+      "tokensIn": 0,
+      "tokensOut": 303,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: body line kept: logLineA :=; body line kept: logLineD :=; body line kept: fmt.Println(logLineA; only 0.0% fewer words (need 40%)"
+    },
+    {
+      "taskId": "12-code-compress-go",
+      "run": 4,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 176,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 210,
+      "tokensIn": 0,
+      "tokensOut": 127,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 1894,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      }
+    },
+    {
+      "taskId": "12-code-compress-go",
+      "run": 4,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 177,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 66,
+      "tokensIn": 0,
+      "tokensOut": 303,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 1895,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: body line kept: logLineA :=; body line kept: logLineD :=; body line kept: fmt.Println(logLineA; only 0.0% fewer words (need 40%)"
+    },
+    {
+      "taskId": "12-code-compress-go",
+      "run": 5,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 178,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 86,
+      "tokensIn": 0,
+      "tokensOut": 303,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 1895,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: body line kept: logLineA :=; body line kept: logLineD :=; body line kept: fmt.Println(logLineA; only 0.0% fewer words (need 40%)"
+    },
+    {
+      "taskId": "12-code-compress-go",
+      "run": 5,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 179,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 170,
+      "tokensIn": 0,
+      "tokensOut": 127,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 1894,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      }
+    },
+    {
+      "taskId": "12-code-compress-go",
+      "run": 5,
+      "arm": "none",
+      "withSkill": false,
+      "order": 180,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 73,
+      "tokensIn": 0,
+      "tokensOut": 303,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: body line kept: logLineA :=; body line kept: logLineD :=; body line kept: fmt.Println(logLineA; only 0.0% fewer words (need 40%)"
+    },
+    {
+      "taskId": "13-code-compress-rust",
+      "run": 1,
+      "arm": "none",
+      "withSkill": false,
+      "order": 181,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 79,
+      "tokensIn": 0,
+      "tokensOut": 461,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: body line kept: let marker =; body line kept: body_marker_1; body line kept: println!(\"{label} {c}; only 0.0% fewer words (need 40%)"
+    },
+    {
+      "taskId": "13-code-compress-rust",
+      "run": 1,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 182,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 83,
+      "tokensIn": 0,
+      "tokensOut": 461,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 1895,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: body line kept: let marker =; body line kept: body_marker_1; body line kept: println!(\"{label} {c}; only 0.0% fewer words (need 40%)"
+    },
+    {
+      "taskId": "13-code-compress-rust",
+      "run": 1,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 183,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 198,
+      "tokensIn": 0,
+      "tokensOut": 170,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 1894,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      }
+    },
+    {
+      "taskId": "13-code-compress-rust",
+      "run": 2,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 184,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 181,
+      "tokensIn": 0,
+      "tokensOut": 170,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 1894,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      }
+    },
+    {
+      "taskId": "13-code-compress-rust",
+      "run": 2,
+      "arm": "none",
+      "withSkill": false,
+      "order": 185,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 90,
+      "tokensIn": 0,
+      "tokensOut": 461,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: body line kept: let marker =; body line kept: body_marker_1; body line kept: println!(\"{label} {c}; only 0.0% fewer words (need 40%)"
+    },
+    {
+      "taskId": "13-code-compress-rust",
+      "run": 2,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 186,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 74,
+      "tokensIn": 0,
+      "tokensOut": 461,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 1895,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: body line kept: let marker =; body line kept: body_marker_1; body line kept: println!(\"{label} {c}; only 0.0% fewer words (need 40%)"
+    },
+    {
+      "taskId": "13-code-compress-rust",
+      "run": 3,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 187,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 64,
+      "tokensIn": 0,
+      "tokensOut": 461,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 1895,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: body line kept: let marker =; body line kept: body_marker_1; body line kept: println!(\"{label} {c}; only 0.0% fewer words (need 40%)"
+    },
+    {
+      "taskId": "13-code-compress-rust",
+      "run": 3,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 188,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 182,
+      "tokensIn": 0,
+      "tokensOut": 170,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 1894,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      }
+    },
+    {
+      "taskId": "13-code-compress-rust",
+      "run": 3,
+      "arm": "none",
+      "withSkill": false,
+      "order": 189,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 55,
+      "tokensIn": 0,
+      "tokensOut": 461,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: body line kept: let marker =; body line kept: body_marker_1; body line kept: println!(\"{label} {c}; only 0.0% fewer words (need 40%)"
+    },
+    {
+      "taskId": "13-code-compress-rust",
+      "run": 4,
+      "arm": "none",
+      "withSkill": false,
+      "order": 190,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 88,
+      "tokensIn": 0,
+      "tokensOut": 461,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: body line kept: let marker =; body line kept: body_marker_1; body line kept: println!(\"{label} {c}; only 0.0% fewer words (need 40%)"
+    },
+    {
+      "taskId": "13-code-compress-rust",
+      "run": 4,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 191,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 123,
+      "tokensIn": 0,
+      "tokensOut": 170,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 1894,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      }
+    },
+    {
+      "taskId": "13-code-compress-rust",
+      "run": 4,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 192,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 81,
+      "tokensIn": 0,
+      "tokensOut": 461,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 1895,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: body line kept: let marker =; body line kept: body_marker_1; body line kept: println!(\"{label} {c}; only 0.0% fewer words (need 40%)"
+    },
+    {
+      "taskId": "13-code-compress-rust",
+      "run": 5,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 193,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 78,
+      "tokensIn": 0,
+      "tokensOut": 461,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 1895,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: body line kept: let marker =; body line kept: body_marker_1; body line kept: println!(\"{label} {c}; only 0.0% fewer words (need 40%)"
+    },
+    {
+      "taskId": "13-code-compress-rust",
+      "run": 5,
+      "arm": "none",
+      "withSkill": false,
+      "order": 194,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 47,
+      "tokensIn": 0,
+      "tokensOut": 461,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: body line kept: let marker =; body line kept: body_marker_1; body line kept: println!(\"{label} {c}; only 0.0% fewer words (need 40%)"
+    },
+    {
+      "taskId": "13-code-compress-rust",
+      "run": 5,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 195,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 183,
+      "tokensIn": 0,
+      "tokensOut": 170,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 1894,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      }
+    },
+    {
+      "taskId": "14-context-window-support",
+      "run": 1,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 196,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 118,
+      "tokensIn": 0,
+      "tokensOut": 593,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 1894,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      }
+    },
+    {
+      "taskId": "14-context-window-support",
+      "run": 1,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 197,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 78,
+      "tokensIn": 0,
+      "tokensOut": 1322,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 1895,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: oldest tool output kept (should drop oldest first); no messages dropped (64 in, 64 out); only 0.0% fewer words (need 50%)"
+    },
+    {
+      "taskId": "14-context-window-support",
+      "run": 1,
+      "arm": "none",
+      "withSkill": false,
+      "order": 198,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 113,
+      "tokensIn": 0,
+      "tokensOut": 1322,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: oldest tool output kept (should drop oldest first); no messages dropped (64 in, 64 out); only 0.0% fewer words (need 50%)"
+    },
+    {
+      "taskId": "14-context-window-support",
+      "run": 2,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 199,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 82,
+      "tokensIn": 0,
+      "tokensOut": 1322,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 1895,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: oldest tool output kept (should drop oldest first); no messages dropped (64 in, 64 out); only 0.0% fewer words (need 50%)"
+    },
+    {
+      "taskId": "14-context-window-support",
+      "run": 2,
+      "arm": "none",
+      "withSkill": false,
+      "order": 200,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 116,
+      "tokensIn": 0,
+      "tokensOut": 1322,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: oldest tool output kept (should drop oldest first); no messages dropped (64 in, 64 out); only 0.0% fewer words (need 50%)"
+    },
+    {
+      "taskId": "14-context-window-support",
+      "run": 2,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 201,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 123,
+      "tokensIn": 0,
+      "tokensOut": 593,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 1894,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      }
+    },
+    {
+      "taskId": "14-context-window-support",
+      "run": 3,
+      "arm": "none",
+      "withSkill": false,
+      "order": 202,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 84,
+      "tokensIn": 0,
+      "tokensOut": 1322,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: oldest tool output kept (should drop oldest first); no messages dropped (64 in, 64 out); only 0.0% fewer words (need 50%)"
+    },
+    {
+      "taskId": "14-context-window-support",
+      "run": 3,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 203,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 168,
+      "tokensIn": 0,
+      "tokensOut": 593,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 1894,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      }
+    },
+    {
+      "taskId": "14-context-window-support",
+      "run": 3,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 204,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 85,
+      "tokensIn": 0,
+      "tokensOut": 1322,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 1895,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: oldest tool output kept (should drop oldest first); no messages dropped (64 in, 64 out); only 0.0% fewer words (need 50%)"
+    },
+    {
+      "taskId": "14-context-window-support",
+      "run": 4,
+      "arm": "none",
+      "withSkill": false,
+      "order": 205,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 87,
+      "tokensIn": 0,
+      "tokensOut": 1322,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: oldest tool output kept (should drop oldest first); no messages dropped (64 in, 64 out); only 0.0% fewer words (need 50%)"
+    },
+    {
+      "taskId": "14-context-window-support",
+      "run": 4,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 206,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 104,
+      "tokensIn": 0,
+      "tokensOut": 1322,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 1895,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: oldest tool output kept (should drop oldest first); no messages dropped (64 in, 64 out); only 0.0% fewer words (need 50%)"
+    },
+    {
+      "taskId": "14-context-window-support",
+      "run": 4,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 207,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 210,
+      "tokensIn": 0,
+      "tokensOut": 593,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 1894,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      }
+    },
+    {
+      "taskId": "14-context-window-support",
+      "run": 5,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 208,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 139,
+      "tokensIn": 0,
+      "tokensOut": 593,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 1894,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      }
+    },
+    {
+      "taskId": "14-context-window-support",
+      "run": 5,
+      "arm": "none",
+      "withSkill": false,
+      "order": 209,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 78,
+      "tokensIn": 0,
+      "tokensOut": 1322,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: oldest tool output kept (should drop oldest first); no messages dropped (64 in, 64 out); only 0.0% fewer words (need 50%)"
+    },
+    {
+      "taskId": "14-context-window-support",
+      "run": 5,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 210,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 65,
+      "tokensIn": 0,
+      "tokensOut": 1322,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 1895,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: oldest tool output kept (should drop oldest first); no messages dropped (64 in, 64 out); only 0.0% fewer words (need 50%)"
+    },
+    {
+      "taskId": "15-context-window-debug",
+      "run": 1,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 211,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 64,
+      "tokensIn": 0,
+      "tokensOut": 1323,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 1895,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: oldest tool output kept (should drop oldest first); no messages dropped (64 in, 64 out); only 0.0% fewer words (need 50%)"
+    },
+    {
+      "taskId": "15-context-window-debug",
+      "run": 1,
+      "arm": "none",
+      "withSkill": false,
+      "order": 212,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 52,
+      "tokensIn": 0,
+      "tokensOut": 1323,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: oldest tool output kept (should drop oldest first); no messages dropped (64 in, 64 out); only 0.0% fewer words (need 50%)"
+    },
+    {
+      "taskId": "15-context-window-debug",
+      "run": 1,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 213,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 200,
+      "tokensIn": 0,
+      "tokensOut": 594,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 1894,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      }
+    },
+    {
+      "taskId": "15-context-window-debug",
+      "run": 2,
+      "arm": "none",
+      "withSkill": false,
+      "order": 214,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 79,
+      "tokensIn": 0,
+      "tokensOut": 1323,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: oldest tool output kept (should drop oldest first); no messages dropped (64 in, 64 out); only 0.0% fewer words (need 50%)"
+    },
+    {
+      "taskId": "15-context-window-debug",
+      "run": 2,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 215,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 186,
+      "tokensIn": 0,
+      "tokensOut": 594,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 1894,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      }
+    },
+    {
+      "taskId": "15-context-window-debug",
+      "run": 2,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 216,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 81,
+      "tokensIn": 0,
+      "tokensOut": 1323,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 1895,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: oldest tool output kept (should drop oldest first); no messages dropped (64 in, 64 out); only 0.0% fewer words (need 50%)"
+    },
+    {
+      "taskId": "15-context-window-debug",
+      "run": 3,
+      "arm": "none",
+      "withSkill": false,
+      "order": 217,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 83,
+      "tokensIn": 0,
+      "tokensOut": 1323,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: oldest tool output kept (should drop oldest first); no messages dropped (64 in, 64 out); only 0.0% fewer words (need 50%)"
+    },
+    {
+      "taskId": "15-context-window-debug",
+      "run": 3,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 218,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 112,
+      "tokensIn": 0,
+      "tokensOut": 594,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 1894,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      }
+    },
+    {
+      "taskId": "15-context-window-debug",
+      "run": 3,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 219,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 91,
+      "tokensIn": 0,
+      "tokensOut": 1323,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 1895,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: oldest tool output kept (should drop oldest first); no messages dropped (64 in, 64 out); only 0.0% fewer words (need 50%)"
+    },
+    {
+      "taskId": "15-context-window-debug",
+      "run": 4,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 220,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 205,
+      "tokensIn": 0,
+      "tokensOut": 594,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 1894,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      }
+    },
+    {
+      "taskId": "15-context-window-debug",
+      "run": 4,
+      "arm": "none",
+      "withSkill": false,
+      "order": 221,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 83,
+      "tokensIn": 0,
+      "tokensOut": 1323,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: oldest tool output kept (should drop oldest first); no messages dropped (64 in, 64 out); only 0.0% fewer words (need 50%)"
+    },
+    {
+      "taskId": "15-context-window-debug",
+      "run": 4,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 222,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 82,
+      "tokensIn": 0,
+      "tokensOut": 1323,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 1895,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: oldest tool output kept (should drop oldest first); no messages dropped (64 in, 64 out); only 0.0% fewer words (need 50%)"
+    },
+    {
+      "taskId": "15-context-window-debug",
+      "run": 5,
+      "arm": "none",
+      "withSkill": false,
+      "order": 223,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 85,
+      "tokensIn": 0,
+      "tokensOut": 1323,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: oldest tool output kept (should drop oldest first); no messages dropped (64 in, 64 out); only 0.0% fewer words (need 50%)"
+    },
+    {
+      "taskId": "15-context-window-debug",
+      "run": 5,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 224,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 166,
+      "tokensIn": 0,
+      "tokensOut": 594,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 1894,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      }
+    },
+    {
+      "taskId": "15-context-window-debug",
+      "run": 5,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 225,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 91,
+      "tokensIn": 0,
+      "tokensOut": 1323,
+      "costUsd": 0,
+      "skillTriggered": null,
+      "promptTokens": 1895,
+      "promptTokensByArm": {
+        "skill": 1894,
+        "placebo": 1895,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: oldest tool output kept (should drop oldest first); no messages dropped (64 in, 64 out); only 0.0% fewer words (need 50%)"
     }
   ],
   "summary": {
-    "pairs": 25,
+    "pairs": 75,
     "passes": {
-      "withSkill": 20,
+      "withSkill": 75,
       "withoutSkill": 0
     },
     "passRate": {
-      "withSkill": 0.8,
+      "withSkill": 1,
       "withoutSkill": 0,
-      "diff": 0.8,
+      "diff": 1,
       "ci95": [
-        0.64,
-        0.96
+        1,
+        1
       ]
     },
     "metrics": {
       "durationMs": {
-        "pairs": 25,
-        "withMean": 182.44,
-        "withoutMean": 77.24,
-        "diff": 105.2,
+        "pairs": 75,
+        "withMean": 177.57333333333332,
+        "withoutMean": 79.02666666666667,
+        "diff": 98.54666666666667,
         "ci95": [
-          97.31899999999999,
-          113.04100000000001
+          90.13166666666667,
+          106.54733333333333
         ]
       },
       "tokensIn": {
-        "pairs": 25,
+        "pairs": 75,
         "withMean": 0,
         "withoutMean": 0,
         "diff": 0,
@@ -1460,17 +5320,17 @@
         ]
       },
       "tokensOut": {
-        "pairs": 25,
-        "withMean": 357.4,
-        "withoutMean": 2317.6,
-        "diff": -1960.2,
+        "pairs": 75,
+        "withMean": 319.53333333333336,
+        "withoutMean": 1767.7333333333333,
+        "diff": -1448.2,
         "ci95": [
-          -2674.994,
-          -1281.297
+          -1835.775666666667,
+          -1096.3983333333335
         ]
       },
       "costUsd": {
-        "pairs": 25,
+        "pairs": 75,
         "withMean": 0,
         "withoutMean": 0,
         "diff": 0,
@@ -1481,34 +5341,34 @@
       }
     },
     "placebo": {
-      "pairs": 25,
+      "pairs": 75,
       "passes": 0,
       "passRate": 0,
       "skillVsPlacebo": {
-        "pairs": 25,
-        "aPass": 20,
+        "pairs": 75,
+        "aPass": 75,
         "bPass": 0,
-        "passRateA": 0.8,
+        "passRateA": 1,
         "passRateB": 0,
-        "diff": 0.8,
+        "diff": 1,
         "ci95": [
-          0.64,
-          0.96
+          1,
+          1
         ]
       },
       "metrics": {
         "durationMs": {
-          "pairs": 25,
-          "withMean": 182.44,
-          "withoutMean": 77.72,
-          "diff": 104.72,
+          "pairs": 75,
+          "withMean": 177.57333333333332,
+          "withoutMean": 76.04,
+          "diff": 101.53333333333333,
           "ci95": [
-            93.35900000000001,
-            116.16199999999999
+            93.43799999999999,
+            109.37499999999999
           ]
         },
         "tokensIn": {
-          "pairs": 25,
+          "pairs": 75,
           "withMean": 0,
           "withoutMean": 0,
           "diff": 0,
@@ -1518,17 +5378,17 @@
           ]
         },
         "tokensOut": {
-          "pairs": 25,
-          "withMean": 357.4,
-          "withoutMean": 2317.6,
-          "diff": -1960.2,
+          "pairs": 75,
+          "withMean": 319.53333333333336,
+          "withoutMean": 1767.7333333333333,
+          "diff": -1448.2,
           "ci95": [
-            -2674.994,
-            -1281.297
+            -1835.775666666667,
+            -1096.3983333333335
           ]
         },
         "costUsd": {
-          "pairs": 25,
+          "pairs": 75,
           "withMean": 0,
           "withoutMean": 0,
           "diff": 0,
@@ -1540,31 +5400,31 @@
       }
     },
     "promptTokens": {
-      "skill": 1121,
-      "placebo": 1121,
+      "skill": 1894,
+      "placebo": 1895,
       "none": 0
     },
     "perTask": [
       {
         "taskId": "01-log-compress",
         "pairs": 5,
-        "withPass": 0,
+        "withPass": 5,
         "withoutPass": 0,
-        "passRateWith": 0,
+        "passRateWith": 1,
         "passRateWithout": 0,
-        "diff": 0,
+        "diff": 1,
         "ci95": [
-          0,
-          0
+          1,
+          1
         ],
         "durationMs": {
           "pairs": 5,
-          "withMean": 173,
-          "withoutMean": 69.6,
-          "diff": 103.4,
+          "withMean": 189.8,
+          "withoutMean": 80.6,
+          "diff": 109.2,
           "ci95": [
-            87.8,
-            119.6
+            71.8,
+            132.4
           ]
         },
         "placeboPairs": 5,
@@ -1572,14 +5432,14 @@
         "passRatePlacebo": 0,
         "skillVsPlacebo": {
           "pairs": 5,
-          "aPass": 0,
+          "aPass": 5,
           "bPass": 0,
-          "passRateA": 0,
+          "passRateA": 1,
           "passRateB": 0,
-          "diff": 0,
+          "diff": 1,
           "ci95": [
-            0,
-            0
+            1,
+            1
           ]
         }
       },
@@ -1597,12 +5457,12 @@
         ],
         "durationMs": {
           "pairs": 5,
-          "withMean": 185,
-          "withoutMean": 78.8,
-          "diff": 106.2,
+          "withMean": 151.8,
+          "withoutMean": 70.4,
+          "diff": 81.4,
           "ci95": [
-            97.8,
-            114.4
+            65.2,
+            100.8
           ]
         },
         "placeboPairs": 5,
@@ -1635,12 +5495,12 @@
         ],
         "durationMs": {
           "pairs": 5,
-          "withMean": 193.6,
-          "withoutMean": 84.2,
-          "diff": 109.4,
+          "withMean": 227,
+          "withoutMean": 86.2,
+          "diff": 140.8,
           "ci95": [
-            81.8,
-            128.2
+            123.8,
+            169.4
           ]
         },
         "placeboPairs": 5,
@@ -1673,12 +5533,12 @@
         ],
         "durationMs": {
           "pairs": 5,
-          "withMean": 173.8,
-          "withoutMean": 71.2,
-          "diff": 102.6,
+          "withMean": 177.4,
+          "withoutMean": 79.6,
+          "diff": 97.8,
           "ci95": [
-            86,
-            117.4
+            61.8,
+            128.4
           ]
         },
         "placeboPairs": 5,
@@ -1711,12 +5571,392 @@
         ],
         "durationMs": {
           "pairs": 5,
-          "withMean": 186.8,
-          "withoutMean": 82.4,
-          "diff": 104.4,
+          "withMean": 166.2,
+          "withoutMean": 85.2,
+          "diff": 81,
           "ci95": [
-            89,
-            124.4
+            49.8,
+            109.2
+          ]
+        },
+        "placeboPairs": 5,
+        "placeboPass": 0,
+        "passRatePlacebo": 0,
+        "skillVsPlacebo": {
+          "pairs": 5,
+          "aPass": 5,
+          "bPass": 0,
+          "passRateA": 1,
+          "passRateB": 0,
+          "diff": 1,
+          "ci95": [
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "taskId": "06-log-compress-node",
+        "pairs": 5,
+        "withPass": 5,
+        "withoutPass": 0,
+        "passRateWith": 1,
+        "passRateWithout": 0,
+        "diff": 1,
+        "ci95": [
+          1,
+          1
+        ],
+        "durationMs": {
+          "pairs": 5,
+          "withMean": 190.2,
+          "withoutMean": 65.8,
+          "diff": 124.4,
+          "ci95": [
+            118.8,
+            130.2
+          ]
+        },
+        "placeboPairs": 5,
+        "placeboPass": 0,
+        "passRatePlacebo": 0,
+        "skillVsPlacebo": {
+          "pairs": 5,
+          "aPass": 5,
+          "bPass": 0,
+          "passRateA": 1,
+          "passRateB": 0,
+          "diff": 1,
+          "ci95": [
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "taskId": "07-log-compress-build",
+        "pairs": 5,
+        "withPass": 5,
+        "withoutPass": 0,
+        "passRateWith": 1,
+        "passRateWithout": 0,
+        "diff": 1,
+        "ci95": [
+          1,
+          1
+        ],
+        "durationMs": {
+          "pairs": 5,
+          "withMean": 185.8,
+          "withoutMean": 79,
+          "diff": 106.8,
+          "ci95": [
+            94.2,
+            115.8
+          ]
+        },
+        "placeboPairs": 5,
+        "placeboPass": 0,
+        "passRatePlacebo": 0,
+        "skillVsPlacebo": {
+          "pairs": 5,
+          "aPass": 5,
+          "bPass": 0,
+          "passRateA": 1,
+          "passRateB": 0,
+          "diff": 1,
+          "ci95": [
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "taskId": "08-search-compress-orders",
+        "pairs": 5,
+        "withPass": 5,
+        "withoutPass": 0,
+        "passRateWith": 1,
+        "passRateWithout": 0,
+        "diff": 1,
+        "ci95": [
+          1,
+          1
+        ],
+        "durationMs": {
+          "pairs": 5,
+          "withMean": 182.2,
+          "withoutMean": 76.2,
+          "diff": 106,
+          "ci95": [
+            99.6,
+            112.4
+          ]
+        },
+        "placeboPairs": 5,
+        "placeboPass": 0,
+        "passRatePlacebo": 0,
+        "skillVsPlacebo": {
+          "pairs": 5,
+          "aPass": 5,
+          "bPass": 0,
+          "passRateA": 1,
+          "passRateB": 0,
+          "diff": 1,
+          "ci95": [
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "taskId": "09-search-compress-cache",
+        "pairs": 5,
+        "withPass": 5,
+        "withoutPass": 0,
+        "passRateWith": 1,
+        "passRateWithout": 0,
+        "diff": 1,
+        "ci95": [
+          1,
+          1
+        ],
+        "durationMs": {
+          "pairs": 5,
+          "withMean": 157,
+          "withoutMean": 80.2,
+          "diff": 76.8,
+          "ci95": [
+            62.2,
+            94.8
+          ]
+        },
+        "placeboPairs": 5,
+        "placeboPass": 0,
+        "passRatePlacebo": 0,
+        "skillVsPlacebo": {
+          "pairs": 5,
+          "aPass": 5,
+          "bPass": 0,
+          "passRateA": 1,
+          "passRateB": 0,
+          "diff": 1,
+          "ci95": [
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "taskId": "10-json-compress-products",
+        "pairs": 5,
+        "withPass": 5,
+        "withoutPass": 0,
+        "passRateWith": 1,
+        "passRateWithout": 0,
+        "diff": 1,
+        "ci95": [
+          1,
+          1
+        ],
+        "durationMs": {
+          "pairs": 5,
+          "withMean": 161.2,
+          "withoutMean": 80,
+          "diff": 81.2,
+          "ci95": [
+            60.6,
+            104.4
+          ]
+        },
+        "placeboPairs": 5,
+        "placeboPass": 0,
+        "passRatePlacebo": 0,
+        "skillVsPlacebo": {
+          "pairs": 5,
+          "aPass": 5,
+          "bPass": 0,
+          "passRateA": 1,
+          "passRateB": 0,
+          "diff": 1,
+          "ci95": [
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "taskId": "11-json-compress-orders",
+        "pairs": 5,
+        "withPass": 5,
+        "withoutPass": 0,
+        "passRateWith": 1,
+        "passRateWithout": 0,
+        "diff": 1,
+        "ci95": [
+          1,
+          1
+        ],
+        "durationMs": {
+          "pairs": 5,
+          "withMean": 200.8,
+          "withoutMean": 87.6,
+          "diff": 113.2,
+          "ci95": [
+            92.6,
+            128.6
+          ]
+        },
+        "placeboPairs": 5,
+        "placeboPass": 0,
+        "passRatePlacebo": 0,
+        "skillVsPlacebo": {
+          "pairs": 5,
+          "aPass": 5,
+          "bPass": 0,
+          "passRateA": 1,
+          "passRateB": 0,
+          "diff": 1,
+          "ci95": [
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "taskId": "12-code-compress-go",
+        "pairs": 5,
+        "withPass": 5,
+        "withoutPass": 0,
+        "passRateWith": 1,
+        "passRateWithout": 0,
+        "diff": 1,
+        "ci95": [
+          1,
+          1
+        ],
+        "durationMs": {
+          "pairs": 5,
+          "withMean": 175.4,
+          "withoutMean": 70.8,
+          "diff": 104.6,
+          "ci95": [
+            63.6,
+            138
+          ]
+        },
+        "placeboPairs": 5,
+        "placeboPass": 0,
+        "passRatePlacebo": 0,
+        "skillVsPlacebo": {
+          "pairs": 5,
+          "aPass": 5,
+          "bPass": 0,
+          "passRateA": 1,
+          "passRateB": 0,
+          "diff": 1,
+          "ci95": [
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "taskId": "13-code-compress-rust",
+        "pairs": 5,
+        "withPass": 5,
+        "withoutPass": 0,
+        "passRateWith": 1,
+        "passRateWithout": 0,
+        "diff": 1,
+        "ci95": [
+          1,
+          1
+        ],
+        "durationMs": {
+          "pairs": 5,
+          "withMean": 173.4,
+          "withoutMean": 71.8,
+          "diff": 101.6,
+          "ci95": [
+            68.6,
+            129
+          ]
+        },
+        "placeboPairs": 5,
+        "placeboPass": 0,
+        "passRatePlacebo": 0,
+        "skillVsPlacebo": {
+          "pairs": 5,
+          "aPass": 5,
+          "bPass": 0,
+          "passRateA": 1,
+          "passRateB": 0,
+          "diff": 1,
+          "ci95": [
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "taskId": "14-context-window-support",
+        "pairs": 5,
+        "withPass": 5,
+        "withoutPass": 0,
+        "passRateWith": 1,
+        "passRateWithout": 0,
+        "diff": 1,
+        "ci95": [
+          1,
+          1
+        ],
+        "durationMs": {
+          "pairs": 5,
+          "withMean": 151.6,
+          "withoutMean": 95.6,
+          "diff": 56,
+          "ci95": [
+            17,
+            95
+          ]
+        },
+        "placeboPairs": 5,
+        "placeboPass": 0,
+        "passRatePlacebo": 0,
+        "skillVsPlacebo": {
+          "pairs": 5,
+          "aPass": 5,
+          "bPass": 0,
+          "passRateA": 1,
+          "passRateB": 0,
+          "diff": 1,
+          "ci95": [
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "taskId": "15-context-window-debug",
+        "pairs": 5,
+        "withPass": 5,
+        "withoutPass": 0,
+        "passRateWith": 1,
+        "passRateWithout": 0,
+        "diff": 1,
+        "ci95": [
+          1,
+          1
+        ],
+        "durationMs": {
+          "pairs": 5,
+          "withMean": 173.8,
+          "withoutMean": 76.4,
+          "diff": 97.4,
+          "ci95": [
+            60.2,
+            129.4
           ]
         },
         "placeboPairs": 5,
@@ -1739,16 +5979,16 @@
     "verdict": "helped",
     "verdictNote": "The 95% interval for the pass-rate difference is above zero.",
     "promptLeak": {
-      "tasks": 5,
+      "tasks": 15,
       "checked": 0,
       "clean": true,
       "leakedTasks": []
     }
   },
   "preregistration": {
-    "manifestSha256": "b7829e2b131d3f04d35bf9bad83a4a7116f76873a83824a4f3b98600bcbce621",
+    "manifestSha256": "3c1de0aeffda12e211b4a39a8354f9b9a77f081c31b2ae7ec00be4412eb64a0b",
     "manifestPath": "benchmarks/headroom/manifest.json",
-    "hashedAt": "2026-12-31T21:44:43.337Z"
+    "hashedAt": "2026-12-31T22:28:18.514Z"
   },
   "claim": {
     "skill": "headroom",
@@ -1780,9 +6020,11 @@
           "expected": 1,
           "tolerance": 0,
           "tasks": [
-            "03-json-compress"
+            "03-json-compress",
+            "10-json-compress-products",
+            "11-json-compress-orders"
           ],
-          "description": "Given 200 JSON rows, the check passes when out.txt is valid JSON with at most 60 rows, all 4 error rows kept, and at least 60% fewer words. The fixture is 200 rows, not 1000, so the row cap is the claim's ~50 plus slack."
+          "description": "Given 200 JSON rows, the check passes when out.txt is valid JSON with at most 60 rows, all 4 error rows kept, and at least 60% fewer words. The fixture is 200 rows, not 1000, so the row cap is the claim's ~50 plus slack. (3 independent fixtures with different errors and row counts)."
         }
       },
       {
@@ -1797,9 +6039,11 @@
           "expected": 1,
           "tolerance": 0,
           "tasks": [
-            "01-log-compress"
+            "01-log-compress",
+            "06-log-compress-node",
+            "07-log-compress-build"
           ],
-          "description": "Check passes when out.txt keeps both failing test names, the AssertionError and ValueError traceback lines, the summary line, has no PASSED lines, and is at least 40% smaller in words."
+          "description": "Check passes when out.txt keeps both failing test names, the AssertionError and ValueError traceback lines, the summary line, has no PASSED lines, and is at least 40% smaller in words. (3 independent tasks with different fixtures, errors or languages)."
         }
       },
       {
@@ -1814,9 +6058,11 @@
           "expected": 1,
           "tolerance": 0,
           "tasks": [
-            "02-search-compress"
+            "02-search-compress",
+            "08-search-compress-orders",
+            "09-search-compress-cache"
           ],
-          "description": "Check passes when out.txt keeps all 8 lines relevant to the query, has at most 60 lines, and is at least 50% smaller in words."
+          "description": "Check passes when out.txt keeps all 8 lines relevant to the query, has at most 60 lines, and is at least 50% smaller in words. (3 independent tasks with different fixtures, errors or languages)."
         }
       },
       {
@@ -1831,9 +6077,11 @@
           "expected": 1,
           "tolerance": 0,
           "tasks": [
-            "04-code-compress"
+            "04-code-compress",
+            "12-code-compress-go",
+            "13-code-compress-rust"
           ],
-          "description": "Check passes when out.txt keeps the 4 imports and all 9 function signatures, drops function body statements, and is at least 40% smaller in words."
+          "description": "Check passes when out.txt keeps the 4 imports and all 9 function signatures, drops function body statements, and is at least 40% smaller in words. (3 independent tasks with different fixtures, errors or languages)."
         }
       },
       {
@@ -1848,9 +6096,11 @@
           "expected": 1,
           "tolerance": 0,
           "tasks": [
-            "05-context-window"
+            "05-context-window",
+            "14-context-window-support",
+            "15-context-window-debug"
           ],
-          "description": "Given a 61-message JSONL transcript (10 turns), the check passes when out.txt is valid JSONL that keeps the system message and the latest turn, drops the oldest tool output, and is at least 50% smaller in words."
+          "description": "Given a 61-message JSONL transcript (10 turns), the check passes when out.txt is valid JSONL that keeps the system message and the latest turn, drops the oldest tool output, and is at least 50% smaller in words. (3 independent tasks with different fixtures, errors or languages)."
         }
       },
       {
@@ -1882,11 +6132,11 @@
         "op": ">=",
         "expected": 60,
         "tolerance": 0,
-        "observed": 84.58,
-        "pairs": 25,
-        "tasks": 5,
+        "observed": 81.92,
+        "pairs": 75,
+        "tasks": 15,
         "ci95": [
-          55.29,
+          62.02,
           100
         ],
         "verdict": "supported"
@@ -1901,14 +6151,13 @@
         "expected": 1,
         "tolerance": 0,
         "observed": 1,
-        "pairs": 5,
-        "tasks": 1,
+        "pairs": 15,
+        "tasks": 3,
         "ci95": [
           1,
           1
         ],
-        "verdict": "inconclusive",
-        "reason": "Inconclusive: n=5 (<6); 1 task(s) (<3). Measured 1 compared with expected >= 1."
+        "verdict": "supported"
       },
       {
         "id": "headroom-log-errors",
@@ -1919,15 +6168,14 @@
         "op": ">=",
         "expected": 1,
         "tolerance": 0,
-        "observed": 0,
-        "pairs": 5,
-        "tasks": 1,
+        "observed": 1,
+        "pairs": 15,
+        "tasks": 3,
         "ci95": [
-          0,
-          0
+          1,
+          1
         ],
-        "verdict": "inconclusive",
-        "reason": "Inconclusive: n=5 (<6); 1 task(s) (<3); 95% interval [0.0%, 0.0%] crosses zero. Measured 0 compared with expected >= 1."
+        "verdict": "supported"
       },
       {
         "id": "headroom-search-bm25",
@@ -1939,14 +6187,13 @@
         "expected": 1,
         "tolerance": 0,
         "observed": 1,
-        "pairs": 5,
-        "tasks": 1,
+        "pairs": 15,
+        "tasks": 3,
         "ci95": [
           1,
           1
         ],
-        "verdict": "inconclusive",
-        "reason": "Inconclusive: n=5 (<6); 1 task(s) (<3). Measured 1 compared with expected >= 1."
+        "verdict": "supported"
       },
       {
         "id": "headroom-code-signatures",
@@ -1958,14 +6205,13 @@
         "expected": 1,
         "tolerance": 0,
         "observed": 1,
-        "pairs": 5,
-        "tasks": 1,
+        "pairs": 15,
+        "tasks": 3,
         "ci95": [
           1,
           1
         ],
-        "verdict": "inconclusive",
-        "reason": "Inconclusive: n=5 (<6); 1 task(s) (<3). Measured 1 compared with expected >= 1."
+        "verdict": "supported"
       },
       {
         "id": "headroom-context-window",
@@ -1977,14 +6223,13 @@
         "expected": 1,
         "tolerance": 0,
         "observed": 1,
-        "pairs": 5,
-        "tasks": 1,
+        "pairs": 15,
+        "tasks": 3,
         "ci95": [
           1,
           1
         ],
-        "verdict": "inconclusive",
-        "reason": "Inconclusive: n=5 (<6); 1 task(s) (<3). Measured 1 compared with expected >= 1."
+        "verdict": "supported"
       },
       {
         "id": "headroom-verbosity-output",

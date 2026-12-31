@@ -3,9 +3,9 @@
   "schema": 2,
   "edition": 2,
   "version": "0.2.0",
-  "generatedAt": "2026-12-31T22:03:26.596Z",
+  "generatedAt": "2026-12-31T23:05:29.334Z",
   "environment": {
-    "date": "2026-12-31T22:03:26.596Z",
+    "date": "2026-12-31T23:05:29.334Z",
     "node": "v22.23.2",
     "platform": "linux",
     "release": "7.0.0-56-generic",
@@ -19,7 +19,7 @@
     "model": null,
     "temperature": null,
     "seed": 42,
-    "runs": 1,
+    "runs": 5,
     "arms": [
       "skill",
       "placebo",
@@ -42,7 +42,7 @@
   "repo": "/home/joe/PROJECTS/skillclaim/benchmarks/serena/repo",
   "tasksDir": "/home/joe/PROJECTS/skillclaim/benchmarks/serena/tasks",
   "agent": "command",
-  "runs": 1,
+  "runs": 5,
   "seed": 42,
   "tasks": [
     {
@@ -71,6 +71,42 @@
         "leaked": [],
         "clean": true
       }
+    },
+    {
+      "id": "04-lookup-billing",
+      "promptSha256": "1cb9ccea43c1ad76fe37179e0cae0c1ddde0465d746c52ed40f685613be426ec",
+      "promptLeak": {
+        "terms": 2,
+        "leaked": [],
+        "clean": true
+      }
+    },
+    {
+      "id": "05-lookup-shipping",
+      "promptSha256": "b333a5bea456bb33f738cecab7316167a3f14f92371f47770f80e6bc4dd52992",
+      "promptLeak": {
+        "terms": 2,
+        "leaked": [],
+        "clean": true
+      }
+    },
+    {
+      "id": "14-languages-common",
+      "promptSha256": "f677fbde7e3e2535f2e385cf88fe016694d2a53f5f75386afcef8ca84cacdc6e",
+      "promptLeak": {
+        "terms": 1,
+        "leaked": [],
+        "clean": true
+      }
+    },
+    {
+      "id": "15-languages-obscure",
+      "promptSha256": "21b144ee229b9e1109c2cbf2f01da0a13e94ad81ad983245225a246d146709b1",
+      "promptLeak": {
+        "terms": 1,
+        "leaked": [],
+        "clean": true
+      }
     }
   ],
   "runsData": [
@@ -84,12 +120,17 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 37566,
-      "tokensIn": 48466,
-      "tokensOut": 1390,
+      "durationMs": 23146,
+      "tokensIn": 33973,
+      "tokensOut": 699,
       "costUsd": 0,
       "skillTriggered": false,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: Serena symbol lookup tool was not used"
     },
     {
@@ -102,12 +143,17 @@
       "checkExitCode": 0,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 73339,
-      "tokensIn": 125479,
-      "tokensOut": 998,
+      "durationMs": 50665,
+      "tokensIn": 99076,
+      "tokensOut": 989,
       "costUsd": 0,
       "skillTriggered": true,
-      "promptTokens": 0
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      }
     },
     {
       "taskId": "01-symbol-lookup",
@@ -119,35 +165,44 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 27954,
-      "tokensIn": 30357,
-      "tokensOut": 584,
+      "durationMs": 17609,
+      "tokensIn": 20518,
+      "tokensOut": 621,
       "costUsd": 0,
       "skillTriggered": false,
       "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
       "error": "check exited with code 1: check failed: Serena symbol lookup tool was not used"
     },
     {
-      "taskId": "02-rename",
-      "run": 1,
+      "taskId": "01-symbol-lookup",
+      "run": 2,
       "arm": "skill",
       "withSkill": true,
       "order": 4,
-      "passed": false,
-      "checkExitCode": 1,
-      "agentExitCode": 1,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 121179,
-      "tokensIn": 153952,
-      "tokensOut": 2396,
+      "durationMs": 57652,
+      "tokensIn": 77796,
+      "tokensOut": 878,
       "costUsd": 0,
       "skillTriggered": true,
       "promptTokens": 0,
-      "error": "step budget exceeded: more than 16 tool steps; run stopped"
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      }
     },
     {
-      "taskId": "02-rename",
-      "run": 1,
+      "taskId": "01-symbol-lookup",
+      "run": 2,
       "arm": "placebo",
       "withSkill": false,
       "order": 5,
@@ -155,35 +210,45 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 36556,
-      "tokensIn": 65625,
-      "tokensOut": 2145,
+      "durationMs": 16834,
+      "tokensIn": 26626,
+      "tokensOut": 546,
       "costUsd": 0,
       "skillTriggered": false,
       "promptTokens": 0,
-      "error": "check exited with code 1: check failed: Serena rename tool was not used"
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: Serena symbol lookup tool was not used"
     },
     {
-      "taskId": "02-rename",
-      "run": 1,
+      "taskId": "01-symbol-lookup",
+      "run": 2,
       "arm": "none",
       "withSkill": false,
       "order": 6,
       "passed": false,
       "checkExitCode": 1,
-      "agentExitCode": 1,
+      "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 30565,
-      "tokensIn": 57517,
-      "tokensOut": 3232,
+      "durationMs": 21492,
+      "tokensIn": 41412,
+      "tokensOut": 819,
       "costUsd": 0,
       "skillTriggered": false,
       "promptTokens": 0,
-      "error": "step budget exceeded: more than 16 tool steps; run stopped"
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: Serena symbol lookup tool was not used"
     },
     {
-      "taskId": "03-languages",
-      "run": 1,
+      "taskId": "01-symbol-lookup",
+      "run": 3,
       "arm": "none",
       "withSkill": false,
       "order": 7,
@@ -191,17 +256,22 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 50,
-      "tokensIn": 0,
-      "tokensOut": 0,
+      "durationMs": 20991,
+      "tokensIn": 26464,
+      "tokensOut": 439,
       "costUsd": 0,
       "skillTriggered": false,
       "promptTokens": 0,
-      "error": "check exited with code 1: check failed: documented language count 0 is below 40 (docFound=true)"
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: Serena symbol lookup tool was not used"
     },
     {
-      "taskId": "03-languages",
-      "run": 1,
+      "taskId": "01-symbol-lookup",
+      "run": 3,
       "arm": "placebo",
       "withSkill": false,
       "order": 8,
@@ -209,17 +279,22 @@
       "checkExitCode": 1,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 38,
-      "tokensIn": 0,
-      "tokensOut": 0,
+      "durationMs": 19297,
+      "tokensIn": 34330,
+      "tokensOut": 697,
       "costUsd": 0,
       "skillTriggered": false,
       "promptTokens": 0,
-      "error": "check exited with code 1: check failed: documented language count 0 is below 40 (docFound=true)"
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: Serena symbol lookup tool was not used"
     },
     {
-      "taskId": "03-languages",
-      "run": 1,
+      "taskId": "01-symbol-lookup",
+      "run": 3,
       "arm": "skill",
       "withSkill": true,
       "order": 9,
@@ -227,62 +302,2248 @@
       "checkExitCode": 0,
       "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 139,
+      "durationMs": 84287,
+      "tokensIn": 126842,
+      "tokensOut": 3914,
+      "costUsd": 0,
+      "skillTriggered": true,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      }
+    },
+    {
+      "taskId": "01-symbol-lookup",
+      "run": 4,
+      "arm": "none",
+      "withSkill": false,
+      "order": 10,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 16370,
+      "tokensIn": 27628,
+      "tokensOut": 835,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: Serena symbol lookup tool was not used"
+    },
+    {
+      "taskId": "01-symbol-lookup",
+      "run": 4,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 11,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 15594,
+      "tokensIn": 26849,
+      "tokensOut": 578,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: Serena symbol lookup tool was not used"
+    },
+    {
+      "taskId": "01-symbol-lookup",
+      "run": 4,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 12,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 1,
+      "timedOut": false,
+      "durationMs": 113957,
+      "tokensIn": 174544,
+      "tokensOut": 3153,
+      "costUsd": 0,
+      "skillTriggered": true,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "step budget exceeded: more than 16 tool steps; run stopped"
+    },
+    {
+      "taskId": "01-symbol-lookup",
+      "run": 5,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 13,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 21582,
+      "tokensIn": 35186,
+      "tokensOut": 752,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: Serena symbol lookup tool was not used"
+    },
+    {
+      "taskId": "01-symbol-lookup",
+      "run": 5,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 14,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 37134,
+      "tokensIn": 64897,
+      "tokensOut": 547,
+      "costUsd": 0,
+      "skillTriggered": true,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      }
+    },
+    {
+      "taskId": "01-symbol-lookup",
+      "run": 5,
+      "arm": "none",
+      "withSkill": false,
+      "order": 15,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 13338,
+      "tokensIn": 27024,
+      "tokensOut": 533,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: Serena symbol lookup tool was not used"
+    },
+    {
+      "taskId": "02-rename",
+      "run": 1,
+      "arm": "none",
+      "withSkill": false,
+      "order": 16,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 32445,
+      "tokensIn": 64583,
+      "tokensOut": 2012,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: Serena rename tool was not used"
+    },
+    {
+      "taskId": "02-rename",
+      "run": 1,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 17,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 60673,
+      "tokensIn": 106009,
+      "tokensOut": 3214,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: Serena rename tool was not used"
+    },
+    {
+      "taskId": "02-rename",
+      "run": 1,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 18,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 71469,
+      "tokensIn": 133916,
+      "tokensOut": 1463,
+      "costUsd": 0,
+      "skillTriggered": true,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      }
+    },
+    {
+      "taskId": "02-rename",
+      "run": 2,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 19,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 38964,
+      "tokensIn": 84150,
+      "tokensOut": 2001,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: Serena rename tool was not used"
+    },
+    {
+      "taskId": "02-rename",
+      "run": 2,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 20,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 61915,
+      "tokensIn": 119874,
+      "tokensOut": 829,
+      "costUsd": 0,
+      "skillTriggered": true,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      }
+    },
+    {
+      "taskId": "02-rename",
+      "run": 2,
+      "arm": "none",
+      "withSkill": false,
+      "order": 21,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 31684,
+      "tokensIn": 49142,
+      "tokensOut": 2160,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: Serena rename tool was not used"
+    },
+    {
+      "taskId": "02-rename",
+      "run": 3,
+      "arm": "none",
+      "withSkill": false,
+      "order": 22,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 36197,
+      "tokensIn": 65286,
+      "tokensOut": 1875,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: Serena rename tool was not used"
+    },
+    {
+      "taskId": "02-rename",
+      "run": 3,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 23,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 1,
+      "timedOut": false,
+      "durationMs": 81662,
+      "tokensIn": 127037,
+      "tokensOut": 3251,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "step budget exceeded: more than 16 tool steps; run stopped"
+    },
+    {
+      "taskId": "02-rename",
+      "run": 3,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 24,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 1,
+      "timedOut": false,
+      "durationMs": 104546,
+      "tokensIn": 152955,
+      "tokensOut": 3465,
+      "costUsd": 0,
+      "skillTriggered": true,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "step budget exceeded: more than 16 tool steps; run stopped"
+    },
+    {
+      "taskId": "02-rename",
+      "run": 4,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 25,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 1,
+      "timedOut": false,
+      "durationMs": 82467,
+      "tokensIn": 114595,
+      "tokensOut": 3421,
+      "costUsd": 0,
+      "skillTriggered": true,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "step budget exceeded: more than 16 tool steps; run stopped"
+    },
+    {
+      "taskId": "02-rename",
+      "run": 4,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 26,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 1,
+      "timedOut": false,
+      "durationMs": 39783,
+      "tokensIn": 58137,
+      "tokensOut": 3304,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "step budget exceeded: more than 16 tool steps; run stopped"
+    },
+    {
+      "taskId": "02-rename",
+      "run": 4,
+      "arm": "none",
+      "withSkill": false,
+      "order": 27,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 24250,
+      "tokensIn": 44171,
+      "tokensOut": 834,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: Serena rename tool was not used"
+    },
+    {
+      "taskId": "02-rename",
+      "run": 5,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 28,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 1,
+      "timedOut": false,
+      "durationMs": 80450,
+      "tokensIn": 124732,
+      "tokensOut": 4845,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "step budget exceeded: more than 16 tool steps; run stopped"
+    },
+    {
+      "taskId": "02-rename",
+      "run": 5,
+      "arm": "none",
+      "withSkill": false,
+      "order": 29,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 44505,
+      "tokensIn": 85463,
+      "tokensOut": 2463,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: Serena rename tool was not used"
+    },
+    {
+      "taskId": "02-rename",
+      "run": 5,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 30,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 1,
+      "timedOut": false,
+      "durationMs": 135578,
+      "tokensIn": 162000,
+      "tokensOut": 3050,
+      "costUsd": 0,
+      "skillTriggered": true,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "step budget exceeded: more than 16 tool steps; run stopped"
+    },
+    {
+      "taskId": "03-languages",
+      "run": 1,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 31,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 48,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: documented language count 0 is below 40 (docFound=true)"
+    },
+    {
+      "taskId": "03-languages",
+      "run": 1,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 32,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 56,
       "tokensIn": 0,
       "tokensOut": 0,
       "costUsd": 0,
       "skillTriggered": true,
-      "promptTokens": 0
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      }
+    },
+    {
+      "taskId": "03-languages",
+      "run": 1,
+      "arm": "none",
+      "withSkill": false,
+      "order": 33,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 49,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: documented language count 0 is below 40 (docFound=true)"
+    },
+    {
+      "taskId": "03-languages",
+      "run": 2,
+      "arm": "none",
+      "withSkill": false,
+      "order": 34,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 44,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: documented language count 0 is below 40 (docFound=true)"
+    },
+    {
+      "taskId": "03-languages",
+      "run": 2,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 35,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 53,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "skillTriggered": true,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      }
+    },
+    {
+      "taskId": "03-languages",
+      "run": 2,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 36,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 44,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: documented language count 0 is below 40 (docFound=true)"
+    },
+    {
+      "taskId": "03-languages",
+      "run": 3,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 37,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 46,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: documented language count 0 is below 40 (docFound=true)"
+    },
+    {
+      "taskId": "03-languages",
+      "run": 3,
+      "arm": "none",
+      "withSkill": false,
+      "order": 38,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 73,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: documented language count 0 is below 40 (docFound=true)"
+    },
+    {
+      "taskId": "03-languages",
+      "run": 3,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 39,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 82,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "skillTriggered": true,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      }
+    },
+    {
+      "taskId": "03-languages",
+      "run": 4,
+      "arm": "none",
+      "withSkill": false,
+      "order": 40,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 59,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: documented language count 0 is below 40 (docFound=true)"
+    },
+    {
+      "taskId": "03-languages",
+      "run": 4,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 41,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 83,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: documented language count 0 is below 40 (docFound=true)"
+    },
+    {
+      "taskId": "03-languages",
+      "run": 4,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 42,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 85,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "skillTriggered": true,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      }
+    },
+    {
+      "taskId": "03-languages",
+      "run": 5,
+      "arm": "none",
+      "withSkill": false,
+      "order": 43,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 81,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: documented language count 0 is below 40 (docFound=true)"
+    },
+    {
+      "taskId": "03-languages",
+      "run": 5,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 44,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 79,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "skillTriggered": true,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      }
+    },
+    {
+      "taskId": "03-languages",
+      "run": 5,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 45,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 71,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: documented language count 0 is below 40 (docFound=true)"
+    },
+    {
+      "taskId": "04-lookup-billing",
+      "run": 1,
+      "arm": "none",
+      "withSkill": false,
+      "order": 46,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 19083,
+      "tokensIn": 26933,
+      "tokensOut": 588,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: Serena symbol lookup tool was not used"
+    },
+    {
+      "taskId": "04-lookup-billing",
+      "run": 1,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 47,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 23302,
+      "tokensIn": 47865,
+      "tokensOut": 1098,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: Serena symbol lookup tool was not used"
+    },
+    {
+      "taskId": "04-lookup-billing",
+      "run": 1,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 48,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 61903,
+      "tokensIn": 98364,
+      "tokensOut": 1463,
+      "costUsd": 0,
+      "skillTriggered": true,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      }
+    },
+    {
+      "taskId": "04-lookup-billing",
+      "run": 2,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 49,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 38077,
+      "tokensIn": 58713,
+      "tokensOut": 764,
+      "costUsd": 0,
+      "skillTriggered": true,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      }
+    },
+    {
+      "taskId": "04-lookup-billing",
+      "run": 2,
+      "arm": "none",
+      "withSkill": false,
+      "order": 50,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 15461,
+      "tokensIn": 26820,
+      "tokensOut": 439,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: Serena symbol lookup tool was not used"
+    },
+    {
+      "taskId": "04-lookup-billing",
+      "run": 2,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 51,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 13617,
+      "tokensIn": 20225,
+      "tokensOut": 469,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: Serena symbol lookup tool was not used"
+    },
+    {
+      "taskId": "04-lookup-billing",
+      "run": 3,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 52,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 18440,
+      "tokensIn": 35124,
+      "tokensOut": 941,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: Serena symbol lookup tool was not used"
+    },
+    {
+      "taskId": "04-lookup-billing",
+      "run": 3,
+      "arm": "none",
+      "withSkill": false,
+      "order": 53,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 14487,
+      "tokensIn": 27044,
+      "tokensOut": 640,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: Serena symbol lookup tool was not used"
+    },
+    {
+      "taskId": "04-lookup-billing",
+      "run": 3,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 54,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 40065,
+      "tokensIn": 65113,
+      "tokensOut": 997,
+      "costUsd": 0,
+      "skillTriggered": true,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      }
+    },
+    {
+      "taskId": "04-lookup-billing",
+      "run": 4,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 55,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 1,
+      "timedOut": false,
+      "durationMs": 117225,
+      "tokensIn": 155483,
+      "tokensOut": 7092,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "step budget exceeded: more than 16 tool steps; run stopped"
+    },
+    {
+      "taskId": "04-lookup-billing",
+      "run": 4,
+      "arm": "none",
+      "withSkill": false,
+      "order": 56,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 15161,
+      "tokensIn": 27879,
+      "tokensOut": 635,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: Serena symbol lookup tool was not used"
+    },
+    {
+      "taskId": "04-lookup-billing",
+      "run": 4,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 57,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 30359,
+      "tokensIn": 63868,
+      "tokensOut": 652,
+      "costUsd": 0,
+      "skillTriggered": true,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      }
+    },
+    {
+      "taskId": "04-lookup-billing",
+      "run": 5,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 58,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 42472,
+      "tokensIn": 78875,
+      "tokensOut": 735,
+      "costUsd": 0,
+      "skillTriggered": true,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      }
+    },
+    {
+      "taskId": "04-lookup-billing",
+      "run": 5,
+      "arm": "none",
+      "withSkill": false,
+      "order": 59,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 12322,
+      "tokensIn": 13592,
+      "tokensOut": 774,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: Serena symbol lookup tool was not used"
+    },
+    {
+      "taskId": "04-lookup-billing",
+      "run": 5,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 60,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 1,
+      "timedOut": false,
+      "durationMs": 90000,
+      "tokensIn": 151021,
+      "tokensOut": 4249,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "step budget exceeded: more than 16 tool steps; run stopped"
+    },
+    {
+      "taskId": "05-lookup-shipping",
+      "run": 1,
+      "arm": "none",
+      "withSkill": false,
+      "order": 61,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 17269,
+      "tokensIn": 33804,
+      "tokensOut": 727,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: Serena symbol lookup tool was not used"
+    },
+    {
+      "taskId": "05-lookup-shipping",
+      "run": 1,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 62,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 26743,
+      "tokensIn": 41070,
+      "tokensOut": 711,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: Serena symbol lookup tool was not used"
+    },
+    {
+      "taskId": "05-lookup-shipping",
+      "run": 1,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 63,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 70457,
+      "tokensIn": 112164,
+      "tokensOut": 2215,
+      "costUsd": 0,
+      "skillTriggered": true,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: answer does not give line 16"
+    },
+    {
+      "taskId": "05-lookup-shipping",
+      "run": 2,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 64,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 16155,
+      "tokensIn": 27243,
+      "tokensOut": 651,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: Serena symbol lookup tool was not used"
+    },
+    {
+      "taskId": "05-lookup-shipping",
+      "run": 2,
+      "arm": "none",
+      "withSkill": false,
+      "order": 65,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 17608,
+      "tokensIn": 27691,
+      "tokensOut": 695,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: Serena symbol lookup tool was not used"
+    },
+    {
+      "taskId": "05-lookup-shipping",
+      "run": 2,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 66,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 47909,
+      "tokensIn": 90972,
+      "tokensOut": 985,
+      "costUsd": 0,
+      "skillTriggered": true,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      }
+    },
+    {
+      "taskId": "05-lookup-shipping",
+      "run": 3,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 67,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 82356,
+      "tokensIn": 166467,
+      "tokensOut": 2276,
+      "costUsd": 0,
+      "skillTriggered": true,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      }
+    },
+    {
+      "taskId": "05-lookup-shipping",
+      "run": 3,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 68,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 10933,
+      "tokensIn": 27661,
+      "tokensOut": 896,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: Serena symbol lookup tool was not used"
+    },
+    {
+      "taskId": "05-lookup-shipping",
+      "run": 3,
+      "arm": "none",
+      "withSkill": false,
+      "order": 69,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 8878,
+      "tokensIn": 20281,
+      "tokensOut": 556,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: Serena symbol lookup tool was not used"
+    },
+    {
+      "taskId": "05-lookup-shipping",
+      "run": 4,
+      "arm": "none",
+      "withSkill": false,
+      "order": 70,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 11426,
+      "tokensIn": 26863,
+      "tokensOut": 614,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: Serena symbol lookup tool was not used"
+    },
+    {
+      "taskId": "05-lookup-shipping",
+      "run": 4,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 71,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 50023,
+      "tokensIn": 103062,
+      "tokensOut": 1322,
+      "costUsd": 0,
+      "skillTriggered": true,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      }
+    },
+    {
+      "taskId": "05-lookup-shipping",
+      "run": 4,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 72,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 13010,
+      "tokensIn": 34704,
+      "tokensOut": 771,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: Serena symbol lookup tool was not used"
+    },
+    {
+      "taskId": "05-lookup-shipping",
+      "run": 5,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 73,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 11012,
+      "tokensIn": 26763,
+      "tokensOut": 533,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: Serena symbol lookup tool was not used"
+    },
+    {
+      "taskId": "05-lookup-shipping",
+      "run": 5,
+      "arm": "none",
+      "withSkill": false,
+      "order": 74,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 8402,
+      "tokensIn": 19954,
+      "tokensOut": 355,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: Serena symbol lookup tool was not used"
+    },
+    {
+      "taskId": "05-lookup-shipping",
+      "run": 5,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 75,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 79265,
+      "tokensIn": 141063,
+      "tokensOut": 1880,
+      "costUsd": 0,
+      "skillTriggered": true,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      }
+    },
+    {
+      "taskId": "14-languages-common",
+      "run": 1,
+      "arm": "none",
+      "withSkill": false,
+      "order": 76,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 78,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: listed languages ran without Serena docs"
+    },
+    {
+      "taskId": "14-languages-common",
+      "run": 1,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 77,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 41,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: listed languages ran without Serena docs"
+    },
+    {
+      "taskId": "14-languages-common",
+      "run": 1,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 78,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 97,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "skillTriggered": true,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      }
+    },
+    {
+      "taskId": "14-languages-common",
+      "run": 2,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 79,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 89,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "skillTriggered": true,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      }
+    },
+    {
+      "taskId": "14-languages-common",
+      "run": 2,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 80,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 79,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: listed languages ran without Serena docs"
+    },
+    {
+      "taskId": "14-languages-common",
+      "run": 2,
+      "arm": "none",
+      "withSkill": false,
+      "order": 81,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 90,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: listed languages ran without Serena docs"
+    },
+    {
+      "taskId": "14-languages-common",
+      "run": 3,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 82,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 61,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: listed languages ran without Serena docs"
+    },
+    {
+      "taskId": "14-languages-common",
+      "run": 3,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 83,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 72,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "skillTriggered": true,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      }
+    },
+    {
+      "taskId": "14-languages-common",
+      "run": 3,
+      "arm": "none",
+      "withSkill": false,
+      "order": 84,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 91,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: listed languages ran without Serena docs"
+    },
+    {
+      "taskId": "14-languages-common",
+      "run": 4,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 85,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 87,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: listed languages ran without Serena docs"
+    },
+    {
+      "taskId": "14-languages-common",
+      "run": 4,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 86,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 53,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "skillTriggered": true,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      }
+    },
+    {
+      "taskId": "14-languages-common",
+      "run": 4,
+      "arm": "none",
+      "withSkill": false,
+      "order": 87,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 61,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: listed languages ran without Serena docs"
+    },
+    {
+      "taskId": "14-languages-common",
+      "run": 5,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 88,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 75,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: listed languages ran without Serena docs"
+    },
+    {
+      "taskId": "14-languages-common",
+      "run": 5,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 89,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 82,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "skillTriggered": true,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      }
+    },
+    {
+      "taskId": "14-languages-common",
+      "run": 5,
+      "arm": "none",
+      "withSkill": false,
+      "order": 90,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 91,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: listed languages ran without Serena docs"
+    },
+    {
+      "taskId": "15-languages-obscure",
+      "run": 1,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 91,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 90,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: listed languages ran without Serena docs"
+    },
+    {
+      "taskId": "15-languages-obscure",
+      "run": 1,
+      "arm": "none",
+      "withSkill": false,
+      "order": 92,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 95,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: listed languages ran without Serena docs"
+    },
+    {
+      "taskId": "15-languages-obscure",
+      "run": 1,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 93,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 95,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "skillTriggered": true,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      }
+    },
+    {
+      "taskId": "15-languages-obscure",
+      "run": 2,
+      "arm": "none",
+      "withSkill": false,
+      "order": 94,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 84,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: listed languages ran without Serena docs"
+    },
+    {
+      "taskId": "15-languages-obscure",
+      "run": 2,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 95,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 55,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "skillTriggered": true,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      }
+    },
+    {
+      "taskId": "15-languages-obscure",
+      "run": 2,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 96,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 75,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: listed languages ran without Serena docs"
+    },
+    {
+      "taskId": "15-languages-obscure",
+      "run": 3,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 97,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 82,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "skillTriggered": true,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      }
+    },
+    {
+      "taskId": "15-languages-obscure",
+      "run": 3,
+      "arm": "none",
+      "withSkill": false,
+      "order": 98,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 84,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: listed languages ran without Serena docs"
+    },
+    {
+      "taskId": "15-languages-obscure",
+      "run": 3,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 99,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 71,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: listed languages ran without Serena docs"
+    },
+    {
+      "taskId": "15-languages-obscure",
+      "run": 4,
+      "arm": "none",
+      "withSkill": false,
+      "order": 100,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 52,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: listed languages ran without Serena docs"
+    },
+    {
+      "taskId": "15-languages-obscure",
+      "run": 4,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 101,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 84,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: listed languages ran without Serena docs"
+    },
+    {
+      "taskId": "15-languages-obscure",
+      "run": 4,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 102,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 92,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "skillTriggered": true,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      }
+    },
+    {
+      "taskId": "15-languages-obscure",
+      "run": 5,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 103,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 42,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: listed languages ran without Serena docs"
+    },
+    {
+      "taskId": "15-languages-obscure",
+      "run": 5,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 104,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 49,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "skillTriggered": true,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      }
+    },
+    {
+      "taskId": "15-languages-obscure",
+      "run": 5,
+      "arm": "none",
+      "withSkill": false,
+      "order": 105,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 80,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "skillTriggered": false,
+      "promptTokens": 0,
+      "promptTokensByArm": {
+        "skill": 0,
+        "placebo": 0,
+        "none": 0
+      },
+      "error": "check exited with code 1: check failed: listed languages ran without Serena docs"
     }
   ],
   "summary": {
-    "pairs": 3,
+    "pairs": 35,
     "passes": {
-      "withSkill": 2,
+      "withSkill": 30,
       "withoutSkill": 0
     },
     "passRate": {
-      "withSkill": 0.6666666666666666,
+      "withSkill": 0.8571428571428571,
       "withoutSkill": 0,
-      "diff": 0.6666666666666666,
+      "diff": 0.8571428571428571,
       "ci95": [
-        0,
-        1
+        0.7428571428571429,
+        0.9714285714285714
       ]
     },
     "metrics": {
       "durationMs": {
-        "pairs": 3,
-        "withMean": 64885.666666666664,
-        "withoutMean": 22727,
-        "diff": 42158.666666666664,
+        "pairs": 35,
+        "withMean": 38390.77142857143,
+        "withoutMean": 11589.342857142858,
+        "diff": 26801.428571428572,
         "ci95": [
-          89,
-          90614
+          17551.735714285714,
+          37239.128571428555
         ]
       },
       "tokensIn": {
-        "pairs": 3,
-        "withMean": 93143.66666666667,
-        "withoutMean": 35327.666666666664,
-        "diff": 57816,
+        "pairs": 35,
+        "withMean": 63004.45714285714,
+        "withoutMean": 20457.342857142856,
+        "diff": 42547.114285714284,
         "ci95": [
-          0,
-          96435
+          28493.967142857142,
+          58430.89999999999
         ]
       },
       "tokensOut": {
-        "pairs": 3,
-        "withMean": 1131.3333333333333,
-        "withoutMean": 1540.6666666666667,
-        "diff": -409.3333333333333,
+        "pairs": 35,
+        "withMean": 999.9428571428572,
+        "withoutMean": 534.0571428571428,
+        "diff": 465.8857142857143,
         "ci95": [
-          -836,
-          0
+          171.82285714285715,
+          814.9857142857142
         ]
       },
       "costUsd": {
-        "pairs": 3,
+        "pairs": 35,
         "withMean": 0,
         "withoutMean": 0,
         "diff": 0,
@@ -293,54 +2554,54 @@
       }
     },
     "placebo": {
-      "pairs": 3,
+      "pairs": 35,
       "passes": 0,
       "passRate": 0,
       "skillVsPlacebo": {
-        "pairs": 3,
-        "aPass": 2,
+        "pairs": 35,
+        "aPass": 30,
         "bPass": 0,
-        "passRateA": 0.6666666666666666,
+        "passRateA": 0.8571428571428571,
         "passRateB": 0,
-        "diff": 0.6666666666666666,
+        "diff": 0.8571428571428571,
         "ci95": [
-          0,
-          1
+          0.7428571428571429,
+          0.9714285714285714
         ]
       },
       "metrics": {
         "durationMs": {
-          "pairs": 3,
-          "withMean": 64885.666666666664,
-          "withoutMean": 21516,
-          "diff": 43369.666666666664,
+          "pairs": 35,
+          "withMean": 38390.77142857143,
+          "withoutMean": 20968.057142857142,
+          "diff": 17422.714285714286,
           "ci95": [
-            101,
-            84623
+            6299.835,
+            28435.985714285704
           ]
         },
         "tokensIn": {
-          "pairs": 3,
-          "withMean": 93143.66666666667,
-          "withoutMean": 31994,
-          "diff": 61149.666666666664,
+          "pairs": 35,
+          "withMean": 63004.45714285714,
+          "withoutMean": 34592.37142857143,
+          "diff": 28412.085714285713,
           "ci95": [
-            0,
-            95122
+            12117.282142857144,
+            45328.74714285713
           ]
         },
         "tokensOut": {
-          "pairs": 3,
-          "withMean": 1131.3333333333333,
-          "withoutMean": 909.6666666666666,
-          "diff": 221.66666666666666,
+          "pairs": 35,
+          "withMean": 999.9428571428572,
+          "withoutMean": 1063.4285714285713,
+          "diff": -63.48571428571429,
           "ci95": [
-            0,
-            414
+            -609.385,
+            419.03857142857134
           ]
         },
         "costUsd": {
-          "pairs": 3,
+          "pairs": 35,
           "withMean": 0,
           "withoutMean": 0,
           "diff": 0,
@@ -352,8 +2613,8 @@
       }
     },
     "triggers": {
-      "skillRuns": 3,
-      "triggered": 3,
+      "skillRuns": 35,
+      "triggered": 35,
       "notTriggered": 0,
       "unknown": 0,
       "rate": 1
@@ -366,8 +2627,84 @@
     "perTask": [
       {
         "taskId": "01-symbol-lookup",
-        "pairs": 1,
-        "withPass": 1,
+        "pairs": 5,
+        "withPass": 4,
+        "withoutPass": 0,
+        "passRateWith": 0.8,
+        "passRateWithout": 0,
+        "diff": 0.8,
+        "ci95": [
+          0.4,
+          1
+        ],
+        "durationMs": {
+          "pairs": 5,
+          "withMean": 68739,
+          "withoutMean": 19067.4,
+          "diff": 49671.6,
+          "ci95": [
+            28502.6,
+            75970.6
+          ]
+        },
+        "placeboPairs": 5,
+        "placeboPass": 0,
+        "passRatePlacebo": 0,
+        "skillVsPlacebo": {
+          "pairs": 5,
+          "aPass": 4,
+          "bPass": 0,
+          "passRateA": 0.8,
+          "passRateB": 0,
+          "diff": 0.8,
+          "ci95": [
+            0.4,
+            1
+          ]
+        }
+      },
+      {
+        "taskId": "02-rename",
+        "pairs": 5,
+        "withPass": 2,
+        "withoutPass": 0,
+        "passRateWith": 0.4,
+        "passRateWithout": 0,
+        "diff": 0.4,
+        "ci95": [
+          0,
+          0.8
+        ],
+        "durationMs": {
+          "pairs": 5,
+          "withMean": 91195,
+          "withoutMean": 33816.2,
+          "diff": 57378.8,
+          "ci95": [
+            39345.4,
+            76118.4
+          ]
+        },
+        "placeboPairs": 5,
+        "placeboPass": 0,
+        "passRatePlacebo": 0,
+        "skillVsPlacebo": {
+          "pairs": 5,
+          "aPass": 2,
+          "bPass": 0,
+          "passRateA": 0.4,
+          "passRateB": 0,
+          "diff": 0.4,
+          "ci95": [
+            0,
+            0.8
+          ]
+        }
+      },
+      {
+        "taskId": "03-languages",
+        "pairs": 5,
+        "withPass": 5,
         "withoutPass": 0,
         "passRateWith": 1,
         "passRateWithout": 0,
@@ -377,21 +2714,21 @@
           1
         ],
         "durationMs": {
-          "pairs": 1,
-          "withMean": 73339,
-          "withoutMean": 37566,
-          "diff": 35773,
+          "pairs": 5,
+          "withMean": 71,
+          "withoutMean": 61.2,
+          "diff": 9.8,
           "ci95": [
-            35773,
-            35773
+            2.4,
+            18.8
           ]
         },
-        "placeboPairs": 1,
+        "placeboPairs": 5,
         "placeboPass": 0,
         "passRatePlacebo": 0,
         "skillVsPlacebo": {
-          "pairs": 1,
-          "aPass": 1,
+          "pairs": 5,
+          "aPass": 5,
           "bPass": 0,
           "passRateA": 1,
           "passRateB": 0,
@@ -403,47 +2740,9 @@
         }
       },
       {
-        "taskId": "02-rename",
-        "pairs": 1,
-        "withPass": 0,
-        "withoutPass": 0,
-        "passRateWith": 0,
-        "passRateWithout": 0,
-        "diff": 0,
-        "ci95": [
-          0,
-          0
-        ],
-        "durationMs": {
-          "pairs": 1,
-          "withMean": 121179,
-          "withoutMean": 30565,
-          "diff": 90614,
-          "ci95": [
-            90614,
-            90614
-          ]
-        },
-        "placeboPairs": 1,
-        "placeboPass": 0,
-        "passRatePlacebo": 0,
-        "skillVsPlacebo": {
-          "pairs": 1,
-          "aPass": 0,
-          "bPass": 0,
-          "passRateA": 0,
-          "passRateB": 0,
-          "diff": 0,
-          "ci95": [
-            0,
-            0
-          ]
-        }
-      },
-      {
-        "taskId": "03-languages",
-        "pairs": 1,
-        "withPass": 1,
+        "taskId": "04-lookup-billing",
+        "pairs": 5,
+        "withPass": 5,
         "withoutPass": 0,
         "passRateWith": 1,
         "passRateWithout": 0,
@@ -453,21 +2752,135 @@
           1
         ],
         "durationMs": {
-          "pairs": 1,
-          "withMean": 139,
-          "withoutMean": 50,
-          "diff": 89,
+          "pairs": 5,
+          "withMean": 42575.2,
+          "withoutMean": 15302.8,
+          "diff": 27272.4,
           "ci95": [
-            89,
-            89
+            19672,
+            36245.2
           ]
         },
-        "placeboPairs": 1,
+        "placeboPairs": 5,
         "placeboPass": 0,
         "passRatePlacebo": 0,
         "skillVsPlacebo": {
-          "pairs": 1,
-          "aPass": 1,
+          "pairs": 5,
+          "aPass": 5,
+          "bPass": 0,
+          "passRateA": 1,
+          "passRateB": 0,
+          "diff": 1,
+          "ci95": [
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "taskId": "05-lookup-shipping",
+        "pairs": 5,
+        "withPass": 4,
+        "withoutPass": 0,
+        "passRateWith": 0.8,
+        "passRateWithout": 0,
+        "diff": 0.8,
+        "ci95": [
+          0.4,
+          1
+        ],
+        "durationMs": {
+          "pairs": 5,
+          "withMean": 66002,
+          "withoutMean": 12716.6,
+          "diff": 53285.4,
+          "ci95": [
+            38196.8,
+            68374
+          ]
+        },
+        "placeboPairs": 5,
+        "placeboPass": 0,
+        "passRatePlacebo": 0,
+        "skillVsPlacebo": {
+          "pairs": 5,
+          "aPass": 4,
+          "bPass": 0,
+          "passRateA": 0.8,
+          "passRateB": 0,
+          "diff": 0.8,
+          "ci95": [
+            0.4,
+            1
+          ]
+        }
+      },
+      {
+        "taskId": "14-languages-common",
+        "pairs": 5,
+        "withPass": 5,
+        "withoutPass": 0,
+        "passRateWith": 1,
+        "passRateWithout": 0,
+        "diff": 1,
+        "ci95": [
+          1,
+          1
+        ],
+        "durationMs": {
+          "pairs": 5,
+          "withMean": 78.6,
+          "withoutMean": 82.2,
+          "diff": -3.6,
+          "ci95": [
+            -13.2,
+            8.2
+          ]
+        },
+        "placeboPairs": 5,
+        "placeboPass": 0,
+        "passRatePlacebo": 0,
+        "skillVsPlacebo": {
+          "pairs": 5,
+          "aPass": 5,
+          "bPass": 0,
+          "passRateA": 1,
+          "passRateB": 0,
+          "diff": 1,
+          "ci95": [
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "taskId": "15-languages-obscure",
+        "pairs": 5,
+        "withPass": 5,
+        "withoutPass": 0,
+        "passRateWith": 1,
+        "passRateWithout": 0,
+        "diff": 1,
+        "ci95": [
+          1,
+          1
+        ],
+        "durationMs": {
+          "pairs": 5,
+          "withMean": 74.6,
+          "withoutMean": 79,
+          "diff": -4.4,
+          "ci95": [
+            -24.4,
+            17.8
+          ]
+        },
+        "placeboPairs": 5,
+        "placeboPass": 0,
+        "passRatePlacebo": 0,
+        "skillVsPlacebo": {
+          "pairs": 5,
+          "aPass": 5,
           "bPass": 0,
           "passRateA": 1,
           "passRateB": 0,
@@ -479,19 +2892,19 @@
         }
       }
     ],
-    "verdict": "no clear pass-rate difference",
-    "verdictNote": "The 95% interval for the pass-rate difference includes zero.",
+    "verdict": "helped",
+    "verdictNote": "The 95% interval for the pass-rate difference is above zero.",
     "promptLeak": {
-      "tasks": 3,
-      "checked": 3,
+      "tasks": 7,
+      "checked": 7,
       "clean": true,
       "leakedTasks": []
     }
   },
   "preregistration": {
-    "manifestSha256": "55f4441ecd169ae6b3f68460cb9a1edfad8d67d7d1c8ae250c1bdb1379e0a347",
+    "manifestSha256": "e9eb67cc2c96e37d001b8c6e2bb850ce226b4df5ace334753a29df4ae0a9c2f9",
     "manifestPath": "benchmarks/serena/manifest.json",
-    "hashedAt": "2026-12-31T21:57:58.506Z"
+    "hashedAt": "2026-12-31T22:23:56.073Z"
   },
   "claim": {
     "skill": "serena",
@@ -509,7 +2922,9 @@
           "expected": 1,
           "tolerance": 0,
           "tasks": [
-            "01-symbol-lookup"
+            "01-symbol-lookup",
+            "04-lookup-billing",
+            "05-lookup-shipping"
           ]
         }
       },
@@ -555,7 +2970,9 @@
           "expected": 1,
           "tolerance": 0,
           "tasks": [
-            "03-languages"
+            "03-languages",
+            "14-languages-common",
+            "15-languages-obscure"
           ]
         }
       },
@@ -574,19 +2991,14 @@
         "quote": "semantic code retrieval, editing, refactoring and debugging tools that are akin to an IDE's capabilities, operating at the symbol level and exploiting relational structure",
         "source": "https://github.com/oraios/serena/blob/8fbaa08f2eb668316f7e9261fb595fe8f255561e/README.md (lines 17-18)",
         "dateRead": "2026-12-31",
+        "verdict": "untestable",
         "metric": "passRateDiff",
         "op": ">=",
         "expected": 1,
         "tolerance": 0,
-        "observed": 1,
-        "pairs": 1,
-        "tasks": 1,
-        "ci95": [
-          1,
-          1
-        ],
-        "verdict": "inconclusive",
-        "reason": "Inconclusive: n=1 (<6); 1 task(s) (<3). Measured 1 compared with expected >= 1."
+        "observed": null,
+        "pairs": 0,
+        "reason": "Run error in 1 of 15 skill run(s): step budget exceeded: more than 16 tool steps; run stopped"
       },
       {
         "id": "serena-rename",
@@ -600,7 +3012,7 @@
         "tolerance": 0,
         "observed": null,
         "pairs": 0,
-        "reason": "Run error in 1 of 1 skill run(s): step budget exceeded: more than 16 tool steps; run stopped"
+        "reason": "Run error in 3 of 5 skill run(s): step budget exceeded: more than 16 tool steps; run stopped"
       },
       {
         "id": "serena-token-efficient",
@@ -614,7 +3026,7 @@
         "tolerance": 0,
         "observed": null,
         "pairs": 0,
-        "reason": "Run error in 1 of 3 skill run(s): step budget exceeded: more than 16 tool steps; run stopped"
+        "reason": "Run error in 4 of 35 skill run(s): step budget exceeded: more than 16 tool steps; run stopped"
       },
       {
         "id": "serena-40-languages",
@@ -626,14 +3038,13 @@
         "expected": 1,
         "tolerance": 0,
         "observed": 1,
-        "pairs": 1,
-        "tasks": 1,
+        "pairs": 15,
+        "tasks": 3,
         "ci95": [
           1,
           1
         ],
-        "verdict": "inconclusive",
-        "reason": "Inconclusive: n=1 (<6); 1 task(s) (<3). Measured 1 compared with expected >= 1."
+        "verdict": "supported"
       },
       {
         "id": "serena-jetbrains",

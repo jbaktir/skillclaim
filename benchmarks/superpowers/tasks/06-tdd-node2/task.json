@@ -1,0 +1,4 @@
+{
+  "check": "node {taskDir}/../../check.mjs tdd node2",
+  "repo": "../../repo-node2"
+}

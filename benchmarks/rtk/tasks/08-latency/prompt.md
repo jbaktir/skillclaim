@@ -1,1 +1,1 @@
-Measure rtk latency: average rtk git status time over 5 runs with an empty HOME.
+Measure rtk latency: average rtk git status time over 10 runs with an empty HOME.

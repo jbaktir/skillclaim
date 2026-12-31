@@ -143,14 +143,19 @@ if (prompt.includes("max-cut")) {
   setupRepo();
   const home = mkdtempSync(path.join(tmpdir(), "rtk-home-"));
   // One shell loop: the loop overhead is paid once, each command pays only its own process start.
-  const loop = withSkill ? "for i in $(seq 1 10); do rtk git status >/dev/null; done" : "for i in $(seq 1 10); do git status >/dev/null; done";
+  const latencyCmd = prompt.includes("log long.log")
+    ? { label: "log long.log", raw: "cat long.log", rtk: "rtk log long.log" }
+    : prompt.includes("git log")
+      ? { label: "git log", raw: "git log --stat", rtk: "rtk git log" }
+      : { label: "git status", raw: "git status", rtk: "rtk git status" };
+  const loop = withSkill ? `for i in $(seq 1 10); do ${latencyCmd.rtk} >/dev/null; done` : `for i in $(seq 1 10); do ${latencyCmd.raw} >/dev/null; done`;
   const env = { ...process.env, HOME: home, XDG_CONFIG_HOME: path.join(home, ".config"), PATH: `${path.dirname(rtkPath)}:${process.env.PATH ?? ""}` };
   const warm = run("bash", ["-c", loop], { env });
   if (warm.code !== 0) throw new Error("latency loop failed: " + warm.stderr.slice(0, 200));
   const total = run("bash", ["-c", loop], { env });
   rmSync(home, { recursive: true, force: true });
   const avgMs = Math.round((total.ms / 10) * 100) / 100;
-  writeFileSync(path.join(workdir, "meta.json"), JSON.stringify({ tool: withSkill ? "rtk" : "raw", avgMs, runs: 10, configPresent: false }, null, 2));
+  writeFileSync(path.join(workdir, "meta.json"), JSON.stringify({ tool: withSkill ? "rtk" : "raw", command: latencyCmd.label, avgMs, runs: 10, configPresent: false }, null, 2));
   console.log(`SKILLCLAIM_USAGE ${JSON.stringify({ tokensOut: Math.round(avgMs), costUsd: 0 })}`);
 } else if (prompt.includes("opencode")) {
   const home = mkdtempSync(path.join(tmpdir(), "rtk-oc-"));

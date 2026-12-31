@@ -1,0 +1,8 @@
+{
+  "check": "node {taskDir}/../../check.mjs lookup src/billing.py 7",
+  "leakTerms": [
+    "src/billing.py",
+    "line 7"
+  ],
+  "repo": "../../repo-orders"
+}

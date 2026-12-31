@@ -1,6 +1,8 @@
 export interface Task {
   id: string;
   dir: string;
+  /** Per-task repo copy (task.json "repo"), or undefined to use the benchmark repo. */
+  repoDir?: string;
   prompt: string;
   /** Answer terms that must not appear in the prompt (leak check). */
   leakTerms?: string[];
@@ -64,8 +66,10 @@ export interface RunResult {
   skillTriggered?: boolean | null;
   /** Did the tool/plugin load in this run? Used for DCP, where trigger only means loaded. */
   loaded?: boolean | null;
-  /** Token (word) count of the instruction text installed for this run's arm. */
+  /** Token count (cl100k) of the instruction text installed for this run's arm. */
   promptTokens?: number;
+  /** Both skill and placebo instruction token counts recorded on every edition 2 run. */
+  promptTokensByArm?: { skill: number; placebo: number; none: number };
 }
 
 export interface TriggerSummary {

@@ -90,8 +90,17 @@ export function verifyResults(input: unknown): string[] {
     if (run.loaded !== undefined && run.loaded !== null && typeof run.loaded !== "boolean") {
       problems.push(`run ${run.taskId}#${run.run} loaded is not a boolean or null`);
     }
-    if (r.edition === 2 && typeof run.promptTokens !== "number") {
-      problems.push(`run ${run.taskId}#${run.run} promptTokens is missing (edition 2)`);
+    if (r.edition === 2) {
+      if (typeof run.promptTokens !== "number") {
+        problems.push(`run ${run.taskId}#${run.run} promptTokens is missing (edition 2)`);
+      }
+      const by = run.promptTokensByArm;
+      if (!by || typeof by.skill !== "number" || typeof by.placebo !== "number" || typeof by.none !== "number") {
+        problems.push(`run ${run.taskId}#${run.run} promptTokensByArm is missing (edition 2)`);
+      } else if (by.skill > 0) {
+        const pct = (Math.abs(by.placebo - by.skill) / by.skill) * 100;
+        if (pct > 2) problems.push(`run ${run.taskId}#${run.run} placebo tokens ${by.placebo} differ from skill tokens ${by.skill} by ${pct.toFixed(2)}% (max 2%)`);
+      }
     }
   }
   for (const task of r.tasks) {

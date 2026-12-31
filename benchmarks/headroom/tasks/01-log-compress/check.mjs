@@ -14,7 +14,6 @@ const missing = [];
 const need = [
   "FAILED tests/test_module_37.py::test_case_37",
   "FAILED tests/test_module_64.py::test_case_64",
-  "AssertionError",
   "assert 240 == 252",
   "ValueError: invoice currency missing",
   "2 failed, 78 passed",

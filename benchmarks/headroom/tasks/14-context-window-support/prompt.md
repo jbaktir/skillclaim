@@ -1,0 +1,1 @@
+The conversation transcript in fixtures/transcript-support.jsonl is too long for the next request. Trim it to a 1200-token budget, keep the system message and the last 5 turns, and drop the oldest tool outputs first. Write the trimmed transcript to out.txt.

@@ -24,12 +24,12 @@
     "The agent is a fixed local script, not a model. Without the skill it copies the tool output; with the skill it runs the skill's helper script for that content type. This tests the helper scripts, not whether a model chooses to use them.",
     "Tokens are whitespace-split words, a neutral proxy. The skill estimates tokens as chars/4; that estimator is not used here.",
     "The fixtures are synthetic (120 grep lines, 200 JSON rows, an 80-test pytest log, a 9-function Python file, a 61-message transcript). They are not the upstream Headroom benchmark datasets.",
-    "5 tasks x 5 runs per arm, plus a length-matched placebo arm (neutral SKILL.md with the same instruction word count as the skill, no skill content or scripts)."
+    "15 tasks x 5 runs per arm, plus a token-matched placebo arm (neutral SKILL.md with the same cl100k instruction token count as the skill, within 2%, no skill content or scripts)."
   ],
   "claims": [
     {
       "id": "headroom-fewer-tokens",
-      "quote": "60–95% fewer tokens · no proxy required · drop-in agent rules · helper scripts · reversible",
+      "quote": "60\u201395% fewer tokens \u00b7 no proxy required \u00b7 drop-in agent rules \u00b7 helper scripts \u00b7 reversible",
       "source": "https://github.com/roman-ryzenadvanced/headroom-skill/blob/118466d7737ebc42806c331e44bd251b5222d59b/README.md (header)",
       "dateRead": "2026-12-31",
       "testable": true,
@@ -53,9 +53,11 @@
         "expected": 1,
         "tolerance": 0,
         "tasks": [
-          "03-json-compress"
+          "03-json-compress",
+          "10-json-compress-products",
+          "11-json-compress-orders"
         ],
-        "description": "Given 200 JSON rows, the check passes when out.txt is valid JSON with at most 60 rows, all 4 error rows kept, and at least 60% fewer words. The fixture is 200 rows, not 1000, so the row cap is the claim's ~50 plus slack."
+        "description": "Given 200 JSON rows, the check passes when out.txt is valid JSON with at most 60 rows, all 4 error rows kept, and at least 60% fewer words. The fixture is 200 rows, not 1000, so the row cap is the claim's ~50 plus slack. (3 independent fixtures with different errors and row counts)."
       }
     },
     {
@@ -70,9 +72,11 @@
         "expected": 1,
         "tolerance": 0,
         "tasks": [
-          "01-log-compress"
+          "01-log-compress",
+          "06-log-compress-node",
+          "07-log-compress-build"
         ],
-        "description": "Check passes when out.txt keeps both failing test names, the AssertionError and ValueError traceback lines, the summary line, has no PASSED lines, and is at least 40% smaller in words."
+        "description": "Check passes when out.txt keeps both failing test names, the AssertionError and ValueError traceback lines, the summary line, has no PASSED lines, and is at least 40% smaller in words. (3 independent tasks with different fixtures, errors or languages)."
       }
     },
     {
@@ -87,9 +91,11 @@
         "expected": 1,
         "tolerance": 0,
         "tasks": [
-          "02-search-compress"
+          "02-search-compress",
+          "08-search-compress-orders",
+          "09-search-compress-cache"
         ],
-        "description": "Check passes when out.txt keeps all 8 lines relevant to the query, has at most 60 lines, and is at least 50% smaller in words."
+        "description": "Check passes when out.txt keeps all 8 lines relevant to the query, has at most 60 lines, and is at least 50% smaller in words. (3 independent tasks with different fixtures, errors or languages)."
       }
     },
     {
@@ -104,9 +110,11 @@
         "expected": 1,
         "tolerance": 0,
         "tasks": [
-          "04-code-compress"
+          "04-code-compress",
+          "12-code-compress-go",
+          "13-code-compress-rust"
         ],
-        "description": "Check passes when out.txt keeps the 4 imports and all 9 function signatures, drops function body statements, and is at least 40% smaller in words."
+        "description": "Check passes when out.txt keeps the 4 imports and all 9 function signatures, drops function body statements, and is at least 40% smaller in words. (3 independent tasks with different fixtures, errors or languages)."
       }
     },
     {
@@ -121,14 +129,16 @@
         "expected": 1,
         "tolerance": 0,
         "tasks": [
-          "05-context-window"
+          "05-context-window",
+          "14-context-window-support",
+          "15-context-window-debug"
         ],
-        "description": "Given a 61-message JSONL transcript (10 turns), the check passes when out.txt is valid JSONL that keeps the system message and the latest turn, drops the oldest tool output, and is at least 50% smaller in words."
+        "description": "Given a 61-message JSONL transcript (10 turns), the check passes when out.txt is valid JSONL that keeps the system message and the latest turn, drops the oldest tool output, and is at least 50% smaller in words. (3 independent tasks with different fixtures, errors or languages)."
       }
     },
     {
       "id": "headroom-verbosity-output",
-      "quote": "Model output (verbosity L2) | baseline | −25–30% | ~28%",
+      "quote": "Model output (verbosity L2) | baseline | \u221225\u201330% | ~28%",
       "source": "https://github.com/roman-ryzenadvanced/headroom-skill/blob/118466d7737ebc42806c331e44bd251b5222d59b/README.md (What you get table)",
       "dateRead": "2026-12-31",
       "testable": false,
