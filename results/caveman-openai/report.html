@@ -43,27 +43,30 @@
 <body>
 <main>
   <h1>skillclaim report</h1>
-  <p class="sub">Skill <strong>caveman</strong> &middot; agent <code>openai</code> &middot; 1 run(s) per arm per task &middot; seed 42 &middot; 2026-12-31T19:13:45.081Z<br>repo <code>/home/joe/PROJECTS/skillclaim/benchmarks/caveman/repo</code></p>
+  <p class="sub">Skill <strong>caveman</strong> &middot; agent <code>openai</code> &middot; 1 run(s) per arm per task &middot; seed 42 &middot; 2026-12-31T19:46:06.736Z<br>repo <code>/home/joe/PROJECTS/skillclaim/benchmarks/caveman/repo</code></p>
 
   <div class="cards">
     <div class="card"><div class="k">Verdict (pass rate)</div><div class="v neutral">no clear pass-rate difference</div><div class="s">The 95% interval for the pass-rate difference includes zero.</div></div>
-    <div class="card"><div class="k">Pass rate with skill</div><div class="v">0.0%</div><div class="s">0 of 2 paired runs</div></div>
-    <div class="card"><div class="k">Pass rate without skill</div><div class="v">0.0%</div><div class="s">0 of 2 paired runs</div></div>
-    <div class="card"><div class="k">Difference</div><div class="v ">0.0%</div><div class="s">95% CI [-65.8%, 65.8%]</div></div>
+    <div class="card"><div class="k">Pass rate with skill</div><div class="v">50.0%</div><div class="s">1 of 2 paired runs</div></div>
+    <div class="card"><div class="k">Pass rate without skill</div><div class="v">50.0%</div><div class="s">1 of 2 paired runs</div></div>
+    <div class="card"><div class="k">Difference</div><div class="v ">0.0%</div><div class="s">95% CI [0.0%, 0.0%]</div></div>
+    <div class="card"><div class="k">Placebo pass rate</div><div class="v">50.0%</div><div class="s">1 of 2 pairs with an empty skill folder</div></div>
+    <div class="card"><div class="k">Skill vs placebo</div><div class="v ">0.0%</div><div class="s">95% CI [0.0%, 0.0%]</div></div>
   </div>
 
   <h2>Pass rate</h2>
   <div class="panel">
-    <div class="bar-row"><span class="bar-label">without</span><div class="bar-track"><div class="bar-fill" style="width:0.0%"></div></div><span class="bar-value">0.0%</span></div>
-    <div class="bar-row"><span class="bar-label">with skill</span><div class="bar-track"><div class="bar-fill" style="width:0.0%"></div></div><span class="bar-value">0.0%</span></div>
+    <div class="bar-row"><span class="bar-label">without</span><div class="bar-track"><div class="bar-fill" style="width:100.0%"></div></div><span class="bar-value">50.0%</span></div>
+    <div class="bar-row"><span class="bar-label">placebo</span><div class="bar-track"><div class="bar-fill" style="width:100.0%"></div></div><span class="bar-value">50.0%</span></div>
+    <div class="bar-row"><span class="bar-label">with skill</span><div class="bar-track"><div class="bar-fill" style="width:100.0%"></div></div><span class="bar-value">50.0%</span></div>
   </div>
 
   <h2>Per task</h2>
   <table>
-    <thead><tr><th>Task</th><th>Pairs</th><th>Pass without</th><th>Pass with</th><th>Diff</th><th>95% CI</th></tr></thead>
+    <thead><tr><th>Task</th><th>Pairs</th><th>Pass none</th><th>Pass placebo</th><th>Pass skill</th><th>Skill vs none</th><th>Skill vs placebo</th><th>95% CI</th></tr></thead>
     <tbody>
-<tr><td>01-explain-failure</td><td>1</td><td>0/1</td><td>0/1</td><td class="">0.0%</td><td>[-79.3%, 79.3%]</td></tr>
-<tr><td>02-fix-sql</td><td>1</td><td>0/1</td><td>0/1</td><td class="">0.0%</td><td>[-79.3%, 79.3%]</td></tr>
+<tr><td>01-explain-failure</td><td>1</td><td>0/1</td><td>0/1</td><td>0/1</td><td class="">0.0%</td><td>0.0% [-79.3%, 79.3%]</td><td>[-79.3%, 79.3%]</td></tr>
+<tr><td>02-fix-sql</td><td>1</td><td>1/1</td><td>1/1</td><td>1/1</td><td class="">0.0%</td><td>0.0% [-79.3%, 79.3%]</td><td>[-79.3%, 79.3%]</td></tr>
     </tbody>
   </table>
 
@@ -71,36 +74,38 @@
   <table>
     <thead><tr><th>Metric (per run)</th><th>Without skill</th><th>With skill</th><th>Diff</th><th>95% CI (bootstrap)</th></tr></thead>
     <tbody>
-<tr><td>Wall time (ms)</td><td>1 ms</td><td>12 ms</td><td>+10.5</td><td>[0 ms, 21 ms]</td></tr>
-<tr><td>Tokens in</td><td colspan="4" class="muted">not reported by this agent</td></tr>
-<tr><td>Tokens out</td><td colspan="4" class="muted">not reported by this agent</td></tr>
-<tr><td>Cost (USD)</td><td colspan="4" class="muted">not reported by this agent</td></tr>
+<tr><td>Wall time (ms)</td><td>1.51 s</td><td>751 ms</td><td>-758.0</td><td>[-1383 ms, -133 ms]</td></tr>
+<tr><td>Tokens in</td><td>125</td><td>1381</td><td>+1256.0</td><td>[1256, 1256]</td></tr>
+<tr><td>Tokens out</td><td>420</td><td>164</td><td>-256.5</td><td>[-433, -80]</td></tr>
+<tr><td>Cost (USD)</td><td>0.0000</td><td>0.0000</td><td>0.0000</td><td>[0.0000, 0.0000]</td></tr>
     </tbody>
   </table>
 
   <h2>What was measured</h2>
   <div class="panel">
-    <p>Each task ran once with the skill installed at <code>.claude/skills/caveman/</code> and once without it. The order of each pair was shuffled with seed 42. Each run used a fresh copy of the repository and was scored by the task's own check command (exit code 0 = pass). No LLM judge was used.</p>
+    <p>Each task ran with the skill installed at <code>.claude/skills/caveman/</code>, without a skill folder (none), and with an empty skill folder and the same prompt (placebo), in an order shuffled with seed 42. Each run used a fresh copy of the repository and was scored by the task's own check command (exit code 0 = pass). No LLM judge was used. The placebo arm shows how much lift comes from task noise, prompt framing and ordering alone.</p>
     <p class="muted">The 95% interval for the pass-rate difference uses Newcombe's paired hybrid score method. Intervals for time, tokens and cost use a paired bootstrap (2000 samples). Small sample sizes (few tasks or few runs) give wide intervals. Treat the result as a signal, not proof.</p>
   </div>
 
   <h2>Environment</h2>
   <div class="panel">
-    <p>Date <code>2026-12-31T19:13:45.081Z</code> &middot; node <code>v22.23.2</code> &middot; linux 7.0.0-56-generic x64 &middot; machine <code>ubuntu</code></p>
+    <p>Date <code>2026-12-31T19:46:06.736Z</code> &middot; node <code>v22.23.2</code> &middot; linux 7.0.0-56-generic x64 &middot; machine <code>ubuntu</code></p>
     <p>Agent <code>openai</code> (openai-compat/1 (single-turn, temperature 0)) &middot; model <code>qwen4</code> &middot; temperature 0 &middot; seed 42 &middot; 1 run(s)/arm</p>
     <p>Skill <code>caveman</code> &middot; SKILL.md sha256 <code>415d43518f2b1a9498c15a445d4657117b129ee5e81b19454ce348439cc6672b</code> &middot; source commit <code>95227c7c981aa64e97c2398cb3d704e2612fe4b7</code> &middot; license Apache-2.0</p>
   </div>
 
-  <h2>All runs (4)</h2>
+  <h2>All runs (6)</h2>
   <details>
     <summary>Show run details</summary>
     <table>
       <thead><tr><th>Task</th><th>Run</th><th>Arm</th><th>Result</th><th>Time</th><th>Tok in</th><th>Tok out</th><th>Cost</th><th>Note</th></tr></thead>
       <tbody>
-<tr><td>01-explain-failure</td><td>1</td><td>with</td><td><span class="pill fail">FAIL</span></td><td>22 ms</td><td>-</td><td>-</td><td>-</td><td class="err">fetch failed</td></tr>
-<tr><td>01-explain-failure</td><td>1</td><td>without</td><td><span class="pill fail">FAIL</span></td><td>1 ms</td><td>-</td><td>-</td><td>-</td><td class="err">fetch failed</td></tr>
-<tr><td>02-fix-sql</td><td>1</td><td>without</td><td><span class="pill fail">FAIL</span></td><td>1 ms</td><td>-</td><td>-</td><td>-</td><td class="err">fetch failed</td></tr>
-<tr><td>02-fix-sql</td><td>1</td><td>with</td><td><span class="pill fail">FAIL</span></td><td>1 ms</td><td>-</td><td>-</td><td>-</td><td class="err">fetch failed</td></tr>
+<tr><td>01-explain-failure</td><td>1</td><td>none</td><td><span class="pill fail">FAIL</span></td><td>2.33 s</td><td>133</td><td>636</td><td>$0.0000</td><td class="err">check exited with code 1: check failed: payload changed or missing: ERROR 42P01: relation &quot;order_items_archive&quot; does not exist</td></tr>
+<tr><td>01-explain-failure</td><td>1</td><td>skill</td><td><span class="pill fail">FAIL</span></td><td>946 ms</td><td>1389</td><td>203</td><td>$0.0000</td><td class="err">check exited with code 1: check failed: payload changed or missing: ERROR 42P01: relation &quot;order_items_archive&quot; does not exist</td></tr>
+<tr><td>01-explain-failure</td><td>1</td><td>placebo</td><td><span class="pill fail">FAIL</span></td><td>1.87 s</td><td>176</td><td>565</td><td>$0.0000</td><td class="err">check exited with code 1: check failed: payload changed or missing: ERROR 42P01: relation &quot;order_items_archive&quot; does not exist</td></tr>
+<tr><td>02-fix-sql</td><td>1</td><td>skill</td><td><span class="pill pass">PASS</span></td><td>556 ms</td><td>1373</td><td>124</td><td>$0.0000</td><td class="err"></td></tr>
+<tr><td>02-fix-sql</td><td>1</td><td>placebo</td><td><span class="pill pass">PASS</span></td><td>702 ms</td><td>160</td><td>237</td><td>$0.0000</td><td class="err"></td></tr>
+<tr><td>02-fix-sql</td><td>1</td><td>none</td><td><span class="pill pass">PASS</span></td><td>689 ms</td><td>117</td><td>204</td><td>$0.0000</td><td class="err"></td></tr>
       </tbody>
     </table>
   </details>

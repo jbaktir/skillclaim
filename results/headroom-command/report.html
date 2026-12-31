@@ -43,29 +43,33 @@
 <body>
 <main>
   <h1>skillclaim report</h1>
-  <p class="sub">Skill <strong>headroom</strong> &middot; agent <code>command</code> &middot; 3 run(s) per arm per task &middot; seed 42 &middot; 2026-12-31T19:13:47.341Z<br>repo <code>/home/joe/PROJECTS/skillclaim/benchmarks/headroom/repo</code></p>
+  <p class="sub">Skill <strong>headroom</strong> &middot; agent <code>command</code> &middot; 5 run(s) per arm per task &middot; seed 42 &middot; 2026-12-31T19:46:52.608Z<br>repo <code>/home/joe/PROJECTS/skillclaim/benchmarks/headroom/repo</code></p>
 
   <div class="cards">
     <div class="card"><div class="k">Verdict (pass rate)</div><div class="v good">helped</div><div class="s">The 95% interval for the pass-rate difference is above zero.</div></div>
-    <div class="card"><div class="k">Pass rate with skill</div><div class="v">75.0%</div><div class="s">9 of 12 paired runs</div></div>
-    <div class="card"><div class="k">Pass rate without skill</div><div class="v">0.0%</div><div class="s">0 of 12 paired runs</div></div>
-    <div class="card"><div class="k">Difference</div><div class="v good">+75.0%</div><div class="s">95% CI [37.8%, 91.1%]</div></div>
+    <div class="card"><div class="k">Pass rate with skill</div><div class="v">80.0%</div><div class="s">20 of 25 paired runs</div></div>
+    <div class="card"><div class="k">Pass rate without skill</div><div class="v">0.0%</div><div class="s">0 of 25 paired runs</div></div>
+    <div class="card"><div class="k">Difference</div><div class="v good">+80.0%</div><div class="s">95% CI [56.7%, 91.1%]</div></div>
+    <div class="card"><div class="k">Placebo pass rate</div><div class="v">0.0%</div><div class="s">0 of 25 pairs with an empty skill folder</div></div>
+    <div class="card"><div class="k">Skill vs placebo</div><div class="v good">+80.0%</div><div class="s">95% CI [56.7%, 91.1%]</div></div>
   </div>
 
   <h2>Pass rate</h2>
   <div class="panel">
     <div class="bar-row"><span class="bar-label">without</span><div class="bar-track"><div class="bar-fill" style="width:0.0%"></div></div><span class="bar-value">0.0%</span></div>
-    <div class="bar-row"><span class="bar-label">with skill</span><div class="bar-track"><div class="bar-fill" style="width:100.0%"></div></div><span class="bar-value">75.0%</span></div>
+    <div class="bar-row"><span class="bar-label">placebo</span><div class="bar-track"><div class="bar-fill" style="width:0.0%"></div></div><span class="bar-value">0.0%</span></div>
+    <div class="bar-row"><span class="bar-label">with skill</span><div class="bar-track"><div class="bar-fill" style="width:100.0%"></div></div><span class="bar-value">80.0%</span></div>
   </div>
 
   <h2>Per task</h2>
   <table>
-    <thead><tr><th>Task</th><th>Pairs</th><th>Pass without</th><th>Pass with</th><th>Diff</th><th>95% CI</th></tr></thead>
+    <thead><tr><th>Task</th><th>Pairs</th><th>Pass none</th><th>Pass placebo</th><th>Pass skill</th><th>Skill vs none</th><th>Skill vs placebo</th><th>95% CI</th></tr></thead>
     <tbody>
-<tr><td>01-log-compress</td><td>3</td><td>0/3</td><td>0/3</td><td class="">0.0%</td><td>[-56.1%, 56.1%]</td></tr>
-<tr><td>02-search-compress</td><td>3</td><td>0/3</td><td>3/3</td><td class="good">+100.0%</td><td>[20.6%, 100.0%]</td></tr>
-<tr><td>03-json-compress</td><td>3</td><td>0/3</td><td>3/3</td><td class="good">+100.0%</td><td>[20.6%, 100.0%]</td></tr>
-<tr><td>04-code-compress</td><td>3</td><td>0/3</td><td>3/3</td><td class="good">+100.0%</td><td>[20.6%, 100.0%]</td></tr>
+<tr><td>01-log-compress</td><td>5</td><td>0/5</td><td>0/5</td><td>0/5</td><td class="">0.0%</td><td>0.0% [-43.4%, 43.4%]</td><td>[-43.4%, 43.4%]</td></tr>
+<tr><td>02-search-compress</td><td>5</td><td>0/5</td><td>0/5</td><td>5/5</td><td class="good">+100.0%</td><td>+100.0% [38.6%, 100.0%]</td><td>[38.6%, 100.0%]</td></tr>
+<tr><td>03-json-compress</td><td>5</td><td>0/5</td><td>0/5</td><td>5/5</td><td class="good">+100.0%</td><td>+100.0% [38.6%, 100.0%]</td><td>[38.6%, 100.0%]</td></tr>
+<tr><td>04-code-compress</td><td>5</td><td>0/5</td><td>0/5</td><td>5/5</td><td class="good">+100.0%</td><td>+100.0% [38.6%, 100.0%]</td><td>[38.6%, 100.0%]</td></tr>
+<tr><td>05-context-window</td><td>5</td><td>0/5</td><td>0/5</td><td>5/5</td><td class="good">+100.0%</td><td>+100.0% [38.6%, 100.0%]</td><td>[38.6%, 100.0%]</td></tr>
     </tbody>
   </table>
 
@@ -73,56 +77,107 @@
   <table>
     <thead><tr><th>Metric (per run)</th><th>Without skill</th><th>With skill</th><th>Diff</th><th>95% CI (bootstrap)</th></tr></thead>
     <tbody>
-<tr><td>Wall time (ms)</td><td>32 ms</td><td>83 ms</td><td>+51.3</td><td>[46 ms, 57 ms]</td></tr>
+<tr><td>Wall time (ms)</td><td>69 ms</td><td>155 ms</td><td>+86.0</td><td>[75 ms, 97 ms]</td></tr>
 <tr><td>Tokens in</td><td>0</td><td>0</td><td>0.0</td><td>[0, 0]</td></tr>
-<tr><td>Tokens out</td><td>1672</td><td>358</td><td>-1313.8</td><td>[-2125, -508]</td></tr>
+<tr><td>Tokens out</td><td>2318</td><td>357</td><td>-1960.2</td><td>[-2675, -1281]</td></tr>
 <tr><td>Cost (USD)</td><td>0.0000</td><td>0.0000</td><td>0.0000</td><td>[0.0000, 0.0000]</td></tr>
     </tbody>
   </table>
 
   <h2>What was measured</h2>
   <div class="panel">
-    <p>Each task ran once with the skill installed at <code>.claude/skills/headroom/</code> and once without it. The order of each pair was shuffled with seed 42. Each run used a fresh copy of the repository and was scored by the task's own check command (exit code 0 = pass). No LLM judge was used.</p>
+    <p>Each task ran with the skill installed at <code>.claude/skills/headroom/</code>, without a skill folder (none), and with an empty skill folder and the same prompt (placebo), in an order shuffled with seed 42. Each run used a fresh copy of the repository and was scored by the task's own check command (exit code 0 = pass). No LLM judge was used. The placebo arm shows how much lift comes from task noise, prompt framing and ordering alone.</p>
     <p class="muted">The 95% interval for the pass-rate difference uses Newcombe's paired hybrid score method. Intervals for time, tokens and cost use a paired bootstrap (2000 samples). Small sample sizes (few tasks or few runs) give wide intervals. Treat the result as a signal, not proof.</p>
   </div>
 
   <h2>Environment</h2>
   <div class="panel">
-    <p>Date <code>2026-12-31T19:13:47.341Z</code> &middot; node <code>v22.23.2</code> &middot; linux 7.0.0-56-generic x64 &middot; machine <code>ubuntu</code></p>
-    <p>Agent <code>command</code> (command: node /home/joe/PROJECTS/skillclaim/benchmarks/headroom/agent.mjs) &middot; model <code>n/a</code> &middot; temperature n/a &middot; seed 42 &middot; 3 run(s)/arm</p>
+    <p>Date <code>2026-12-31T19:46:52.608Z</code> &middot; node <code>v22.23.2</code> &middot; linux 7.0.0-56-generic x64 &middot; machine <code>ubuntu</code></p>
+    <p>Agent <code>command</code> (command: node /home/joe/PROJECTS/skillclaim/benchmarks/headroom/agent.mjs) &middot; model <code>n/a</code> &middot; temperature n/a &middot; seed 42 &middot; 5 run(s)/arm</p>
     <p>Skill <code>headroom</code> &middot; SKILL.md sha256 <code>b202b09e29056967a04a3cd74bfd05218dcb867d84c8bd5db8946eb51b2cfdbc</code> &middot; source commit <code>118466d7737ebc42806c331e44bd251b5222d59b</code> &middot; license Apache-2.0</p>
   </div>
 
-  <h2>All runs (24)</h2>
+  <h2>All runs (75)</h2>
   <details>
     <summary>Show run details</summary>
     <table>
       <thead><tr><th>Task</th><th>Run</th><th>Arm</th><th>Result</th><th>Time</th><th>Tok in</th><th>Tok out</th><th>Cost</th><th>Note</th></tr></thead>
       <tbody>
-<tr><td>01-log-compress</td><td>1</td><td>with</td><td><span class="pill fail">FAIL</span></td><td>77 ms</td><td>0</td><td>615</td><td>$0.0000</td><td class="err">check exited with code 1: check failed: missing: AssertionError</td></tr>
-<tr><td>01-log-compress</td><td>1</td><td>without</td><td><span class="pill fail">FAIL</span></td><td>44 ms</td><td>0</td><td>1096</td><td>$0.0000</td><td class="err">check exited with code 1: check failed: 78 PASSED line(s) kept; only 0.0% fewer words (need 40%)</td></tr>
-<tr><td>01-log-compress</td><td>2</td><td>without</td><td><span class="pill fail">FAIL</span></td><td>29 ms</td><td>0</td><td>1096</td><td>$0.0000</td><td class="err">check exited with code 1: check failed: 78 PASSED line(s) kept; only 0.0% fewer words (need 40%)</td></tr>
-<tr><td>01-log-compress</td><td>2</td><td>with</td><td><span class="pill fail">FAIL</span></td><td>104 ms</td><td>0</td><td>615</td><td>$0.0000</td><td class="err">check exited with code 1: check failed: missing: AssertionError</td></tr>
-<tr><td>01-log-compress</td><td>3</td><td>with</td><td><span class="pill fail">FAIL</span></td><td>82 ms</td><td>0</td><td>615</td><td>$0.0000</td><td class="err">check exited with code 1: check failed: missing: AssertionError</td></tr>
-<tr><td>01-log-compress</td><td>3</td><td>without</td><td><span class="pill fail">FAIL</span></td><td>29 ms</td><td>0</td><td>1096</td><td>$0.0000</td><td class="err">check exited with code 1: check failed: 78 PASSED line(s) kept; only 0.0% fewer words (need 40%)</td></tr>
-<tr><td>02-search-compress</td><td>1</td><td>with</td><td><span class="pill pass">PASS</span></td><td>84 ms</td><td>0</td><td>310</td><td>$0.0000</td><td class="err"></td></tr>
-<tr><td>02-search-compress</td><td>1</td><td>without</td><td><span class="pill fail">FAIL</span></td><td>31 ms</td><td>0</td><td>844</td><td>$0.0000</td><td class="err">check exited with code 1: check failed: 120 lines kept (max 60); only 0.0% fewer words (need 50%)</td></tr>
-<tr><td>02-search-compress</td><td>2</td><td>without</td><td><span class="pill fail">FAIL</span></td><td>28 ms</td><td>0</td><td>844</td><td>$0.0000</td><td class="err">check exited with code 1: check failed: 120 lines kept (max 60); only 0.0% fewer words (need 50%)</td></tr>
-<tr><td>02-search-compress</td><td>2</td><td>with</td><td><span class="pill pass">PASS</span></td><td>79 ms</td><td>0</td><td>310</td><td>$0.0000</td><td class="err"></td></tr>
-<tr><td>02-search-compress</td><td>3</td><td>with</td><td><span class="pill pass">PASS</span></td><td>77 ms</td><td>0</td><td>310</td><td>$0.0000</td><td class="err"></td></tr>
-<tr><td>02-search-compress</td><td>3</td><td>without</td><td><span class="pill fail">FAIL</span></td><td>34 ms</td><td>0</td><td>844</td><td>$0.0000</td><td class="err">check exited with code 1: check failed: 120 lines kept (max 60); only 0.0% fewer words (need 50%)</td></tr>
-<tr><td>03-json-compress</td><td>1</td><td>without</td><td><span class="pill fail">FAIL</span></td><td>30 ms</td><td>0</td><td>4010</td><td>$0.0000</td><td class="err">check exited with code 1: check failed: 200 rows kept (max 60); only 0.0% fewer words (need 60%)</td></tr>
-<tr><td>03-json-compress</td><td>1</td><td>with</td><td><span class="pill pass">PASS</span></td><td>85 ms</td><td>0</td><td>270</td><td>$0.0000</td><td class="err"></td></tr>
-<tr><td>03-json-compress</td><td>2</td><td>with</td><td><span class="pill pass">PASS</span></td><td>83 ms</td><td>0</td><td>270</td><td>$0.0000</td><td class="err"></td></tr>
-<tr><td>03-json-compress</td><td>2</td><td>without</td><td><span class="pill fail">FAIL</span></td><td>32 ms</td><td>0</td><td>4010</td><td>$0.0000</td><td class="err">check exited with code 1: check failed: 200 rows kept (max 60); only 0.0% fewer words (need 60%)</td></tr>
-<tr><td>03-json-compress</td><td>3</td><td>with</td><td><span class="pill pass">PASS</span></td><td>85 ms</td><td>0</td><td>270</td><td>$0.0000</td><td class="err"></td></tr>
-<tr><td>03-json-compress</td><td>3</td><td>without</td><td><span class="pill fail">FAIL</span></td><td>33 ms</td><td>0</td><td>4010</td><td>$0.0000</td><td class="err">check exited with code 1: check failed: 200 rows kept (max 60); only 0.0% fewer words (need 60%)</td></tr>
-<tr><td>04-code-compress</td><td>1</td><td>without</td><td><span class="pill fail">FAIL</span></td><td>28 ms</td><td>0</td><td>736</td><td>$0.0000</td><td class="err">check exited with code 1: check failed: body line kept: total += amount * weight; body line kept: for row in rows:; body line kept: return float(round(total, 2)); only 0.0% fewer words (need 40%)</td></tr>
-<tr><td>04-code-compress</td><td>1</td><td>with</td><td><span class="pill pass">PASS</span></td><td>79 ms</td><td>0</td><td>236</td><td>$0.0000</td><td class="err"></td></tr>
-<tr><td>04-code-compress</td><td>2</td><td>without</td><td><span class="pill fail">FAIL</span></td><td>29 ms</td><td>0</td><td>736</td><td>$0.0000</td><td class="err">check exited with code 1: check failed: body line kept: total += amount * weight; body line kept: for row in rows:; body line kept: return float(round(total, 2)); only 0.0% fewer words (need 40%)</td></tr>
-<tr><td>04-code-compress</td><td>2</td><td>with</td><td><span class="pill pass">PASS</span></td><td>80 ms</td><td>0</td><td>236</td><td>$0.0000</td><td class="err"></td></tr>
-<tr><td>04-code-compress</td><td>3</td><td>with</td><td><span class="pill pass">PASS</span></td><td>78 ms</td><td>0</td><td>236</td><td>$0.0000</td><td class="err"></td></tr>
-<tr><td>04-code-compress</td><td>3</td><td>without</td><td><span class="pill fail">FAIL</span></td><td>31 ms</td><td>0</td><td>736</td><td>$0.0000</td><td class="err">check exited with code 1: check failed: body line kept: total += amount * weight; body line kept: for row in rows:; body line kept: return float(round(total, 2)); only 0.0% fewer words (need 40%)</td></tr>
+<tr><td>01-log-compress</td><td>1</td><td>none</td><td><span class="pill fail">FAIL</span></td><td>85 ms</td><td>0</td><td>1096</td><td>$0.0000</td><td class="err">check exited with code 1: check failed: 78 PASSED line(s) kept; only 0.0% fewer words (need 40%)</td></tr>
+<tr><td>01-log-compress</td><td>1</td><td>skill</td><td><span class="pill fail">FAIL</span></td><td>124 ms</td><td>0</td><td>615</td><td>$0.0000</td><td class="err">check exited with code 1: check failed: missing: AssertionError</td></tr>
+<tr><td>01-log-compress</td><td>1</td><td>placebo</td><td><span class="pill fail">FAIL</span></td><td>75 ms</td><td>0</td><td>1096</td><td>$0.0000</td><td class="err">check exited with code 1: check failed: 78 PASSED line(s) kept; only 0.0% fewer words (need 40%)</td></tr>
+<tr><td>01-log-compress</td><td>2</td><td>skill</td><td><span class="pill fail">FAIL</span></td><td>174 ms</td><td>0</td><td>615</td><td>$0.0000</td><td class="err">check exited with code 1: check failed: missing: AssertionError</td></tr>
+<tr><td>01-log-compress</td><td>2</td><td>placebo</td><td><span class="pill fail">FAIL</span></td><td>59 ms</td><td>0</td><td>1096</td><td>$0.0000</td><td class="err">check exited with code 1: check failed: 78 PASSED line(s) kept; only 0.0% fewer words (need 40%)</td></tr>
+<tr><td>01-log-compress</td><td>2</td><td>none</td><td><span class="pill fail">FAIL</span></td><td>72 ms</td><td>0</td><td>1096</td><td>$0.0000</td><td class="err">check exited with code 1: check failed: 78 PASSED line(s) kept; only 0.0% fewer words (need 40%)</td></tr>
+<tr><td>01-log-compress</td><td>3</td><td>none</td><td><span class="pill fail">FAIL</span></td><td>76 ms</td><td>0</td><td>1096</td><td>$0.0000</td><td class="err">check exited with code 1: check failed: 78 PASSED line(s) kept; only 0.0% fewer words (need 40%)</td></tr>
+<tr><td>01-log-compress</td><td>3</td><td>placebo</td><td><span class="pill fail">FAIL</span></td><td>73 ms</td><td>0</td><td>1096</td><td>$0.0000</td><td class="err">check exited with code 1: check failed: 78 PASSED line(s) kept; only 0.0% fewer words (need 40%)</td></tr>
+<tr><td>01-log-compress</td><td>3</td><td>skill</td><td><span class="pill fail">FAIL</span></td><td>198 ms</td><td>0</td><td>615</td><td>$0.0000</td><td class="err">check exited with code 1: check failed: missing: AssertionError</td></tr>
+<tr><td>01-log-compress</td><td>4</td><td>none</td><td><span class="pill fail">FAIL</span></td><td>83 ms</td><td>0</td><td>1096</td><td>$0.0000</td><td class="err">check exited with code 1: check failed: 78 PASSED line(s) kept; only 0.0% fewer words (need 40%)</td></tr>
+<tr><td>01-log-compress</td><td>4</td><td>placebo</td><td><span class="pill fail">FAIL</span></td><td>70 ms</td><td>0</td><td>1096</td><td>$0.0000</td><td class="err">check exited with code 1: check failed: 78 PASSED line(s) kept; only 0.0% fewer words (need 40%)</td></tr>
+<tr><td>01-log-compress</td><td>4</td><td>skill</td><td><span class="pill fail">FAIL</span></td><td>203 ms</td><td>0</td><td>615</td><td>$0.0000</td><td class="err">check exited with code 1: check failed: missing: AssertionError</td></tr>
+<tr><td>01-log-compress</td><td>5</td><td>placebo</td><td><span class="pill fail">FAIL</span></td><td>74 ms</td><td>0</td><td>1096</td><td>$0.0000</td><td class="err">check exited with code 1: check failed: 78 PASSED line(s) kept; only 0.0% fewer words (need 40%)</td></tr>
+<tr><td>01-log-compress</td><td>5</td><td>skill</td><td><span class="pill fail">FAIL</span></td><td>177 ms</td><td>0</td><td>615</td><td>$0.0000</td><td class="err">check exited with code 1: check failed: missing: AssertionError</td></tr>
+<tr><td>01-log-compress</td><td>5</td><td>none</td><td><span class="pill fail">FAIL</span></td><td>81 ms</td><td>0</td><td>1096</td><td>$0.0000</td><td class="err">check exited with code 1: check failed: 78 PASSED line(s) kept; only 0.0% fewer words (need 40%)</td></tr>
+<tr><td>02-search-compress</td><td>1</td><td>none</td><td><span class="pill fail">FAIL</span></td><td>59 ms</td><td>0</td><td>844</td><td>$0.0000</td><td class="err">check exited with code 1: check failed: 120 lines kept (max 60); only 0.0% fewer words (need 50%)</td></tr>
+<tr><td>02-search-compress</td><td>1</td><td>placebo</td><td><span class="pill fail">FAIL</span></td><td>62 ms</td><td>0</td><td>844</td><td>$0.0000</td><td class="err">check exited with code 1: check failed: 120 lines kept (max 60); only 0.0% fewer words (need 50%)</td></tr>
+<tr><td>02-search-compress</td><td>1</td><td>skill</td><td><span class="pill pass">PASS</span></td><td>144 ms</td><td>0</td><td>310</td><td>$0.0000</td><td class="err"></td></tr>
+<tr><td>02-search-compress</td><td>2</td><td>placebo</td><td><span class="pill fail">FAIL</span></td><td>80 ms</td><td>0</td><td>844</td><td>$0.0000</td><td class="err">check exited with code 1: check failed: 120 lines kept (max 60); only 0.0% fewer words (need 50%)</td></tr>
+<tr><td>02-search-compress</td><td>2</td><td>skill</td><td><span class="pill pass">PASS</span></td><td>147 ms</td><td>0</td><td>310</td><td>$0.0000</td><td class="err"></td></tr>
+<tr><td>02-search-compress</td><td>2</td><td>none</td><td><span class="pill fail">FAIL</span></td><td>76 ms</td><td>0</td><td>844</td><td>$0.0000</td><td class="err">check exited with code 1: check failed: 120 lines kept (max 60); only 0.0% fewer words (need 50%)</td></tr>
+<tr><td>02-search-compress</td><td>3</td><td>none</td><td><span class="pill fail">FAIL</span></td><td>73 ms</td><td>0</td><td>844</td><td>$0.0000</td><td class="err">check exited with code 1: check failed: 120 lines kept (max 60); only 0.0% fewer words (need 50%)</td></tr>
+<tr><td>02-search-compress</td><td>3</td><td>placebo</td><td><span class="pill fail">FAIL</span></td><td>76 ms</td><td>0</td><td>844</td><td>$0.0000</td><td class="err">check exited with code 1: check failed: 120 lines kept (max 60); only 0.0% fewer words (need 50%)</td></tr>
+<tr><td>02-search-compress</td><td>3</td><td>skill</td><td><span class="pill pass">PASS</span></td><td>205 ms</td><td>0</td><td>310</td><td>$0.0000</td><td class="err"></td></tr>
+<tr><td>02-search-compress</td><td>4</td><td>skill</td><td><span class="pill pass">PASS</span></td><td>193 ms</td><td>0</td><td>310</td><td>$0.0000</td><td class="err"></td></tr>
+<tr><td>02-search-compress</td><td>4</td><td>placebo</td><td><span class="pill fail">FAIL</span></td><td>51 ms</td><td>0</td><td>844</td><td>$0.0000</td><td class="err">check exited with code 1: check failed: 120 lines kept (max 60); only 0.0% fewer words (need 50%)</td></tr>
+<tr><td>02-search-compress</td><td>4</td><td>none</td><td><span class="pill fail">FAIL</span></td><td>55 ms</td><td>0</td><td>844</td><td>$0.0000</td><td class="err">check exited with code 1: check failed: 120 lines kept (max 60); only 0.0% fewer words (need 50%)</td></tr>
+<tr><td>02-search-compress</td><td>5</td><td>placebo</td><td><span class="pill fail">FAIL</span></td><td>49 ms</td><td>0</td><td>844</td><td>$0.0000</td><td class="err">check exited with code 1: check failed: 120 lines kept (max 60); only 0.0% fewer words (need 50%)</td></tr>
+<tr><td>02-search-compress</td><td>5</td><td>none</td><td><span class="pill fail">FAIL</span></td><td>46 ms</td><td>0</td><td>844</td><td>$0.0000</td><td class="err">check exited with code 1: check failed: 120 lines kept (max 60); only 0.0% fewer words (need 50%)</td></tr>
+<tr><td>02-search-compress</td><td>5</td><td>skill</td><td><span class="pill pass">PASS</span></td><td>163 ms</td><td>0</td><td>310</td><td>$0.0000</td><td class="err"></td></tr>
+<tr><td>03-json-compress</td><td>1</td><td>placebo</td><td><span class="pill fail">FAIL</span></td><td>55 ms</td><td>0</td><td>4010</td><td>$0.0000</td><td class="err">check exited with code 1: check failed: 200 rows kept (max 60); only 0.0% fewer words (need 60%)</td></tr>
+<tr><td>03-json-compress</td><td>1</td><td>skill</td><td><span class="pill pass">PASS</span></td><td>122 ms</td><td>0</td><td>270</td><td>$0.0000</td><td class="err"></td></tr>
+<tr><td>03-json-compress</td><td>1</td><td>none</td><td><span class="pill fail">FAIL</span></td><td>82 ms</td><td>0</td><td>4010</td><td>$0.0000</td><td class="err">check exited with code 1: check failed: 200 rows kept (max 60); only 0.0% fewer words (need 60%)</td></tr>
+<tr><td>03-json-compress</td><td>2</td><td>none</td><td><span class="pill fail">FAIL</span></td><td>79 ms</td><td>0</td><td>4010</td><td>$0.0000</td><td class="err">check exited with code 1: check failed: 200 rows kept (max 60); only 0.0% fewer words (need 60%)</td></tr>
+<tr><td>03-json-compress</td><td>2</td><td>skill</td><td><span class="pill pass">PASS</span></td><td>145 ms</td><td>0</td><td>270</td><td>$0.0000</td><td class="err"></td></tr>
+<tr><td>03-json-compress</td><td>2</td><td>placebo</td><td><span class="pill fail">FAIL</span></td><td>89 ms</td><td>0</td><td>4010</td><td>$0.0000</td><td class="err">check exited with code 1: check failed: 200 rows kept (max 60); only 0.0% fewer words (need 60%)</td></tr>
+<tr><td>03-json-compress</td><td>3</td><td>placebo</td><td><span class="pill fail">FAIL</span></td><td>55 ms</td><td>0</td><td>4010</td><td>$0.0000</td><td class="err">check exited with code 1: check failed: 200 rows kept (max 60); only 0.0% fewer words (need 60%)</td></tr>
+<tr><td>03-json-compress</td><td>3</td><td>none</td><td><span class="pill fail">FAIL</span></td><td>76 ms</td><td>0</td><td>4010</td><td>$0.0000</td><td class="err">check exited with code 1: check failed: 200 rows kept (max 60); only 0.0% fewer words (need 60%)</td></tr>
+<tr><td>03-json-compress</td><td>3</td><td>skill</td><td><span class="pill pass">PASS</span></td><td>133 ms</td><td>0</td><td>270</td><td>$0.0000</td><td class="err"></td></tr>
+<tr><td>03-json-compress</td><td>4</td><td>none</td><td><span class="pill fail">FAIL</span></td><td>82 ms</td><td>0</td><td>4010</td><td>$0.0000</td><td class="err">check exited with code 1: check failed: 200 rows kept (max 60); only 0.0% fewer words (need 60%)</td></tr>
+<tr><td>03-json-compress</td><td>4</td><td>placebo</td><td><span class="pill fail">FAIL</span></td><td>65 ms</td><td>0</td><td>4010</td><td>$0.0000</td><td class="err">check exited with code 1: check failed: 200 rows kept (max 60); only 0.0% fewer words (need 60%)</td></tr>
+<tr><td>03-json-compress</td><td>4</td><td>skill</td><td><span class="pill pass">PASS</span></td><td>152 ms</td><td>0</td><td>270</td><td>$0.0000</td><td class="err"></td></tr>
+<tr><td>03-json-compress</td><td>5</td><td>none</td><td><span class="pill fail">FAIL</span></td><td>77 ms</td><td>0</td><td>4010</td><td>$0.0000</td><td class="err">check exited with code 1: check failed: 200 rows kept (max 60); only 0.0% fewer words (need 60%)</td></tr>
+<tr><td>03-json-compress</td><td>5</td><td>skill</td><td><span class="pill pass">PASS</span></td><td>181 ms</td><td>0</td><td>270</td><td>$0.0000</td><td class="err"></td></tr>
+<tr><td>03-json-compress</td><td>5</td><td>placebo</td><td><span class="pill fail">FAIL</span></td><td>80 ms</td><td>0</td><td>4010</td><td>$0.0000</td><td class="err">check exited with code 1: check failed: 200 rows kept (max 60); only 0.0% fewer words (need 60%)</td></tr>
+<tr><td>04-code-compress</td><td>1</td><td>none</td><td><span class="pill fail">FAIL</span></td><td>57 ms</td><td>0</td><td>736</td><td>$0.0000</td><td class="err">check exited with code 1: check failed: body line kept: total += amount * weight; body line kept: for row in rows:; body line kept: return float(round(total, 2)); only 0.0% fewer words (need 40%)</td></tr>
+<tr><td>04-code-compress</td><td>1</td><td>placebo</td><td><span class="pill fail">FAIL</span></td><td>84 ms</td><td>0</td><td>736</td><td>$0.0000</td><td class="err">check exited with code 1: check failed: body line kept: total += amount * weight; body line kept: for row in rows:; body line kept: return float(round(total, 2)); only 0.0% fewer words (need 40%)</td></tr>
+<tr><td>04-code-compress</td><td>1</td><td>skill</td><td><span class="pill pass">PASS</span></td><td>107 ms</td><td>0</td><td>236</td><td>$0.0000</td><td class="err"></td></tr>
+<tr><td>04-code-compress</td><td>2</td><td>skill</td><td><span class="pill pass">PASS</span></td><td>205 ms</td><td>0</td><td>236</td><td>$0.0000</td><td class="err"></td></tr>
+<tr><td>04-code-compress</td><td>2</td><td>none</td><td><span class="pill fail">FAIL</span></td><td>81 ms</td><td>0</td><td>736</td><td>$0.0000</td><td class="err">check exited with code 1: check failed: body line kept: total += amount * weight; body line kept: for row in rows:; body line kept: return float(round(total, 2)); only 0.0% fewer words (need 40%)</td></tr>
+<tr><td>04-code-compress</td><td>2</td><td>placebo</td><td><span class="pill fail">FAIL</span></td><td>83 ms</td><td>0</td><td>736</td><td>$0.0000</td><td class="err">check exited with code 1: check failed: body line kept: total += amount * weight; body line kept: for row in rows:; body line kept: return float(round(total, 2)); only 0.0% fewer words (need 40%)</td></tr>
+<tr><td>04-code-compress</td><td>3</td><td>placebo</td><td><span class="pill fail">FAIL</span></td><td>75 ms</td><td>0</td><td>736</td><td>$0.0000</td><td class="err">check exited with code 1: check failed: body line kept: total += amount * weight; body line kept: for row in rows:; body line kept: return float(round(total, 2)); only 0.0% fewer words (need 40%)</td></tr>
+<tr><td>04-code-compress</td><td>3</td><td>none</td><td><span class="pill fail">FAIL</span></td><td>54 ms</td><td>0</td><td>736</td><td>$0.0000</td><td class="err">check exited with code 1: check failed: body line kept: total += amount * weight; body line kept: for row in rows:; body line kept: return float(round(total, 2)); only 0.0% fewer words (need 40%)</td></tr>
+<tr><td>04-code-compress</td><td>3</td><td>skill</td><td><span class="pill pass">PASS</span></td><td>104 ms</td><td>0</td><td>236</td><td>$0.0000</td><td class="err"></td></tr>
+<tr><td>04-code-compress</td><td>4</td><td>placebo</td><td><span class="pill fail">FAIL</span></td><td>60 ms</td><td>0</td><td>736</td><td>$0.0000</td><td class="err">check exited with code 1: check failed: body line kept: total += amount * weight; body line kept: for row in rows:; body line kept: return float(round(total, 2)); only 0.0% fewer words (need 40%)</td></tr>
+<tr><td>04-code-compress</td><td>4</td><td>none</td><td><span class="pill fail">FAIL</span></td><td>76 ms</td><td>0</td><td>736</td><td>$0.0000</td><td class="err">check exited with code 1: check failed: body line kept: total += amount * weight; body line kept: for row in rows:; body line kept: return float(round(total, 2)); only 0.0% fewer words (need 40%)</td></tr>
+<tr><td>04-code-compress</td><td>4</td><td>skill</td><td><span class="pill pass">PASS</span></td><td>158 ms</td><td>0</td><td>236</td><td>$0.0000</td><td class="err"></td></tr>
+<tr><td>04-code-compress</td><td>5</td><td>skill</td><td><span class="pill pass">PASS</span></td><td>139 ms</td><td>0</td><td>236</td><td>$0.0000</td><td class="err"></td></tr>
+<tr><td>04-code-compress</td><td>5</td><td>none</td><td><span class="pill fail">FAIL</span></td><td>75 ms</td><td>0</td><td>736</td><td>$0.0000</td><td class="err">check exited with code 1: check failed: body line kept: total += amount * weight; body line kept: for row in rows:; body line kept: return float(round(total, 2)); only 0.0% fewer words (need 40%)</td></tr>
+<tr><td>04-code-compress</td><td>5</td><td>placebo</td><td><span class="pill fail">FAIL</span></td><td>72 ms</td><td>0</td><td>736</td><td>$0.0000</td><td class="err">check exited with code 1: check failed: body line kept: total += amount * weight; body line kept: for row in rows:; body line kept: return float(round(total, 2)); only 0.0% fewer words (need 40%)</td></tr>
+<tr><td>05-context-window</td><td>1</td><td>none</td><td><span class="pill fail">FAIL</span></td><td>75 ms</td><td>0</td><td>4902</td><td>$0.0000</td><td class="err">check exited with code 1: check failed: oldest tool output kept (should drop oldest first); no messages dropped (61 in, 61 out); only 0.0% fewer words (need 50%)</td></tr>
+<tr><td>05-context-window</td><td>1</td><td>placebo</td><td><span class="pill fail">FAIL</span></td><td>84 ms</td><td>0</td><td>4902</td><td>$0.0000</td><td class="err">check exited with code 1: check failed: oldest tool output kept (should drop oldest first); no messages dropped (61 in, 61 out); only 0.0% fewer words (need 50%)</td></tr>
+<tr><td>05-context-window</td><td>1</td><td>skill</td><td><span class="pill pass">PASS</span></td><td>176 ms</td><td>0</td><td>356</td><td>$0.0000</td><td class="err"></td></tr>
+<tr><td>05-context-window</td><td>2</td><td>placebo</td><td><span class="pill fail">FAIL</span></td><td>67 ms</td><td>0</td><td>4902</td><td>$0.0000</td><td class="err">check exited with code 1: check failed: oldest tool output kept (should drop oldest first); no messages dropped (61 in, 61 out); only 0.0% fewer words (need 50%)</td></tr>
+<tr><td>05-context-window</td><td>2</td><td>none</td><td><span class="pill fail">FAIL</span></td><td>62 ms</td><td>0</td><td>4902</td><td>$0.0000</td><td class="err">check exited with code 1: check failed: oldest tool output kept (should drop oldest first); no messages dropped (61 in, 61 out); only 0.0% fewer words (need 50%)</td></tr>
+<tr><td>05-context-window</td><td>2</td><td>skill</td><td><span class="pill pass">PASS</span></td><td>147 ms</td><td>0</td><td>356</td><td>$0.0000</td><td class="err"></td></tr>
+<tr><td>05-context-window</td><td>3</td><td>skill</td><td><span class="pill pass">PASS</span></td><td>132 ms</td><td>0</td><td>356</td><td>$0.0000</td><td class="err"></td></tr>
+<tr><td>05-context-window</td><td>3</td><td>placebo</td><td><span class="pill fail">FAIL</span></td><td>43 ms</td><td>0</td><td>4902</td><td>$0.0000</td><td class="err">check exited with code 1: check failed: oldest tool output kept (should drop oldest first); no messages dropped (61 in, 61 out); only 0.0% fewer words (need 50%)</td></tr>
+<tr><td>05-context-window</td><td>3</td><td>none</td><td><span class="pill fail">FAIL</span></td><td>40 ms</td><td>0</td><td>4902</td><td>$0.0000</td><td class="err">check exited with code 1: check failed: oldest tool output kept (should drop oldest first); no messages dropped (61 in, 61 out); only 0.0% fewer words (need 50%)</td></tr>
+<tr><td>05-context-window</td><td>4</td><td>none</td><td><span class="pill fail">FAIL</span></td><td>52 ms</td><td>0</td><td>4902</td><td>$0.0000</td><td class="err">check exited with code 1: check failed: oldest tool output kept (should drop oldest first); no messages dropped (61 in, 61 out); only 0.0% fewer words (need 50%)</td></tr>
+<tr><td>05-context-window</td><td>4</td><td>skill</td><td><span class="pill pass">PASS</span></td><td>110 ms</td><td>0</td><td>356</td><td>$0.0000</td><td class="err"></td></tr>
+<tr><td>05-context-window</td><td>4</td><td>placebo</td><td><span class="pill fail">FAIL</span></td><td>96 ms</td><td>0</td><td>4902</td><td>$0.0000</td><td class="err">check exited with code 1: check failed: oldest tool output kept (should drop oldest first); no messages dropped (61 in, 61 out); only 0.0% fewer words (need 50%)</td></tr>
+<tr><td>05-context-window</td><td>5</td><td>placebo</td><td><span class="pill fail">FAIL</span></td><td>50 ms</td><td>0</td><td>4902</td><td>$0.0000</td><td class="err">check exited with code 1: check failed: oldest tool output kept (should drop oldest first); no messages dropped (61 in, 61 out); only 0.0% fewer words (need 50%)</td></tr>
+<tr><td>05-context-window</td><td>5</td><td>none</td><td><span class="pill fail">FAIL</span></td><td>51 ms</td><td>0</td><td>4902</td><td>$0.0000</td><td class="err">check exited with code 1: check failed: oldest tool output kept (should drop oldest first); no messages dropped (61 in, 61 out); only 0.0% fewer words (need 50%)</td></tr>
+<tr><td>05-context-window</td><td>5</td><td>skill</td><td><span class="pill pass">PASS</span></td><td>136 ms</td><td>0</td><td>356</td><td>$0.0000</td><td class="err"></td></tr>
       </tbody>
     </table>
   </details>

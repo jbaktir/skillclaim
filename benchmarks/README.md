@@ -16,12 +16,16 @@ benchmarks/
   headroom/
     manifest.json
     agent.mjs            deterministic local agent: runs the skill's own helper scripts when the skill is present
-    fixtures/            synthetic tool outputs (pytest log, grep output, JSON rows, Python file)
-    tasks/<task>/        4 tasks, one per transform claim, each with check.mjs
+    fixtures/            synthetic tool outputs (pytest log, grep output, JSON rows, Python file, chat transcript)
+    tasks/<task>/        5 tasks, one per transform or context claim, each with check.mjs
     repo/
   superpowers/
-    manifest.json        claims and test designs only; no run block (all claims untestable here right now)
+    manifest.json        claims, run block (opencode + local model), promptMode none, skillLayout skills-dir
+    tasks/<task>/        2 tasks (auto trigger, TDD order) with check.mjs reading opencode-output.jsonl
+    repo/                small Node.js fixture repo with one bug
 ```
+
+Every benchmark runs three arms: skill, placebo (empty skill folder, same prompt) and none. Run blocks and claim tests live in each manifest.
 
 ## Commands
 

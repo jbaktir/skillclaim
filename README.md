@@ -9,6 +9,7 @@ This repo is not a leaderboard and not an ad. When a claim does not hold, the re
 - No LLM judge. Each task passes or fails by a check command you can read.
 - No telemetry. The only network calls go to the agent or model you configure.
 - Third-party skills are fetched by pinned commit SHA and never vendored. Their licenses stay with them.
+- Every run has a placebo arm: an empty skill folder with no instructions and no scripts, same harness, tasks and prompt. A skill must beat the placebo, not just the no-skill baseline.
 
 Read [docs/LIMITS.md](docs/LIMITS.md) before you trust a number.
 
@@ -53,26 +54,32 @@ Pinned SHAs live in [`benchmarks/lock.json`](benchmarks/lock.json). The full hum
 
 | Skill | Source (pinned commit) | License | Test run |
 | --- | --- | --- | --- |
-| caveman | [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman/blob/95227c7c981aa64e97c2398cb3d704e2612fe4b7/README.md) @ `95227c7c981aa64e97c2398cb3d704e2612fe4b7` | Apache-2.0 | Attempted 2026-12-31, local model down (0 completed runs) |
-| headroom | [roman-ryzenadvanced/headroom-skill](https://github.com/roman-ryzenadvanced/headroom-skill/blob/118466d7737ebc42806c331e44bd251b5222d59b/README.md) @ `118466d7737ebc42806c331e44bd251b5222d59b` | Apache-2.0 | Real run, deterministic local agent, 3 runs/arm, 4 tasks |
-| superpowers | [obra/superpowers](https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/README.md) @ `522986dabe61efd8bee711a6ffe30df679cf6195` | MIT | Not run: every claim needs a logged-in coding agent |
+| caveman | [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman/blob/95227c7c981aa64e97c2398cb3d704e2612fe4b7/README.md) @ `95227c7c981aa64e97c2398cb3d704e2612fe4b7` | Apache-2.0 | Real run, local qwen4 (text-only), 2 tasks × 1 run/arm, seed 42 |
+| headroom | [roman-ryzenadvanced/headroom-skill](https://github.com/roman-ryzenadvanced/headroom-skill/blob/118466d7737ebc42806c331e44bd251b5222d59b/README.md) @ `118466d7737ebc42806c331e44bd251b5222d59b` | Apache-2.0 | Real run, deterministic local agent, 5 tasks × 5 runs/arm, seed 42 |
+| superpowers | [obra/superpowers](https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/README.md) @ `522986dabe61efd8bee711a6ffe30df679cf6195` | MIT | Real run, opencode + local qwen4 (text-only), 2 tasks × 1 run/arm, seed 42 |
+
+Placebo pass rates (empty skill folder): headroom 0/25, caveman 1/2, superpowers 0/2. Skill vs placebo pass-rate lift: headroom +80.0% [56.7%, 91.1%], caveman 0.0%, superpowers +50.0% [−27.3%, 90.5%].
 
 Each claim, its exact quote, and its test are in `benchmarks/<skill>/manifest.json`. Current verdicts:
 
 | Claim | Skill | Verdict |
 | --- | --- | --- |
-| "60–95% fewer tokens · no proxy required · drop-in agent rules · helper scripts · reversible" | headroom | supported (78.6% fewer words on our 4 fixtures) |
-| "Compress a 1000-row JSON tool result to ~50 most informative rows" | headroom | supported (200 rows to 13 rows, all error rows kept) |
-| "Keep errors / stack traces / summary; drop passing tests" | headroom | **not supported** (traceback lines dropped, only the final error line kept) |
-| "BM25-style relevance selection over grep/ripgrep output" | headroom | supported (all 8 relevant lines kept, 63% fewer words) |
-| "AST-aware code compression (signatures kept, bodies cut)" | headroom | supported (9 of 9 signatures kept, bodies cut, 68% fewer words) |
-| "Model output (verbosity L2) | baseline | −25–30%" | headroom | untestable here (needs a live model) |
+| "60–95% fewer tokens · no proxy required · drop-in agent rules · helper scripts · reversible" | headroom | supported (84.6% fewer words on our 5 fixtures; skill 20/25 vs placebo 0/25) |
+| "Compress a 1000-row JSON tool result to ~50 most informative rows" | headroom | supported (5/5 vs placebo 0/5) |
+| "Keep errors / stack traces / summary; drop passing tests" | headroom | **not supported** (traceback lines dropped, only the final error line kept; 0/5 vs 0/5) |
+| "BM25-style relevance selection over grep/ripgrep output" | headroom | supported (5/5 vs placebo 0/5) |
+| "AST-aware code compression (signatures kept, bodies cut)" | headroom | supported (5/5 vs placebo 0/5) |
+| Context-window manager: keeps system and latest turn, drops old tool output | headroom | supported (5/5 vs placebo 0/5) |
+| "Model output (verbosity L2) — baseline −25–30%" | headroom | untestable here (needs a live model; the headroom benchmark uses a deterministic agent) |
 | "Realistic savings on common agent workloads" (upstream numbers) | headroom | untestable here (upstream datasets not published with the skill) |
-| "Caveman make your AI agent say less and read less. Code stay exact." | caveman | untestable now (local model endpoint down) |
-| "Code, commands, paths, and error messages untouched, character for character" | caveman | untestable now (local model endpoint down) |
-| "42.9% cheaper whole Claude Code sessions", "Read less: 42.9% cheaper sessions", "397 → 76 tokens for one test run", Adobe 1.4–2.4× | caveman | untestable here (paid API, proxy/CLI features, third-party paper) |
+| "Caveman make your AI agent say less and read less. Code stay exact." | caveman | **not supported** as tested (59.2% fewer output tokens, but the with-skill fact check passed 1/2; skill 1/2 vs placebo 1/2) |
+| "Code, commands, paths, and error messages untouched, character for character" | caveman | **not supported** as tested (1/2 vs placebo 1/2; the exact error text changed in task 01) |
 | "3% shorter than \"Answer concisely.\"" | caveman | untestable here (needs a third baseline arm) |
-| automatic skill triggering, TDD enforcement, hours of autonomous work, telemetry scope | superpowers | untestable here (needs a logged-in tool-using coding agent) |
+| "42.9% cheaper whole Claude Code sessions", "Read less: 42.9% cheaper sessions", "397 → 76 tokens for one test run", Adobe 1.4–2.4× | caveman | untestable here (paid API, proxy/CLI features, third-party paper) |
+| "The skills trigger automatically, you don't need to do anything special." | superpowers | **not supported** as tested (0/1 with skill, 0/1 placebo; opencode did not load a skill without being told) |
+| "The agent checks for relevant skills before any task." | superpowers | **not supported** as tested (0/1 with skill, 0/1 placebo; no skill load before the first edit) |
+| "Enforces RED-GREEN-REFACTOR: write failing test, watch it fail, write minimal code, watch it pass, commit." | superpowers | supported (1/1 with skill vs 0/1 placebo and 0/1 none; test file edited before src) |
+| Hours of autonomous work, telemetry scope | superpowers | untestable here (needs long sessions, subagents, or a live network capture of the visual companion) |
 
 ## What a benchmark folder holds
 
@@ -87,12 +94,13 @@ benchmarks/
     <skill>/                fixture repo used as the agent workspace
 ```
 
-To add a skill:
+## How to add a skill
 
-1. Pin the commit in `benchmarks/lock.json` with SHA-256 hashes for every file you need.
-2. Copy each concrete claim word for word into `benchmarks/<skill>/manifest.json` with a source link and the date you read it.
-3. For each claim, write one test: metric, operator, expected value, tolerance, and the check script. If you cannot test it honestly with free local resources, set `"testable": false` and say why.
-4. Run `node dist/cli.js benchmark <skill>`, then `node dist/cli.js verify results/<skill>-<agent>.json`, and commit the JSON and the `.md` summary.
+1. Copy a benchmark folder (for example `benchmarks/headroom`) to `benchmarks/<skill>` and edit `manifest.json`.
+2. Pin the commit in `benchmarks/lock.json` with SHA-256 hashes for every file you need.
+3. Quote each concrete claim word for word in `manifest.json`, with a source link and the date you read it.
+4. Write one test per claim: metric, operator, expected value, tolerance, and the check script. If you cannot test it honestly with free local resources, set `"testable": false` and say why.
+5. Run `node dist/cli.js benchmark <skill>`, then `node dist/cli.js verify results/<skill>-<agent>.json`, and commit the JSON and the `.md` summary.
 
 ## What a claim test looks like
 
@@ -108,30 +116,30 @@ To add a skill:
     "op": ">=",
     "expected": 60,
     "tolerance": 0,
-    "description": "Output words with the skill scripts must be at least 60% lower than the raw tool output across the 4 fixture tasks."
+    "description": "Output words with the skill scripts must be at least 60% lower than raw tool output across the 5 fixture tasks."
   }
 }
 ```
 
-Metrics: `passRateWith`, `passRateWithout`, `passRateDiff`, `tokensOutReductionPct`, `tokensInReductionPct`, `wallTimeReductionPct`, `costReductionPct`. A claim is `supported` when the measured value meets `expected` within `tolerance`, and `not_supported` when it does not. If the runs did not complete (model down, crash), the claim is `untestable`, not `not_supported`.
+Metrics: `passRateWith`, `passRateWithout`, `passRateDiff`, `tokensOutReductionPct`, `tokensInReductionPct`, `wallTimeReductionPct`, `costReductionPct`. Pass-rate and reduction metrics compare the skill arm with the placebo arm when the run has one (set `"baseline": "none"` in the test to use the no-skill arm). A claim is `supported` when the measured value meets `expected` within `tolerance`, and `not_supported` when it does not. If the runs did not complete (model down, crash), the claim is `untestable`, not `not_supported`.
 
 ## Results files and `verify`
 
-Each run writes `results/<skill>-<agent>.json` (raw runs plus summary plus claim verdicts) and `results/<skill>-<agent>.md` (human summary). Every results file has an `environment` block: date, skill SHA-256 and source commit, agent name and version, model id, temperature, seed, number of runs, Node version, platform, machine and CPU.
+Each run writes `results/<skill>-<agent>.json` (raw runs plus summary plus claim verdicts) and `results/<skill>-<agent>.md` (human summary). Every results file has an `environment` block: date, skill SHA-256 and source commit, agent name and version, model id, temperature, arms, seed, number of runs, Node version, platform, machine and CPU.
 
 ```bash
 node dist/cli.js verify results/headroom-command.json
-# OK: 24 raw runs, 12 pairs, verdict "helped", claims: ...
+# OK: 75 raw runs, 25 pairs, verdict "helped", placebo pass 0/25, ...
 ```
 
-`verify` recomputes the summary and every claim verdict from the raw `runsData` and exits 1 on any mismatch. Edit one `passed` flag or one stored number and it fails.
+`verify` recomputes the summary, the placebo numbers and every claim verdict from the raw `runsData` and exits 1 on any mismatch. Edit one `passed` flag or one stored number and it fails.
 
 ## How the paired run works
 
-1. **Isolation.** Every run gets a fresh copy of the repo (without `.git`, `node_modules` and the output folder). With the skill, the skill is installed at `.claude/skills/<name>/` and the prompt points to it. Without it, the copy has no skill.
-2. **Pairing.** For each task and run index `1..N`, one with-skill run and one without-skill run run back to back. Pair order is shuffled with a seeded PRNG.
+1. **Isolation.** Every run gets a fresh copy of the repo (without `.git`, `node_modules` and the output folder). Arms: **skill** installs the skill at `.claude/skills/<name>/`; **placebo** creates an empty folder with the same name and no instructions or scripts; **none** has no skill folder. The prompt is the same for the skill and placebo arms.
+2. **Pairing.** For each task and run index `1..N`, one run per arm runs back to back. Arm order is shuffled with a seeded PRNG.
 3. **Scoring.** After the agent exits, the task's check command runs in the workspace. Exit code 0 = pass. No LLM judge.
-4. **Pass-rate lift.** The difference `p(with) - p(without)` with a 95% interval from Newcombe's paired hybrid score method (method 10).
+4. **Pass-rate lift.** The difference `p(skill) - p(placebo)` (and `p(skill) - p(none)`) with a 95% interval from Newcombe's paired hybrid score method (method 10).
 5. **Cost.** Wall time, tokens and cost are compared pair by pair; the 95% interval is a paired bootstrap (2000 resamples, fixed seed).
 6. **Environment.** Pinned model and agent versions, fixed seed, `temperature: 0` where the adapter controls it.
 
@@ -142,6 +150,7 @@ node dist/cli.js verify results/headroom-command.json
 | `openai` | Any OpenAI-compatible `/chat/completions` endpoint | Default `--base-url http://127.0.0.1:18020/v1`. Single-turn, `temperature: 0`. Saves the reply to `agent-output.md`. No tool use. |
 | `command` | Any shell command (`--agent-cmd`) | Placeholders `{prompt}`, `{prompt_file}`, `{workdir}`, `{skill_dir}`. Env: `SKILLCLAIM_PROMPT`, `SKILLCLAIM_PROMPT_FILE`, `SKILLCLAIM_WORKDIR`, `SKILLCLAIM_WITH_SKILL`, `SKILLCLAIM_SKILL_DIR`, `SKILLCLAIM_SKILL_NAME`. Print `SKILLCLAIM_USAGE {"tokensIn":..,"tokensOut":..,"costUsd":..}` for usage. |
 | `claude` | `claude -p --output-format json --permission-mode acceptEdits` | Headless Claude Code. Reads `usage` and `total_cost_usd`. Needs a logged-in Claude Code. |
+| `opencode` | `opencode run --standalone --format json --auto --model <model> <prompt>` | Tool-using coding agent. With `--base-url`, writes an isolated OpenAI-compatible config; `HOME` is isolated so only workspace skills are visible. Saves `opencode-output.jsonl`; reads tokens and cost from it. |
 
 ## Tests and gate
 
@@ -154,7 +163,7 @@ CI runs on push and pull_request for Node 22 and 24 with `contents: read` (`.git
 
 ## Still needed
 
-See the end of [`results/summary.md`](results/summary.md). In short: bring the local model back up (the qwen4 container exits with CUDA out of memory on this box) to run the caveman claims, and add a tool-using agent adapter to run the superpowers claims.
+See the end of [`results/summary.md`](results/summary.md). In short: run more tasks and runs for tighter intervals, test the paid/proxy-only caveman claims on a machine that has those tools, and add more skills.
 
 ## License
 

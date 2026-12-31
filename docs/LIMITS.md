@@ -11,8 +11,9 @@ you trust a verdict.
 
 ## Test limits
 
-- **Small samples.** Most benchmarks run 1 to 3 runs per arm on 2 to 4 tasks. The 95% intervals are wide. A small run is a signal, not proof.
-- **Synthetic fixtures.** The headroom benchmark uses our own fixtures: a 120-line grep output, a 200-row JSON array, an 80-test pytest log, and a 9-function Python file. They are not the upstream Headroom benchmark workloads, and the README's own numbers come from those upstream workloads.
+- **Small samples.** headroom runs 5 runs per arm on 5 tasks. caveman and superpowers run 1 run per arm on 2 tasks; their 95% intervals are wide. A small run is a signal, not proof.
+- **Placebo arm.** Every run has a placebo arm: an empty skill folder with no instructions and no scripts, run through the same harness, tasks and prompt as the skill arm. Claim tests compare the skill with the placebo; the plain lift compares the skill with no skill. The placebo catches ordering and prompt effects, not every possible confound.
+- **Synthetic fixtures.** The headroom benchmark uses our own fixtures: a 120-line grep output, a 200-row JSON array, an 80-test pytest log, a 9-function Python file and a 61-message transcript. They are not the upstream Headroom benchmark workloads, and the README's own numbers come from those upstream workloads.
 - **Words, not model tokens.** The headroom test counts whitespace-split words as a neutral proxy for tokens. It does not use the skill's own chars/4 estimator. Word counts and model tokens differ.
 - **Helper scripts, not model behavior.** The headroom agent is a fixed local script. It runs the skill's helper scripts when the skill is present. It does not test whether a model decides to use the skill, or how well the skill rules work in a real conversation.
 - **No LLM judge.** Every pass/fail comes from a deterministic check script. Weak checks give weak results.
@@ -21,9 +22,11 @@ you trust a verdict.
 
 ## Environment limits
 
-- **The local model is down on this box.** The OpenAI-compatible endpoint at `http://127.0.0.1:18020/v1` (qwen4 in container `qwen4-qwen4-1`) exits with a CUDA out-of-memory error while loading on the 24 GB RTX 3090. The caveman run was attempted on 2026-12-31; all 4 agent calls failed with `fetch failed` and every caveman claim is reported as untestable. Its results file is kept as a record of the attempt.
-- **No agent CLI is logged in.** `claude`, `codex` and `gemini` are installed but not authenticated. The superpowers claims need a tool-using agent with plugin and hook support, so they cannot run here now.
-- **The openai adapter is single-turn with no tool use.** It cannot edit repo files or run commands. It fits Q&A and single-file tasks. File-editing claims need a tool-using agent.
+- **The local model runs text-only with a 16k context.** On this box the full qwen4 server (vision tower, 32k context, 0.92 GPU budget) did not fit next to the other GPU users. The server used for the caveman and superpowers runs has the vision tower off (`VISION=0`) and a 16k context. This does not change the two text caveman tasks. A long superpowers skill cannot load more than the context allows.
+- **No paid agent CLI is logged in.** `claude`, `codex` and `gemini` are installed but not authenticated. Superpowers claims that need plugin hooks, subagents, multi-hour sessions or a logged-in agent stay untestable here.
+- **The openai adapter is single-turn with no tool use.** It cannot edit repo files or run commands. It fits Q&A and single-file tasks. File-editing claims need a tool-using agent such as `opencode`.
+- **The opencode adapter isolates HOME.** Global skills and plugins from the operator's home folder are hidden, so only skills installed in the workspace are visible. It runs one session per task on a local model. A claim that depends on plugin hooks or on another agent's behaviour may give a different answer.
+- **A failed agent run is untestable, not a negative verdict.** If every with-skill run fails at the agent level (model down, crash, timeout), the claim is reported as untestable.
 - **Temperature 0 is not determinism.** The openai adapter sends `temperature: 0`, but a model can still answer differently across runs, and some servers ignore the value. The environment block records what was sent.
 - **Cost for the local model is 0.** Local endpoint runs record cost 0 unless per-token prices are given.
 

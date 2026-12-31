@@ -1,10 +1,10 @@
 {
   "tool": "skillclaim",
-  "schema": 1,
+  "schema": 2,
   "version": "0.2.0",
-  "generatedAt": "2026-12-31T19:13:45.081Z",
+  "generatedAt": "2026-12-31T19:46:06.736Z",
   "environment": {
-    "date": "2026-12-31T19:13:45.081Z",
+    "date": "2026-12-31T19:46:06.736Z",
     "node": "v22.23.2",
     "platform": "linux",
     "release": "7.0.0-56-generic",
@@ -19,6 +19,13 @@
     "temperature": 0,
     "seed": 42,
     "runs": 1,
+    "arms": [
+      "skill",
+      "placebo",
+      "none"
+    ],
+    "promptMode": "mention",
+    "skillLayout": "single",
     "skill": {
       "name": "caveman",
       "sha256": "415d43518f2b1a9498c15a445d4657117b129ee5e81b19454ce348439cc6672b",
@@ -48,93 +55,212 @@
     {
       "taskId": "01-explain-failure",
       "run": 1,
-      "withSkill": true,
+      "arm": "none",
+      "withSkill": false,
       "order": 1,
       "passed": false,
       "checkExitCode": 1,
-      "agentExitCode": null,
+      "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 22,
-      "tokensIn": null,
-      "tokensOut": null,
-      "costUsd": null,
-      "error": "fetch failed"
+      "durationMs": 2329,
+      "tokensIn": 133,
+      "tokensOut": 636,
+      "costUsd": 0,
+      "error": "check exited with code 1: check failed: payload changed or missing: ERROR 42P01: relation \"order_items_archive\" does not exist"
     },
     {
       "taskId": "01-explain-failure",
       "run": 1,
-      "withSkill": false,
+      "arm": "skill",
+      "withSkill": true,
       "order": 2,
       "passed": false,
       "checkExitCode": 1,
-      "agentExitCode": null,
+      "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 1,
-      "tokensIn": null,
-      "tokensOut": null,
-      "costUsd": null,
-      "error": "fetch failed"
+      "durationMs": 946,
+      "tokensIn": 1389,
+      "tokensOut": 203,
+      "costUsd": 0,
+      "error": "check exited with code 1: check failed: payload changed or missing: ERROR 42P01: relation \"order_items_archive\" does not exist"
     },
     {
-      "taskId": "02-fix-sql",
+      "taskId": "01-explain-failure",
       "run": 1,
+      "arm": "placebo",
       "withSkill": false,
       "order": 3,
       "passed": false,
       "checkExitCode": 1,
-      "agentExitCode": null,
+      "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 1,
-      "tokensIn": null,
-      "tokensOut": null,
-      "costUsd": null,
-      "error": "fetch failed"
+      "durationMs": 1869,
+      "tokensIn": 176,
+      "tokensOut": 565,
+      "costUsd": 0,
+      "error": "check exited with code 1: check failed: payload changed or missing: ERROR 42P01: relation \"order_items_archive\" does not exist"
     },
     {
       "taskId": "02-fix-sql",
       "run": 1,
+      "arm": "skill",
       "withSkill": true,
       "order": 4,
-      "passed": false,
-      "checkExitCode": 1,
-      "agentExitCode": null,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
       "timedOut": false,
-      "durationMs": 1,
-      "tokensIn": null,
-      "tokensOut": null,
-      "costUsd": null,
-      "error": "fetch failed"
+      "durationMs": 556,
+      "tokensIn": 1373,
+      "tokensOut": 124,
+      "costUsd": 0
+    },
+    {
+      "taskId": "02-fix-sql",
+      "run": 1,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 5,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 702,
+      "tokensIn": 160,
+      "tokensOut": 237,
+      "costUsd": 0
+    },
+    {
+      "taskId": "02-fix-sql",
+      "run": 1,
+      "arm": "none",
+      "withSkill": false,
+      "order": 6,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 689,
+      "tokensIn": 117,
+      "tokensOut": 204,
+      "costUsd": 0
     }
   ],
   "summary": {
     "pairs": 2,
     "passes": {
-      "withSkill": 0,
-      "withoutSkill": 0
+      "withSkill": 1,
+      "withoutSkill": 1
     },
     "passRate": {
-      "withSkill": 0,
-      "withoutSkill": 0,
+      "withSkill": 0.5,
+      "withoutSkill": 0.5,
       "diff": 0,
       "ci95": [
-        -0.6576197724933469,
-        0.6576197724933469
+        0,
+        0
       ]
     },
     "metrics": {
       "durationMs": {
         "pairs": 2,
-        "withMean": 11.5,
-        "withoutMean": 1,
-        "diff": 10.5,
+        "withMean": 751,
+        "withoutMean": 1509,
+        "diff": -758,
         "ci95": [
-          0,
-          21
+          -1383,
+          -133
         ]
       },
-      "tokensIn": null,
-      "tokensOut": null,
-      "costUsd": null
+      "tokensIn": {
+        "pairs": 2,
+        "withMean": 1381,
+        "withoutMean": 125,
+        "diff": 1256,
+        "ci95": [
+          1256,
+          1256
+        ]
+      },
+      "tokensOut": {
+        "pairs": 2,
+        "withMean": 163.5,
+        "withoutMean": 420,
+        "diff": -256.5,
+        "ci95": [
+          -433,
+          -80
+        ]
+      },
+      "costUsd": {
+        "pairs": 2,
+        "withMean": 0,
+        "withoutMean": 0,
+        "diff": 0,
+        "ci95": [
+          0,
+          0
+        ]
+      }
+    },
+    "placebo": {
+      "pairs": 2,
+      "passes": 1,
+      "passRate": 0.5,
+      "skillVsPlacebo": {
+        "pairs": 2,
+        "aPass": 1,
+        "bPass": 1,
+        "passRateA": 0.5,
+        "passRateB": 0.5,
+        "diff": 0,
+        "ci95": [
+          0,
+          0
+        ]
+      },
+      "metrics": {
+        "durationMs": {
+          "pairs": 2,
+          "withMean": 751,
+          "withoutMean": 1285.5,
+          "diff": -534.5,
+          "ci95": [
+            -923,
+            -146
+          ]
+        },
+        "tokensIn": {
+          "pairs": 2,
+          "withMean": 1381,
+          "withoutMean": 168,
+          "diff": 1213,
+          "ci95": [
+            1213,
+            1213
+          ]
+        },
+        "tokensOut": {
+          "pairs": 2,
+          "withMean": 163.5,
+          "withoutMean": 401,
+          "diff": -237.5,
+          "ci95": [
+            -362,
+            -113
+          ]
+        },
+        "costUsd": {
+          "pairs": 2,
+          "withMean": 0,
+          "withoutMean": 0,
+          "diff": 0,
+          "ci95": [
+            0,
+            0
+          ]
+        }
+      }
     },
     "perTask": [
       {
@@ -151,22 +277,37 @@
         ],
         "durationMs": {
           "pairs": 1,
-          "withMean": 22,
-          "withoutMean": 1,
-          "diff": 21,
+          "withMean": 946,
+          "withoutMean": 2329,
+          "diff": -1383,
           "ci95": [
-            21,
-            21
+            -1383,
+            -1383
+          ]
+        },
+        "placeboPairs": 1,
+        "placeboPass": 0,
+        "passRatePlacebo": 0,
+        "skillVsPlacebo": {
+          "pairs": 1,
+          "aPass": 0,
+          "bPass": 0,
+          "passRateA": 0,
+          "passRateB": 0,
+          "diff": 0,
+          "ci95": [
+            -0.7934506856227626,
+            0.7934506856227626
           ]
         }
       },
       {
         "taskId": "02-fix-sql",
         "pairs": 1,
-        "withPass": 0,
-        "withoutPass": 0,
-        "passRateWith": 0,
-        "passRateWithout": 0,
+        "withPass": 1,
+        "withoutPass": 1,
+        "passRateWith": 1,
+        "passRateWithout": 1,
         "diff": 0,
         "ci95": [
           -0.7934506856227626,
@@ -174,12 +315,27 @@
         ],
         "durationMs": {
           "pairs": 1,
-          "withMean": 1,
-          "withoutMean": 1,
+          "withMean": 556,
+          "withoutMean": 689,
+          "diff": -133,
+          "ci95": [
+            -133,
+            -133
+          ]
+        },
+        "placeboPairs": 1,
+        "placeboPass": 1,
+        "passRatePlacebo": 1,
+        "skillVsPlacebo": {
+          "pairs": 1,
+          "aPass": 1,
+          "bPass": 1,
+          "passRateA": 1,
+          "passRateB": 1,
           "diff": 0,
           "ci95": [
-            0,
-            0
+            -0.7934506856227626,
+            0.7934506856227626
           ]
         }
       }
@@ -230,7 +386,7 @@
         "source": "https://github.com/JuliusBrussee/caveman/blob/95227c7c981aa64e97c2398cb3d704e2612fe4b7/README.md (Six rocks table, Say less)",
         "dateRead": "2026-12-31",
         "testable": false,
-        "reason": "Untestable here: the claim is measured against a third arm ('Answer concisely.'), and skillclaim pairs only with-skill against without-skill. It also needs a live model; the local endpoint is down.",
+        "reason": "Untestable here: the claim is measured against a third 'Answer concisely.' baseline arm, and skillclaim only compares skill, a placebo skill folder and no skill.",
         "proposedTest": "Three arms: no instruction, 'Answer concisely.', and the /caveman skill; n=10 prompts; compare median output tokens."
       },
       {
@@ -276,26 +432,30 @@
         "quote": "Caveman make your AI agent say less and read less. Code stay exact. Brain still big.",
         "source": "https://github.com/JuliusBrussee/caveman/blob/95227c7c981aa64e97c2398cb3d704e2612fe4b7/README.md (intro)",
         "dateRead": "2026-12-31",
-        "verdict": "untestable",
+        "verdict": "not_supported",
         "metric": "tokensOutReductionPct",
         "op": ">=",
         "expected": 3,
         "tolerance": 0,
-        "observed": null,
-        "reason": "No with-skill run completed, so the claim was not tested: fetch failed"
+        "observed": 59.23,
+        "minPassRateWith": 1,
+        "observedPassRateWith": 0.5,
+        "pairs": 2,
+        "reason": "With-skill pass rate 0.5 is below the required 1."
       },
       {
         "id": "caveman-payload-verbatim",
         "quote": "Code, commands, paths, and error messages untouched, character for character",
         "source": "https://github.com/JuliusBrussee/caveman/blob/95227c7c981aa64e97c2398cb3d704e2612fe4b7/README.md (Say less: the caveman voice)",
         "dateRead": "2026-12-31",
-        "verdict": "untestable",
+        "verdict": "not_supported",
         "metric": "passRateWith",
         "op": ">=",
         "expected": 1,
         "tolerance": 0,
-        "observed": null,
-        "reason": "No with-skill run completed, so the claim was not tested: fetch failed"
+        "observed": 0.5,
+        "pairs": 2,
+        "reason": "Measured 0.5 compared with expected >= 1 (tolerance 0)."
       },
       {
         "id": "caveman-concise-baseline",
@@ -303,7 +463,7 @@
         "source": "https://github.com/JuliusBrussee/caveman/blob/95227c7c981aa64e97c2398cb3d704e2612fe4b7/README.md (Six rocks table, Say less)",
         "dateRead": "2026-12-31",
         "verdict": "untestable",
-        "reason": "Untestable here: the claim is measured against a third arm ('Answer concisely.'), and skillclaim pairs only with-skill against without-skill. It also needs a live model; the local endpoint is down."
+        "reason": "Untestable here: the claim is measured against a third 'Answer concisely.' baseline arm, and skillclaim only compares skill, a placebo skill folder and no skill."
       },
       {
         "id": "caveman-cheaper-sessions",

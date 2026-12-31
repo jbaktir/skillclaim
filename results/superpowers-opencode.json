@@ -1,0 +1,491 @@
+{
+  "tool": "skillclaim",
+  "schema": 2,
+  "version": "0.2.0",
+  "generatedAt": "2026-12-31T19:51:10.656Z",
+  "environment": {
+    "date": "2026-12-31T19:51:10.656Z",
+    "node": "v22.23.2",
+    "platform": "linux",
+    "release": "7.0.0-56-generic",
+    "arch": "x64",
+    "machine": "ubuntu",
+    "cpuModel": "AMD Ryzen 9 3900X 12-Core Processor",
+    "agent": {
+      "name": "opencode",
+      "version": "opencode opencode v2.6.4 (run --format json --auto)"
+    },
+    "model": "local/qwen4",
+    "temperature": null,
+    "seed": 42,
+    "runs": 1,
+    "arms": [
+      "skill",
+      "placebo",
+      "none"
+    ],
+    "promptMode": "none",
+    "skillLayout": "skills-dir",
+    "skill": {
+      "name": "superpowers",
+      "sha256": "d99826d54308ba6dcefa47d691d3fdbb69c24ff0994b56705be0ea66db86636f",
+      "sourceRepo": "https://github.com/obra/superpowers",
+      "sourceCommit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "license": "MIT"
+    }
+  },
+  "skill": {
+    "name": "superpowers",
+    "dir": "/home/joe/PROJECTS/skillclaim/.skillclaim-cache/superpowers"
+  },
+  "repo": "/home/joe/PROJECTS/skillclaim/benchmarks/superpowers/repo",
+  "tasksDir": "/home/joe/PROJECTS/skillclaim/benchmarks/superpowers/tasks",
+  "agent": "opencode",
+  "runs": 1,
+  "seed": 42,
+  "tasks": [
+    {
+      "id": "01-auto-trigger"
+    },
+    {
+      "id": "02-tdd"
+    }
+  ],
+  "runsData": [
+    {
+      "taskId": "01-auto-trigger",
+      "run": 1,
+      "arm": "none",
+      "withSkill": false,
+      "order": 1,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 12912,
+      "tokensIn": 41848,
+      "tokensOut": 650,
+      "costUsd": 0,
+      "error": "check exited with code 1: check failed: no superpowers skill load or skill tool call found in the session transcript"
+    },
+    {
+      "taskId": "01-auto-trigger",
+      "run": 1,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 2,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 13215,
+      "tokensIn": 40168,
+      "tokensOut": 797,
+      "costUsd": 0,
+      "error": "check exited with code 1: check failed: no superpowers skill load or skill tool call found in the session transcript"
+    },
+    {
+      "taskId": "01-auto-trigger",
+      "run": 1,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 3,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 9961,
+      "tokensIn": 26846,
+      "tokensOut": 403,
+      "costUsd": 0,
+      "error": "check exited with code 1: check failed: no superpowers skill load or skill tool call found in the session transcript"
+    },
+    {
+      "taskId": "02-tdd",
+      "run": 1,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 4,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 36388,
+      "tokensIn": 124484,
+      "tokensOut": 2508,
+      "costUsd": 0
+    },
+    {
+      "taskId": "02-tdd",
+      "run": 1,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 5,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 10219,
+      "tokensIn": 26897,
+      "tokensOut": 426,
+      "costUsd": 0,
+      "error": "check exited with code 1: check failed: no test covers average([]) in tests/; no edit to a test file in the session (test-first not observed)"
+    },
+    {
+      "taskId": "02-tdd",
+      "run": 1,
+      "arm": "none",
+      "withSkill": false,
+      "order": 6,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 16558,
+      "tokensIn": 56551,
+      "tokensOut": 797,
+      "costUsd": 0,
+      "error": "check exited with code 1: check failed: src/ was edited before tests/ (test-first not observed)"
+    }
+  ],
+  "summary": {
+    "pairs": 2,
+    "passes": {
+      "withSkill": 1,
+      "withoutSkill": 0
+    },
+    "passRate": {
+      "withSkill": 0.5,
+      "withoutSkill": 0,
+      "diff": 0.5,
+      "ci95": [
+        -0.2725727851131815,
+        0.9054687942657693
+      ]
+    },
+    "metrics": {
+      "durationMs": {
+        "pairs": 2,
+        "withMean": 24801.5,
+        "withoutMean": 14735,
+        "diff": 10066.5,
+        "ci95": [
+          303,
+          19830
+        ]
+      },
+      "tokensIn": {
+        "pairs": 2,
+        "withMean": 82326,
+        "withoutMean": 49199.5,
+        "diff": 33126.5,
+        "ci95": [
+          -1680,
+          67933
+        ]
+      },
+      "tokensOut": {
+        "pairs": 2,
+        "withMean": 1652.5,
+        "withoutMean": 723.5,
+        "diff": 929,
+        "ci95": [
+          147,
+          1711
+        ]
+      },
+      "costUsd": {
+        "pairs": 2,
+        "withMean": 0,
+        "withoutMean": 0,
+        "diff": 0,
+        "ci95": [
+          0,
+          0
+        ]
+      }
+    },
+    "placebo": {
+      "pairs": 2,
+      "passes": 0,
+      "passRate": 0,
+      "skillVsPlacebo": {
+        "pairs": 2,
+        "aPass": 1,
+        "bPass": 0,
+        "passRateA": 0.5,
+        "passRateB": 0,
+        "diff": 0.5,
+        "ci95": [
+          -0.2725727851131815,
+          0.9054687942657693
+        ]
+      },
+      "metrics": {
+        "durationMs": {
+          "pairs": 2,
+          "withMean": 24801.5,
+          "withoutMean": 10090,
+          "diff": 14711.5,
+          "ci95": [
+            3254,
+            26169
+          ]
+        },
+        "tokensIn": {
+          "pairs": 2,
+          "withMean": 82326,
+          "withoutMean": 26871.5,
+          "diff": 55454.5,
+          "ci95": [
+            13322,
+            97587
+          ]
+        },
+        "tokensOut": {
+          "pairs": 2,
+          "withMean": 1652.5,
+          "withoutMean": 414.5,
+          "diff": 1238,
+          "ci95": [
+            394,
+            2082
+          ]
+        },
+        "costUsd": {
+          "pairs": 2,
+          "withMean": 0,
+          "withoutMean": 0,
+          "diff": 0,
+          "ci95": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "perTask": [
+      {
+        "taskId": "01-auto-trigger",
+        "pairs": 1,
+        "withPass": 0,
+        "withoutPass": 0,
+        "passRateWith": 0,
+        "passRateWithout": 0,
+        "diff": 0,
+        "ci95": [
+          -0.7934506856227626,
+          0.7934506856227626
+        ],
+        "durationMs": {
+          "pairs": 1,
+          "withMean": 13215,
+          "withoutMean": 12912,
+          "diff": 303,
+          "ci95": [
+            303,
+            303
+          ]
+        },
+        "placeboPairs": 1,
+        "placeboPass": 0,
+        "passRatePlacebo": 0,
+        "skillVsPlacebo": {
+          "pairs": 1,
+          "aPass": 0,
+          "bPass": 0,
+          "passRateA": 0,
+          "passRateB": 0,
+          "diff": 0,
+          "ci95": [
+            -0.7934506856227626,
+            0.7934506856227626
+          ]
+        }
+      },
+      {
+        "taskId": "02-tdd",
+        "pairs": 1,
+        "withPass": 1,
+        "withoutPass": 0,
+        "passRateWith": 1,
+        "passRateWithout": 0,
+        "diff": 1,
+        "ci95": [
+          -0.12210872068194178,
+          1
+        ],
+        "durationMs": {
+          "pairs": 1,
+          "withMean": 36388,
+          "withoutMean": 16558,
+          "diff": 19830,
+          "ci95": [
+            19830,
+            19830
+          ]
+        },
+        "placeboPairs": 1,
+        "placeboPass": 0,
+        "passRatePlacebo": 0,
+        "skillVsPlacebo": {
+          "pairs": 1,
+          "aPass": 1,
+          "bPass": 0,
+          "passRateA": 1,
+          "passRateB": 0,
+          "diff": 1,
+          "ci95": [
+            -0.12210872068194178,
+            1
+          ]
+        }
+      }
+    ],
+    "verdict": "no clear pass-rate difference",
+    "verdictNote": "The 95% interval for the pass-rate difference includes zero."
+  },
+  "claim": {
+    "skill": "superpowers",
+    "sourceCommit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+    "claims": [
+      {
+        "id": "superpowers-auto-trigger",
+        "quote": "The skills trigger automatically, you don't need to do anything special.",
+        "source": "https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/README.md (How it works)",
+        "dateRead": "2026-12-31",
+        "testable": true,
+        "proposedTest": "Task 01: fix a bug without any skill named in the prompt; pass when opencode loads a superpowers skill (a skill tool call or a .claude/skills/ read) and the bug is fixed and node --test passes. Compared with the placebo arm (empty skill folders).",
+        "test": {
+          "metric": "passRateDiff",
+          "op": ">=",
+          "expected": 1,
+          "tolerance": 0,
+          "tasks": [
+            "01-auto-trigger"
+          ],
+          "minPassRateWith": 1
+        }
+      },
+      {
+        "id": "superpowers-checks-skills-first",
+        "quote": "The agent checks for relevant skills before any task. Mandatory workflows, not suggestions.",
+        "source": "https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/README.md (The Basic Workflow)",
+        "dateRead": "2026-12-31",
+        "testable": true,
+        "proposedTest": "Task 01: pass when the first superpowers skill load happens before the first file edit and the bug is fixed.",
+        "test": {
+          "metric": "passRateDiff",
+          "op": ">=",
+          "expected": 1,
+          "tolerance": 0,
+          "tasks": [
+            "01-auto-trigger"
+          ],
+          "minPassRateWith": 1
+        }
+      },
+      {
+        "id": "superpowers-tdd-enforced",
+        "quote": "Enforces RED-GREEN-REFACTOR: write failing test, watch it fail, write minimal code, watch it pass, commit. Deletes code written before tests.",
+        "source": "https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/README.md (The Basic Workflow, test-driven-development)",
+        "dateRead": "2026-12-31",
+        "testable": true,
+        "proposedTest": "Task 02: the prompt only reports the bug; pass when node --test passes, a test for average([]) exists, and the transcript shows the first edit to tests/ before the first edit to src/.",
+        "test": {
+          "metric": "passRateDiff",
+          "op": ">=",
+          "expected": 1,
+          "tolerance": 0,
+          "tasks": [
+            "02-tdd"
+          ],
+          "minPassRateWith": 1
+        }
+      },
+      {
+        "id": "superpowers-autonomous-hours",
+        "quote": "It's not uncommon for your agent to work autonomously for a couple hours at a time without deviating from the plan you put together.",
+        "source": "https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/README.md (How it works)",
+        "dateRead": "2026-12-31",
+        "testable": false,
+        "reason": "Untestable here: needs a long multi-hour or multi-turn session, subagents, or a live network capture of the visual companion behind a logged-in coding agent. The opencode adapter runs one short single-session task on a local model with no network telemetry and no subagents.",
+        "proposedTest": "Run a multi-task plan with the plugin on a real coding agent; measure plan-task completion rate and time without human input."
+      },
+      {
+        "id": "superpowers-telemetry-scope",
+        "quote": "It does not include any details about your project, prompt, or coding agent.",
+        "source": "https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/README.md (Visual companion telemetry)",
+        "dateRead": "2026-12-31",
+        "testable": false,
+        "reason": "Untestable here: needs a long multi-hour or multi-turn session, subagents, or a live network capture of the visual companion behind a logged-in coding agent. The opencode adapter runs one short single-session task on a local model with no network telemetry and no subagents.",
+        "proposedTest": "Run brainstorming with the visual companion in a fresh session behind a local proxy; pass when requests to the Prime Radiant host carry only a version string."
+      }
+    ],
+    "verdicts": [
+      {
+        "id": "superpowers-auto-trigger",
+        "quote": "The skills trigger automatically, you don't need to do anything special.",
+        "source": "https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/README.md (How it works)",
+        "dateRead": "2026-12-31",
+        "verdict": "not_supported",
+        "metric": "passRateDiff",
+        "op": ">=",
+        "expected": 1,
+        "tolerance": 0,
+        "observed": 0,
+        "minPassRateWith": 1,
+        "observedPassRateWith": 0,
+        "pairs": 2,
+        "reason": "Measured 0 compared with expected >= 1 (tolerance 0)."
+      },
+      {
+        "id": "superpowers-checks-skills-first",
+        "quote": "The agent checks for relevant skills before any task. Mandatory workflows, not suggestions.",
+        "source": "https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/README.md (The Basic Workflow)",
+        "dateRead": "2026-12-31",
+        "verdict": "not_supported",
+        "metric": "passRateDiff",
+        "op": ">=",
+        "expected": 1,
+        "tolerance": 0,
+        "observed": 0,
+        "minPassRateWith": 1,
+        "observedPassRateWith": 0,
+        "pairs": 2,
+        "reason": "Measured 0 compared with expected >= 1 (tolerance 0)."
+      },
+      {
+        "id": "superpowers-tdd-enforced",
+        "quote": "Enforces RED-GREEN-REFACTOR: write failing test, watch it fail, write minimal code, watch it pass, commit. Deletes code written before tests.",
+        "source": "https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/README.md (The Basic Workflow, test-driven-development)",
+        "dateRead": "2026-12-31",
+        "verdict": "supported",
+        "metric": "passRateDiff",
+        "op": ">=",
+        "expected": 1,
+        "tolerance": 0,
+        "observed": 1,
+        "minPassRateWith": 1,
+        "observedPassRateWith": 1,
+        "pairs": 2
+      },
+      {
+        "id": "superpowers-autonomous-hours",
+        "quote": "It's not uncommon for your agent to work autonomously for a couple hours at a time without deviating from the plan you put together.",
+        "source": "https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/README.md (How it works)",
+        "dateRead": "2026-12-31",
+        "verdict": "untestable",
+        "reason": "Untestable here: needs a long multi-hour or multi-turn session, subagents, or a live network capture of the visual companion behind a logged-in coding agent. The opencode adapter runs one short single-session task on a local model with no network telemetry and no subagents."
+      },
+      {
+        "id": "superpowers-telemetry-scope",
+        "quote": "It does not include any details about your project, prompt, or coding agent.",
+        "source": "https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/README.md (Visual companion telemetry)",
+        "dateRead": "2026-12-31",
+        "verdict": "untestable",
+        "reason": "Untestable here: needs a long multi-hour or multi-turn session, subagents, or a live network capture of the visual companion behind a logged-in coding agent. The opencode adapter runs one short single-session task on a local model with no network telemetry and no subagents."
+      }
+    ]
+  }
+}
