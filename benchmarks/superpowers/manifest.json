@@ -1,0 +1,66 @@
+{
+  "skill": "superpowers",
+  "description": "obra/superpowers: a software development methodology plugin made of 15 composable skills plus session hooks. This manifest pins the whole plugin and names the bootstrap skill (skills/using-superpowers) as the skill directory.",
+  "source": {
+    "url": "https://github.com/obra/superpowers",
+    "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+    "license": "MIT",
+    "path": "https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/README.md",
+    "readAt": "2026-12-31",
+    "skillPath": "skills/using-superpowers"
+  },
+  "reproduce": "Not run: every claim below is untestable with free local resources right now. See results/summary.md.",
+  "run": null,
+  "notes": [
+    "Superpowers claims are about plugin behavior: automatic skill triggering through session hooks, multi-step workflows, subagents, git worktrees, and long autonomous sessions.",
+    "Testing them needs a real coding agent with plugin/hook support and a multi-turn session. No such agent is logged in on this box, the local model endpoint is down, and the openai adapter is single-turn with no tool use.",
+    "No task was run, so there is no results JSON for superpowers yet. The claims and test designs are ready for when an agent is available."
+  ],
+  "claims": [
+    {
+      "id": "superpowers-auto-trigger",
+      "quote": "The skills trigger automatically, you don't need to do anything special.",
+      "source": "https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/README.md (How it works)",
+      "dateRead": "2026-12-31",
+      "testable": false,
+      "reason": "Untestable here: needs a coding agent that runs the plugin's SessionStart hook and supports the Skill tool (Claude Code, Codex, Gemini CLI and others). No agent CLI on this box is logged in, and the local model endpoint is down.",
+      "proposedTest": "For N fresh sessions, send a build request without naming any skill; pass when the session transcript shows the using-superpowers skill loaded before the first code edit. Compare against the same agent without the plugin."
+    },
+    {
+      "id": "superpowers-checks-skills-first",
+      "quote": "The agent checks for relevant skills before any task. Mandatory workflows, not suggestions.",
+      "source": "https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/README.md (The Basic Workflow)",
+      "dateRead": "2026-12-31",
+      "testable": false,
+      "reason": "Untestable here: needs a multi-turn, tool-using coding agent with the plugin installed. The local openai adapter is single-turn with no tool use, and no agent CLI is logged in.",
+      "proposedTest": "Run the same task set with and without the plugin; the check reads the session transcript and passes when a relevant skill is read before the first file edit."
+    },
+    {
+      "id": "superpowers-tdd-enforced",
+      "quote": "Enforces RED-GREEN-REFACTOR: write failing test, watch it fail, write minimal code, watch it pass, commit. Deletes code written before tests.",
+      "source": "https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/README.md (The Basic Workflow, test-driven-development)",
+      "dateRead": "2026-12-31",
+      "testable": false,
+      "reason": "Untestable here: needs a coding agent that can edit files, run tests and commit, plus the skill loaded. Free local resources on this box cannot run that agent now (no login, local model endpoint down).",
+      "proposedTest": "Small bug-fix tasks with a git repo and tests; check the transcript and git log for: test file changed before src file, at least one failing test run before the fix, a commit."
+    },
+    {
+      "id": "superpowers-autonomous-hours",
+      "quote": "It's not uncommon for your agent to work autonomously for a couple hours at a time without deviating from the plan you put together.",
+      "source": "https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/README.md (How it works)",
+      "dateRead": "2026-12-31",
+      "testable": false,
+      "reason": "Untestable here: needs long multi-hour sessions on a tool-using coding agent with subagents, which means a logged-in agent or a paid API. Neither is available for free locally, and the local model endpoint is down.",
+      "proposedTest": "Run a multi-task plan with the plugin on a real coding agent; measure plan-task completion rate and time without human input."
+    },
+    {
+      "id": "superpowers-telemetry-scope",
+      "quote": "It does not include any details about your project, prompt, or coding agent.",
+      "source": "https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/README.md (Visual companion telemetry)",
+      "dateRead": "2026-12-31",
+      "testable": false,
+      "reason": "Untestable here: needs a real brainstorming session with the visual companion running behind a network capture, which needs a logged-in coding agent. The local model endpoint is down.",
+      "proposedTest": "Run brainstorming with the visual companion in a fresh session behind a local proxy; pass when requests to the Prime Radiant host carry only a version string."
+    }
+  ]
+}

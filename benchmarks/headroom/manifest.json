@@ -1,0 +1,122 @@
+{
+  "skill": "headroom",
+  "description": "Portable token-reduction skill (roman-ryzenadvanced/headroom-skill), a re-implementation of the Headroom transforms as stdlib Python helpers plus agent rules.",
+  "source": {
+    "url": "https://github.com/roman-ryzenadvanced/headroom-skill",
+    "commit": "118466d7737ebc42806c331e44bd251b5222d59b",
+    "license": "Apache-2.0",
+    "path": "https://github.com/roman-ryzenadvanced/headroom-skill/blob/118466d7737ebc42806c331e44bd251b5222d59b/README.md",
+    "readAt": "2026-12-31",
+    "skillPath": "."
+  },
+  "reproduce": "node dist/cli.js benchmark headroom",
+  "run": {
+    "agent": "command",
+    "agentCmd": "node {benchmarks}/headroom/agent.mjs",
+    "tasks": "{benchmarks}/headroom/tasks",
+    "repo": "{benchmarks}/headroom/repo",
+    "runs": 3,
+    "seed": 42,
+    "timeoutMs": 60000,
+    "checkTimeoutMs": 30000
+  },
+  "notes": [
+    "The agent is a fixed local script, not a model. Without the skill it copies the tool output; with the skill it runs the skill's helper script for that content type. This tests the helper scripts, not whether a model chooses to use them.",
+    "Tokens are whitespace-split words, a neutral proxy. The skill estimates tokens as chars/4; that estimator is not used here.",
+    "The fixtures are synthetic (120 grep lines, 200 JSON rows, an 80-test pytest log, a 9-function Python file). They are not the upstream Headroom benchmark datasets."
+  ],
+  "claims": [
+    {
+      "id": "headroom-fewer-tokens",
+      "quote": "60–95% fewer tokens · no proxy required · drop-in agent rules · helper scripts · reversible",
+      "source": "https://github.com/roman-ryzenadvanced/headroom-skill/blob/118466d7737ebc42806c331e44bd251b5222d59b/README.md (header)",
+      "dateRead": "2026-12-31",
+      "testable": true,
+      "test": {
+        "metric": "tokensOutReductionPct",
+        "op": ">=",
+        "expected": 60,
+        "tolerance": 0,
+        "description": "Output words with the skill scripts must be at least 60% lower than the raw tool output across the 4 fixture tasks."
+      }
+    },
+    {
+      "id": "headroom-json-rows",
+      "quote": "Compress a 1000-row JSON tool result to ~50 most informative rows",
+      "source": "https://github.com/roman-ryzenadvanced/headroom-skill/blob/118466d7737ebc42806c331e44bd251b5222d59b/README.md (Get started, helper scripts)",
+      "dateRead": "2026-12-31",
+      "testable": true,
+      "test": {
+        "metric": "passRateWith",
+        "op": ">=",
+        "expected": 1,
+        "tolerance": 0,
+        "tasks": ["03-json-compress"],
+        "description": "Given 200 JSON rows, the check passes when out.txt is valid JSON with at most 60 rows, all 4 error rows kept, and at least 60% fewer words. The fixture is 200 rows, not 1000, so the row cap is the claim's ~50 plus slack."
+      }
+    },
+    {
+      "id": "headroom-log-errors",
+      "quote": "Keep errors / stack traces / summary; drop passing tests",
+      "source": "https://github.com/roman-ryzenadvanced/headroom-skill/blob/118466d7737ebc42806c331e44bd251b5222d59b/README.md (six Headroom transforms table, LogCompressor)",
+      "dateRead": "2026-12-31",
+      "testable": true,
+      "test": {
+        "metric": "passRateWith",
+        "op": ">=",
+        "expected": 1,
+        "tolerance": 0,
+        "tasks": ["01-log-compress"],
+        "description": "Check passes when out.txt keeps both failing test names, the AssertionError and ValueError traceback lines, the summary line, has no PASSED lines, and is at least 40% smaller in words."
+      }
+    },
+    {
+      "id": "headroom-search-bm25",
+      "quote": "BM25-style relevance selection over grep/ripgrep output",
+      "source": "https://github.com/roman-ryzenadvanced/headroom-skill/blob/118466d7737ebc42806c331e44bd251b5222d59b/README.md (six Headroom transforms table, SearchCompressor)",
+      "dateRead": "2026-12-31",
+      "testable": true,
+      "test": {
+        "metric": "passRateWith",
+        "op": ">=",
+        "expected": 1,
+        "tolerance": 0,
+        "tasks": ["02-search-compress"],
+        "description": "Check passes when out.txt keeps all 8 lines relevant to the query, has at most 60 lines, and is at least 50% smaller in words."
+      }
+    },
+    {
+      "id": "headroom-code-signatures",
+      "quote": "AST-aware code compression (signatures kept, bodies cut)",
+      "source": "https://github.com/roman-ryzenadvanced/headroom-skill/blob/118466d7737ebc42806c331e44bd251b5222d59b/README.md (six Headroom transforms table, CodeCompressor)",
+      "dateRead": "2026-12-31",
+      "testable": true,
+      "test": {
+        "metric": "passRateWith",
+        "op": ">=",
+        "expected": 1,
+        "tolerance": 0,
+        "tasks": ["04-code-compress"],
+        "description": "Check passes when out.txt keeps the 4 imports and all 9 function signatures, drops function body statements, and is at least 40% smaller in words."
+      }
+    },
+    {
+      "id": "headroom-verbosity-output",
+      "quote": "Model output (verbosity L2) | baseline | −25–30% | ~28%",
+      "source": "https://github.com/roman-ryzenadvanced/headroom-skill/blob/118466d7737ebc42806c331e44bd251b5222d59b/README.md (What you get table)",
+      "dateRead": "2026-12-31",
+      "testable": false,
+      "reason": "Untestable here: needs a live LLM answering prompts with and without the verbosity prompt. The local model endpoint at 127.0.0.1:18020 is down (the qwen4 container exits with a CUDA out-of-memory error), and no paid API is used.",
+      "proposedTest": "Ask the same N prompts with and without prompts/verbosity_steering.md at level 2, compare output tokens."
+    },
+    {
+      "id": "headroom-upstream-ratios",
+      "quote": "Realistic savings on common agent workloads (numbers from the upstream Headroom benchmarks; the portable skill targets the same ratios)",
+      "source": "https://github.com/roman-ryzenadvanced/headroom-skill/blob/118466d7737ebc42806c331e44bd251b5222d59b/README.md (What you get)",
+      "dateRead": "2026-12-31",
+      "testable": false,
+      "reason": "Untestable here as stated: the upstream workload datasets (100-result code search, SRE incident log, GitHub issue triage JSON) are not shipped with this skill or with skillclaim, so the exact before/after numbers cannot be reproduced. The headroom-fewer-tokens test measures the same promise on our own synthetic fixtures instead.",
+      "proposedTest": "Publish the upstream input files and rerun the matching helper scripts on them."
+    }
+  ]
+}

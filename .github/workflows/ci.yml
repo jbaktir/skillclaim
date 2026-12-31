@@ -1,4 +1,4 @@
-name: ci
+name: skillclaim ci
 on:
   push:
   pull_request:
@@ -6,6 +6,7 @@ permissions:
   contents: read
 jobs:
   test:
+    name: node ${{ matrix.node }}
     runs-on: ubuntu-latest
     strategy:
       matrix:
@@ -20,3 +21,7 @@ jobs:
       - run: npm run build
       - run: npm test
       - run: bash scripts/gate.sh
+      - name: Verify committed results
+        run: |
+          node dist/cli.js verify results/headroom-command.json
+          node dist/cli.js verify results/caveman-openai.json

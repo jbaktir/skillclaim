@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "lockedAt": "2026-12-31",
+  "skills": {
+    "caveman": {
+      "repo": "JuliusBrussee/caveman",
+      "url": "https://github.com/JuliusBrussee/caveman",
+      "commit": "95227c7c981aa64e97c2398cb3d704e2612fe4b7",
+      "license": "Apache-2.0",
+      "skillPath": "skills/caveman",
+      "readmePath": "README.md",
+      "files": {
+        "README.md": "c329f25f4eb4faa59c975ddf64df901492c64c4e817056ace990e8407a7ed838",
+        "skills/caveman/SKILL.md": "415d43518f2b1a9498c15a445d4657117b129ee5e81b19454ce348439cc6672b",
+        "skills/ultracave/SKILL.md": "a8da5b0b3501b853e1b98f2ae09fe8dc9c0edf481b1d3fa9529f8557011c1ef8"
+      }
+    },
+    "headroom": {
+      "repo": "roman-ryzenadvanced/headroom-skill",
+      "url": "https://github.com/roman-ryzenadvanced/headroom-skill",
+      "commit": "118466d7737ebc42806c331e44bd251b5222d59b",
+      "license": "Apache-2.0",
+      "skillPath": ".",
+      "readmePath": "README.md",
+      "files": {
+        "README.md": "990dfb208e83ae5207b0e22320576c9760f2067431dd8c587f55458ea7907255",
+        "SKILL.md": "b202b09e29056967a04a3cd74bfd05218dcb867d84c8bd5db8946eb51b2cfdbc",
+        "scripts/_common.py": "aa26858e3fd2ef3ee510d3fcf8855686f3016ad82c9f00b565cf928fd28c4352",
+        "scripts/smart_crusher.py": "7f10392d6a009823c3b14072a10ec40516b483c30161bedd42336361db7a92c6",
+        "scripts/log_compressor.py": "a8ad2892a44b5383c98336238430d0645e673172416a2732797f39a6b92112a8",
+        "scripts/search_compressor.py": "464f516a93fc09a3a05e9fd8109e8dcd12483299f089d100adc1d93949d9eda3",
+        "scripts/code_compressor.py": "58cf26b9073ac9d7c8d6d76cc5d37e58a3dcdd65c9e56ee25171aec45e2b661d",
+        "scripts/context_manager.py": "2cfbc46906cf238b5ee5fb79c1820f32e99154d305a9f6aea4374f88d37f3912"
+      }
+    },
+    "superpowers": {
+      "repo": "obra/superpowers",
+      "url": "https://github.com/obra/superpowers",
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "license": "MIT",
+      "skillPath": "skills",
+      "readmePath": "README.md",
+      "files": {
+        "README.md": "94f302213aebc9689d58231057eaa80fdedfc4f2e348981378967a77d97d455a",
+        "skills/using-superpowers/SKILL.md": "82c5c8866ad7f5dd4440ce66bd7806ba48a2f13771beae5cf112e53f08fe36ba",
+        "skills/test-driven-development/SKILL.md": "64b03fce4aee5a97a93160cea8111f3ba13a17b7c001db4bd5836d67fd10705d",
+        "skills/brainstorming/SKILL.md": "76fc1645fc9f1d0945e523808d7cbcc4df5edc03dfa6b634f52bc20d7f7733d3",
+        "skills/systematic-debugging/SKILL.md": "4dde5f76c1be1fa303299b7396dfe628ea91ed46e77287886894192647ef7ea8"
+      }
+    }
+  }
+}
