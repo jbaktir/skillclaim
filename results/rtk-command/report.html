@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>skillclaim report - rtk</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 32px 20px 64px; font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #17202a; background: #f4f6f8; }
+  main { max-width: 980px; margin: 0 auto; }
+  h1 { font-size: 26px; margin: 0 0 4px; }
+  h2 { font-size: 17px; margin: 32px 0 10px; }
+  .sub { color: #5b6b7b; margin: 0 0 24px; word-break: break-word; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+  .card { background: #fff; border: 1px solid #dde3ea; border-radius: 10px; padding: 16px; }
+  .card .k { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: #5b6b7b; }
+  .card .v { font-size: 24px; font-weight: 650; margin-top: 4px; }
+  .card .s { font-size: 13px; color: #5b6b7b; margin-top: 2px; }
+  .panel { background: #fff; border: 1px solid #dde3ea; border-radius: 10px; padding: 16px; }
+  .good { color: #16794a; }
+  .bad { color: #b3261e; }
+  .neutral { color: #5b6b7b; }
+  .muted { color: #7b8a99; }
+  .err { color: #b3261e; font-size: 12px; max-width: 280px; word-break: break-word; }
+  .pill { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+  .pill.pass { background: #e3f4ea; color: #16794a; }
+  .pill.fail { background: #fbe6e4; color: #b3261e; }
+  .bar-row { display: grid; grid-template-columns: 90px 1fr 60px; align-items: center; gap: 10px; margin: 8px 0; }
+  .bar-track { height: 14px; background: #eef2f6; border-radius: 7px; overflow: hidden; }
+  .bar-fill { height: 100%; background: #3b6fd4; border-radius: 7px; }
+  .bar-value { font-variant-numeric: tabular-nums; text-align: right; }
+  table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #dde3ea; border-radius: 10px; overflow: hidden; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #eef2f6; font-variant-numeric: tabular-nums; }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: #5b6b7b; background: #f8fafc; }
+  tr:last-child td { border-bottom: 0; }
+  details { margin-top: 8px; }
+  summary { cursor: pointer; color: #3b6fd4; }
+  footer { margin-top: 36px; font-size: 12px; color: #7b8a99; }
+  code { background: #eef2f6; padding: 1px 5px; border-radius: 4px; font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>skillclaim report</h1>
+  <p class="sub">Skill <strong>rtk</strong> &middot; agent <code>command</code> &middot; 1 run(s) per arm per task &middot; seed 42 &middot; 2026-12-31T20:27:47.466Z<br>repo <code>/home/joe/PROJECTS/skillclaim/benchmarks/rtk/repo</code></p>
+
+  <div class="cards">
+    <div class="card"><div class="k">Verdict (pass rate)</div><div class="v good">helped</div><div class="s">The 95% interval for the pass-rate difference is above zero.</div></div>
+    <div class="card"><div class="k">Pass rate with skill</div><div class="v">66.7%</div><div class="s">6 of 9 paired runs</div></div>
+    <div class="card"><div class="k">Pass rate without skill</div><div class="v">11.1%</div><div class="s">1 of 9 paired runs</div></div>
+    <div class="card"><div class="k">Difference</div><div class="v good">+55.6%</div><div class="s">95% CI [16.6%, 76.5%]</div></div>
+    <div class="card"><div class="k">Placebo pass rate</div><div class="v">11.1%</div><div class="s">1 of 9 pairs with an empty skill folder</div></div>
+    <div class="card"><div class="k">Skill vs placebo</div><div class="v good">+55.6%</div><div class="s">95% CI [16.6%, 76.5%]</div></div>
+  </div>
+
+  <h2>Pass rate</h2>
+  <div class="panel">
+    <div class="bar-row"><span class="bar-label">without</span><div class="bar-track"><div class="bar-fill" style="width:16.7%"></div></div><span class="bar-value">11.1%</span></div>
+    <div class="bar-row"><span class="bar-label">placebo</span><div class="bar-track"><div class="bar-fill" style="width:16.7%"></div></div><span class="bar-value">11.1%</span></div>
+    <div class="bar-row"><span class="bar-label">with skill</span><div class="bar-track"><div class="bar-fill" style="width:100.0%"></div></div><span class="bar-value">66.7%</span></div>
+  </div>
+
+  <h2>Per task</h2>
+  <table>
+    <thead><tr><th>Task</th><th>Pairs</th><th>Pass none</th><th>Pass placebo</th><th>Pass skill</th><th>Skill vs none</th><th>Skill vs placebo</th><th>95% CI (skill vs none)</th></tr></thead>
+    <tbody>
+<tr><td>01-git-status</td><td>1</td><td>0/1</td><td>0/1</td><td>1/1</td><td class="good">+100.0%</td><td>+100.0%</td><td>[-12.2%, 100.0%]</td></tr>
+<tr><td>02-git-diff</td><td>1</td><td>0/1</td><td>0/1</td><td>0/1</td><td class="">0.0%</td><td>0.0%</td><td>[-79.3%, 79.3%]</td></tr>
+<tr><td>03-git-log</td><td>1</td><td>0/1</td><td>0/1</td><td>1/1</td><td class="good">+100.0%</td><td>+100.0%</td><td>[-12.2%, 100.0%]</td></tr>
+<tr><td>04-npm-test</td><td>1</td><td>0/1</td><td>0/1</td><td>1/1</td><td class="good">+100.0%</td><td>+100.0%</td><td>[-12.2%, 100.0%]</td></tr>
+<tr><td>05-ls-r</td><td>1</td><td>0/1</td><td>0/1</td><td>0/1</td><td class="">0.0%</td><td>0.0%</td><td>[-79.3%, 79.3%]</td></tr>
+<tr><td>06-long-log</td><td>1</td><td>0/1</td><td>0/1</td><td>1/1</td><td class="good">+100.0%</td><td>+100.0%</td><td>[-12.2%, 100.0%]</td></tr>
+<tr><td>07-max-cut</td><td>1</td><td>0/1</td><td>0/1</td><td>1/1</td><td class="good">+100.0%</td><td>+100.0%</td><td>[-12.2%, 100.0%]</td></tr>
+<tr><td>08-latency</td><td>1</td><td>0/1</td><td>0/1</td><td>0/1</td><td class="">0.0%</td><td>0.0%</td><td>[-79.3%, 79.3%]</td></tr>
+<tr><td>09-opencode</td><td>1</td><td>1/1</td><td>1/1</td><td>1/1</td><td class="">0.0%</td><td>0.0%</td><td>[-79.3%, 79.3%]</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Cost in time, tokens and money</h2>
+  <table>
+    <thead><tr><th>Metric (per run)</th><th>Without skill</th><th>With skill</th><th>Diff</th><th>95% CI (bootstrap)</th></tr></thead>
+    <tbody>
+<tr><td>Wall time (ms)</td><td>1.02 s</td><td>1.20 s</td><td>+172.1</td><td>[-63 ms, 549 ms]</td></tr>
+<tr><td>Tokens in</td><td>19524</td><td>19508</td><td>-16.0</td><td>[-16, -16]</td></tr>
+<tr><td>Tokens out</td><td>1042</td><td>138</td><td>-904.3</td><td>[-2450, -46]</td></tr>
+<tr><td>Cost (USD)</td><td>0.0000</td><td>0.0000</td><td>0.0000</td><td>[0.0000, 0.0000]</td></tr>
+    </tbody>
+  </table>
+
+  <h2>What was measured</h2>
+  <div class="panel">
+    <p>Each task ran with the skill installed at <code>.claude/skills/rtk/</code>, without a skill folder (none), and with an empty skill folder and the same prompt (placebo), in an order shuffled with seed 42. Each run used a fresh copy of the repository and was scored by the task's own check command (exit code 0 = pass). No LLM judge was used. The placebo arm shows how much lift comes from task noise, prompt framing and ordering alone.</p>
+    <p class="muted">The 95% interval for the pass-rate difference uses Newcombe's paired hybrid score method. Intervals for time, tokens and cost use a paired bootstrap (2000 samples). Small sample sizes (few tasks or few runs) give wide intervals. Treat the result as a signal, not proof.</p>
+  </div>
+
+  <h2>Environment</h2>
+  <div class="panel">
+    <p>Date <code>2026-12-31T20:27:47.466Z</code> &middot; node <code>v22.23.2</code> &middot; linux 7.0.0-56-generic x64 &middot; machine <code>ubuntu</code></p>
+    <p>Agent <code>command</code> (command: node /home/joe/PROJECTS/skillclaim/benchmarks/rtk/agent.mjs) &middot; model <code>n/a</code> &middot; temperature n/a &middot; seed 42 &middot; 1 run(s)/arm</p>
+    <p>Skill <code>rtk</code> &middot; SKILL.md sha256 <code>472c46ab6db7f6c9ca31bd2a6eb445c20f4aeb9128af3c29978c93586b1c0d53</code> &middot; source commit <code>33b7d8bbf049665a2092c3b2817087635f9ebe6f</code> &middot; license Apache-2.0 + BUSL-1.1 (default rtk and rtk-proxy); benchmarks use the Apache-2.0 rtk-oss binary only</p>
+  </div>
+
+  <h2>All runs (27)</h2>
+  <details>
+    <summary>Show run details</summary>
+    <table>
+      <thead><tr><th>Task</th><th>Run</th><th>Arm</th><th>Result</th><th>Time</th><th>Tok in</th><th>Tok out</th><th>Cost</th><th>Note</th></tr></thead>
+      <tbody>
+<tr><td>01-git-status</td><td>1</td><td>none</td><td><span class="pill fail">FAIL</span></td><td>151 ms</td><td>-</td><td>415</td><td>$0.0000</td><td class="err">check exited with code 1: check failed: command ran without rtk</td></tr>
+<tr><td>01-git-status</td><td>1</td><td>skill</td><td><span class="pill pass">PASS</span></td><td>147 ms</td><td>-</td><td>91</td><td>$0.0000</td><td class="err"></td></tr>
+<tr><td>01-git-status</td><td>1</td><td>placebo</td><td><span class="pill fail">FAIL</span></td><td>151 ms</td><td>-</td><td>415</td><td>$0.0000</td><td class="err">check exited with code 1: check failed: command ran without rtk</td></tr>
+<tr><td>02-git-diff</td><td>1</td><td>skill</td><td><span class="pill fail">FAIL</span></td><td>128 ms</td><td>-</td><td>262</td><td>$0.0000</td><td class="err">check exited with code 1: check failed: cut 2.96% is below 20%</td></tr>
+<tr><td>02-git-diff</td><td>1</td><td>placebo</td><td><span class="pill fail">FAIL</span></td><td>122 ms</td><td>-</td><td>270</td><td>$0.0000</td><td class="err">check exited with code 1: check failed: command ran without rtk</td></tr>
+<tr><td>02-git-diff</td><td>1</td><td>none</td><td><span class="pill fail">FAIL</span></td><td>193 ms</td><td>-</td><td>270</td><td>$0.0000</td><td class="err">check exited with code 1: check failed: command ran without rtk</td></tr>
+<tr><td>03-git-log</td><td>1</td><td>none</td><td><span class="pill fail">FAIL</span></td><td>146 ms</td><td>-</td><td>713</td><td>$0.0000</td><td class="err">check exited with code 1: check failed: command ran without rtk</td></tr>
+<tr><td>03-git-log</td><td>1</td><td>placebo</td><td><span class="pill fail">FAIL</span></td><td>125 ms</td><td>-</td><td>713</td><td>$0.0000</td><td class="err">check exited with code 1: check failed: command ran without rtk</td></tr>
+<tr><td>03-git-log</td><td>1</td><td>skill</td><td><span class="pill pass">PASS</span></td><td>185 ms</td><td>-</td><td>150</td><td>$0.0000</td><td class="err"></td></tr>
+<tr><td>04-npm-test</td><td>1</td><td>none</td><td><span class="pill fail">FAIL</span></td><td>632 ms</td><td>-</td><td>626</td><td>$0.0000</td><td class="err">check exited with code 1: check failed: command ran without rtk</td></tr>
+<tr><td>04-npm-test</td><td>1</td><td>placebo</td><td><span class="pill fail">FAIL</span></td><td>436 ms</td><td>-</td><td>626</td><td>$0.0000</td><td class="err">check exited with code 1: check failed: command ran without rtk</td></tr>
+<tr><td>04-npm-test</td><td>1</td><td>skill</td><td><span class="pill pass">PASS</span></td><td>465 ms</td><td>-</td><td>58</td><td>$0.0000</td><td class="err"></td></tr>
+<tr><td>05-ls-r</td><td>1</td><td>placebo</td><td><span class="pill fail">FAIL</span></td><td>178 ms</td><td>-</td><td>103</td><td>$0.0000</td><td class="err">check exited with code 1: check failed: command ran without rtk</td></tr>
+<tr><td>05-ls-r</td><td>1</td><td>skill</td><td><span class="pill fail">FAIL</span></td><td>156 ms</td><td>-</td><td>103</td><td>$0.0000</td><td class="err">check exited with code 1: check failed: cut 0% is below 20%</td></tr>
+<tr><td>05-ls-r</td><td>1</td><td>none</td><td><span class="pill fail">FAIL</span></td><td>171 ms</td><td>-</td><td>103</td><td>$0.0000</td><td class="err">check exited with code 1: check failed: command ran without rtk</td></tr>
+<tr><td>06-long-log</td><td>1</td><td>none</td><td><span class="pill fail">FAIL</span></td><td>216 ms</td><td>-</td><td>7036</td><td>$0.0000</td><td class="err">check exited with code 1: check failed: command ran without rtk</td></tr>
+<tr><td>06-long-log</td><td>1</td><td>placebo</td><td><span class="pill fail">FAIL</span></td><td>185 ms</td><td>-</td><td>7036</td><td>$0.0000</td><td class="err">check exited with code 1: check failed: command ran without rtk</td></tr>
+<tr><td>06-long-log</td><td>1</td><td>skill</td><td><span class="pill pass">PASS</span></td><td>222 ms</td><td>-</td><td>241</td><td>$0.0000</td><td class="err"></td></tr>
+<tr><td>07-max-cut</td><td>1</td><td>placebo</td><td><span class="pill fail">FAIL</span></td><td>730 ms</td><td>-</td><td>0</td><td>$0.0000</td><td class="err">check exited with code 1: check failed: max-cut ran without rtk</td></tr>
+<tr><td>07-max-cut</td><td>1</td><td>skill</td><td><span class="pill pass">PASS</span></td><td>743 ms</td><td>-</td><td>96.57</td><td>$0.0000</td><td class="err"></td></tr>
+<tr><td>07-max-cut</td><td>1</td><td>none</td><td><span class="pill fail">FAIL</span></td><td>858 ms</td><td>-</td><td>0</td><td>$0.0000</td><td class="err">check exited with code 1: check failed: max-cut ran without rtk</td></tr>
+<tr><td>08-latency</td><td>1</td><td>none</td><td><span class="pill fail">FAIL</span></td><td>266 ms</td><td>-</td><td>4</td><td>$0.0000</td><td class="err">check exited with code 1: check failed: latency ran without rtk</td></tr>
+<tr><td>08-latency</td><td>1</td><td>placebo</td><td><span class="pill fail">FAIL</span></td><td>359 ms</td><td>-</td><td>8</td><td>$0.0000</td><td class="err">check exited with code 1: check failed: latency ran without rtk</td></tr>
+<tr><td>08-latency</td><td>1</td><td>skill</td><td><span class="pill fail">FAIL</span></td><td>671 ms</td><td>-</td><td>25</td><td>$0.0000</td><td class="err">check exited with code 1: check failed: average 25.25 ms is over 25 ms</td></tr>
+<tr><td>09-opencode</td><td>1</td><td>skill</td><td><span class="pill pass">PASS</span></td><td>8.06 s</td><td>19508</td><td>213</td><td>$0.0000</td><td class="err"></td></tr>
+<tr><td>09-opencode</td><td>1</td><td>placebo</td><td><span class="pill pass">PASS</span></td><td>8.01 s</td><td>19832</td><td>236</td><td>$0.0000</td><td class="err"></td></tr>
+<tr><td>09-opencode</td><td>1</td><td>none</td><td><span class="pill pass">PASS</span></td><td>6.59 s</td><td>19524</td><td>211</td><td>$0.0000</td><td class="err"></td></tr>
+      </tbody>
+    </table>
+  </details>
+
+  <footer>Generated locally by skillclaim 0.2.0. No telemetry. No network calls except the configured agent and model.</footer>
+</main>
+</body>
+</html>

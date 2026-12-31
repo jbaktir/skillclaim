@@ -1,0 +1,1156 @@
+{
+  "tool": "skillclaim",
+  "schema": 2,
+  "version": "0.2.0",
+  "generatedAt": "2026-12-31T20:27:47.466Z",
+  "environment": {
+    "date": "2026-12-31T20:27:47.466Z",
+    "node": "v22.23.2",
+    "platform": "linux",
+    "release": "7.0.0-56-generic",
+    "arch": "x64",
+    "machine": "ubuntu",
+    "cpuModel": "AMD Ryzen 9 3900X 12-Core Processor",
+    "agent": {
+      "name": "command",
+      "version": "command: node /home/joe/PROJECTS/skillclaim/benchmarks/rtk/agent.mjs"
+    },
+    "model": null,
+    "temperature": null,
+    "seed": 42,
+    "runs": 1,
+    "arms": [
+      "skill",
+      "placebo",
+      "none"
+    ],
+    "promptMode": "mention",
+    "skillLayout": "none",
+    "skill": {
+      "name": "rtk",
+      "sha256": "472c46ab6db7f6c9ca31bd2a6eb445c20f4aeb9128af3c29978c93586b1c0d53",
+      "sourceRepo": "https://github.com/rtk-ai/rtk",
+      "sourceCommit": "33b7d8bbf049665a2092c3b2817087635f9ebe6f",
+      "license": "Apache-2.0 + BUSL-1.1 (default rtk and rtk-proxy); benchmarks use the Apache-2.0 rtk-oss binary only"
+    }
+  },
+  "skill": {
+    "name": "rtk",
+    "dir": "/home/joe/PROJECTS/skillclaim/.skillclaim-cache/rtk"
+  },
+  "repo": "/home/joe/PROJECTS/skillclaim/benchmarks/rtk/repo",
+  "tasksDir": "/home/joe/PROJECTS/skillclaim/benchmarks/rtk/tasks",
+  "agent": "command",
+  "runs": 1,
+  "seed": 42,
+  "tasks": [
+    {
+      "id": "01-git-status"
+    },
+    {
+      "id": "02-git-diff"
+    },
+    {
+      "id": "03-git-log"
+    },
+    {
+      "id": "04-npm-test"
+    },
+    {
+      "id": "05-ls-r"
+    },
+    {
+      "id": "06-long-log"
+    },
+    {
+      "id": "07-max-cut"
+    },
+    {
+      "id": "08-latency"
+    },
+    {
+      "id": "09-opencode"
+    }
+  ],
+  "runsData": [
+    {
+      "taskId": "01-git-status",
+      "run": 1,
+      "arm": "none",
+      "withSkill": false,
+      "order": 1,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 151,
+      "tokensIn": null,
+      "tokensOut": 415,
+      "costUsd": 0,
+      "error": "check exited with code 1: check failed: command ran without rtk"
+    },
+    {
+      "taskId": "01-git-status",
+      "run": 1,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 2,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 147,
+      "tokensIn": null,
+      "tokensOut": 91,
+      "costUsd": 0
+    },
+    {
+      "taskId": "01-git-status",
+      "run": 1,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 3,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 151,
+      "tokensIn": null,
+      "tokensOut": 415,
+      "costUsd": 0,
+      "error": "check exited with code 1: check failed: command ran without rtk"
+    },
+    {
+      "taskId": "02-git-diff",
+      "run": 1,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 4,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 128,
+      "tokensIn": null,
+      "tokensOut": 262,
+      "costUsd": 0,
+      "error": "check exited with code 1: check failed: cut 2.96% is below 20%"
+    },
+    {
+      "taskId": "02-git-diff",
+      "run": 1,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 5,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 122,
+      "tokensIn": null,
+      "tokensOut": 270,
+      "costUsd": 0,
+      "error": "check exited with code 1: check failed: command ran without rtk"
+    },
+    {
+      "taskId": "02-git-diff",
+      "run": 1,
+      "arm": "none",
+      "withSkill": false,
+      "order": 6,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 193,
+      "tokensIn": null,
+      "tokensOut": 270,
+      "costUsd": 0,
+      "error": "check exited with code 1: check failed: command ran without rtk"
+    },
+    {
+      "taskId": "03-git-log",
+      "run": 1,
+      "arm": "none",
+      "withSkill": false,
+      "order": 7,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 146,
+      "tokensIn": null,
+      "tokensOut": 713,
+      "costUsd": 0,
+      "error": "check exited with code 1: check failed: command ran without rtk"
+    },
+    {
+      "taskId": "03-git-log",
+      "run": 1,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 8,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 125,
+      "tokensIn": null,
+      "tokensOut": 713,
+      "costUsd": 0,
+      "error": "check exited with code 1: check failed: command ran without rtk"
+    },
+    {
+      "taskId": "03-git-log",
+      "run": 1,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 9,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 185,
+      "tokensIn": null,
+      "tokensOut": 150,
+      "costUsd": 0
+    },
+    {
+      "taskId": "04-npm-test",
+      "run": 1,
+      "arm": "none",
+      "withSkill": false,
+      "order": 10,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 632,
+      "tokensIn": null,
+      "tokensOut": 626,
+      "costUsd": 0,
+      "error": "check exited with code 1: check failed: command ran without rtk"
+    },
+    {
+      "taskId": "04-npm-test",
+      "run": 1,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 11,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 436,
+      "tokensIn": null,
+      "tokensOut": 626,
+      "costUsd": 0,
+      "error": "check exited with code 1: check failed: command ran without rtk"
+    },
+    {
+      "taskId": "04-npm-test",
+      "run": 1,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 12,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 465,
+      "tokensIn": null,
+      "tokensOut": 58,
+      "costUsd": 0
+    },
+    {
+      "taskId": "05-ls-r",
+      "run": 1,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 13,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 178,
+      "tokensIn": null,
+      "tokensOut": 103,
+      "costUsd": 0,
+      "error": "check exited with code 1: check failed: command ran without rtk"
+    },
+    {
+      "taskId": "05-ls-r",
+      "run": 1,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 14,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 156,
+      "tokensIn": null,
+      "tokensOut": 103,
+      "costUsd": 0,
+      "error": "check exited with code 1: check failed: cut 0% is below 20%"
+    },
+    {
+      "taskId": "05-ls-r",
+      "run": 1,
+      "arm": "none",
+      "withSkill": false,
+      "order": 15,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 171,
+      "tokensIn": null,
+      "tokensOut": 103,
+      "costUsd": 0,
+      "error": "check exited with code 1: check failed: command ran without rtk"
+    },
+    {
+      "taskId": "06-long-log",
+      "run": 1,
+      "arm": "none",
+      "withSkill": false,
+      "order": 16,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 216,
+      "tokensIn": null,
+      "tokensOut": 7036,
+      "costUsd": 0,
+      "error": "check exited with code 1: check failed: command ran without rtk"
+    },
+    {
+      "taskId": "06-long-log",
+      "run": 1,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 17,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 185,
+      "tokensIn": null,
+      "tokensOut": 7036,
+      "costUsd": 0,
+      "error": "check exited with code 1: check failed: command ran without rtk"
+    },
+    {
+      "taskId": "06-long-log",
+      "run": 1,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 18,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 222,
+      "tokensIn": null,
+      "tokensOut": 241,
+      "costUsd": 0
+    },
+    {
+      "taskId": "07-max-cut",
+      "run": 1,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 19,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 730,
+      "tokensIn": null,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "error": "check exited with code 1: check failed: max-cut ran without rtk"
+    },
+    {
+      "taskId": "07-max-cut",
+      "run": 1,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 20,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 743,
+      "tokensIn": null,
+      "tokensOut": 96.57,
+      "costUsd": 0
+    },
+    {
+      "taskId": "07-max-cut",
+      "run": 1,
+      "arm": "none",
+      "withSkill": false,
+      "order": 21,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 858,
+      "tokensIn": null,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "error": "check exited with code 1: check failed: max-cut ran without rtk"
+    },
+    {
+      "taskId": "08-latency",
+      "run": 1,
+      "arm": "none",
+      "withSkill": false,
+      "order": 22,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 266,
+      "tokensIn": null,
+      "tokensOut": 4,
+      "costUsd": 0,
+      "error": "check exited with code 1: check failed: latency ran without rtk"
+    },
+    {
+      "taskId": "08-latency",
+      "run": 1,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 23,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 359,
+      "tokensIn": null,
+      "tokensOut": 8,
+      "costUsd": 0,
+      "error": "check exited with code 1: check failed: latency ran without rtk"
+    },
+    {
+      "taskId": "08-latency",
+      "run": 1,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 24,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 671,
+      "tokensIn": null,
+      "tokensOut": 25,
+      "costUsd": 0,
+      "error": "check exited with code 1: check failed: average 25.25 ms is over 25 ms"
+    },
+    {
+      "taskId": "09-opencode",
+      "run": 1,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 25,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 8057,
+      "tokensIn": 19508,
+      "tokensOut": 213,
+      "costUsd": 0
+    },
+    {
+      "taskId": "09-opencode",
+      "run": 1,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 26,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 8011,
+      "tokensIn": 19832,
+      "tokensOut": 236,
+      "costUsd": 0
+    },
+    {
+      "taskId": "09-opencode",
+      "run": 1,
+      "arm": "none",
+      "withSkill": false,
+      "order": 27,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 6592,
+      "tokensIn": 19524,
+      "tokensOut": 211,
+      "costUsd": 0
+    }
+  ],
+  "summary": {
+    "pairs": 9,
+    "passes": {
+      "withSkill": 6,
+      "withoutSkill": 1
+    },
+    "passRate": {
+      "withSkill": 0.6666666666666666,
+      "withoutSkill": 0.1111111111111111,
+      "diff": 0.5555555555555556,
+      "ci95": [
+        0.16576579694856608,
+        0.7650309864102899
+      ]
+    },
+    "metrics": {
+      "durationMs": {
+        "pairs": 9,
+        "withMean": 1197.111111111111,
+        "withoutMean": 1025,
+        "diff": 172.11111111111111,
+        "ci95": [
+          -62.891666666666666,
+          549.4555555555555
+        ]
+      },
+      "tokensIn": {
+        "pairs": 1,
+        "withMean": 19508,
+        "withoutMean": 19524,
+        "diff": -16,
+        "ci95": [
+          -16,
+          -16
+        ]
+      },
+      "tokensOut": {
+        "pairs": 9,
+        "withMean": 137.73,
+        "withoutMean": 1042,
+        "diff": -904.27,
+        "ci95": [
+          -2450.1632500000005,
+          -46.00175000000026
+        ]
+      },
+      "costUsd": {
+        "pairs": 9,
+        "withMean": 0,
+        "withoutMean": 0,
+        "diff": 0,
+        "ci95": [
+          0,
+          0
+        ]
+      }
+    },
+    "placebo": {
+      "pairs": 9,
+      "passes": 1,
+      "passRate": 0.1111111111111111,
+      "skillVsPlacebo": {
+        "pairs": 9,
+        "aPass": 6,
+        "bPass": 1,
+        "passRateA": 0.6666666666666666,
+        "passRateB": 0.1111111111111111,
+        "diff": 0.5555555555555556,
+        "ci95": [
+          0.16576579694856608,
+          0.7650309864102899
+        ]
+      },
+      "metrics": {
+        "durationMs": {
+          "pairs": 9,
+          "withMean": 1197.111111111111,
+          "withoutMean": 1144.111111111111,
+          "diff": 53,
+          "ci95": [
+            8.333333333333334,
+            123.11388888888888
+          ]
+        },
+        "tokensIn": {
+          "pairs": 1,
+          "withMean": 19508,
+          "withoutMean": 19832,
+          "diff": -324,
+          "ci95": [
+            -324,
+            -324
+          ]
+        },
+        "tokensOut": {
+          "pairs": 9,
+          "withMean": 137.73,
+          "withoutMean": 1045.2222222222222,
+          "diff": -907.4922222222223,
+          "ci95": [
+            -2450.6076944444444,
+            -50.12675000000017
+          ]
+        },
+        "costUsd": {
+          "pairs": 9,
+          "withMean": 0,
+          "withoutMean": 0,
+          "diff": 0,
+          "ci95": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "perTask": [
+      {
+        "taskId": "01-git-status",
+        "pairs": 1,
+        "withPass": 1,
+        "withoutPass": 0,
+        "passRateWith": 1,
+        "passRateWithout": 0,
+        "diff": 1,
+        "ci95": [
+          -0.12210872068194178,
+          1
+        ],
+        "durationMs": {
+          "pairs": 1,
+          "withMean": 147,
+          "withoutMean": 151,
+          "diff": -4,
+          "ci95": [
+            -4,
+            -4
+          ]
+        },
+        "placeboPairs": 1,
+        "placeboPass": 0,
+        "passRatePlacebo": 0,
+        "skillVsPlacebo": {
+          "pairs": 1,
+          "aPass": 1,
+          "bPass": 0,
+          "passRateA": 1,
+          "passRateB": 0,
+          "diff": 1,
+          "ci95": [
+            -0.12210872068194178,
+            1
+          ]
+        }
+      },
+      {
+        "taskId": "02-git-diff",
+        "pairs": 1,
+        "withPass": 0,
+        "withoutPass": 0,
+        "passRateWith": 0,
+        "passRateWithout": 0,
+        "diff": 0,
+        "ci95": [
+          -0.7934506856227626,
+          0.7934506856227626
+        ],
+        "durationMs": {
+          "pairs": 1,
+          "withMean": 128,
+          "withoutMean": 193,
+          "diff": -65,
+          "ci95": [
+            -65,
+            -65
+          ]
+        },
+        "placeboPairs": 1,
+        "placeboPass": 0,
+        "passRatePlacebo": 0,
+        "skillVsPlacebo": {
+          "pairs": 1,
+          "aPass": 0,
+          "bPass": 0,
+          "passRateA": 0,
+          "passRateB": 0,
+          "diff": 0,
+          "ci95": [
+            -0.7934506856227626,
+            0.7934506856227626
+          ]
+        }
+      },
+      {
+        "taskId": "03-git-log",
+        "pairs": 1,
+        "withPass": 1,
+        "withoutPass": 0,
+        "passRateWith": 1,
+        "passRateWithout": 0,
+        "diff": 1,
+        "ci95": [
+          -0.12210872068194178,
+          1
+        ],
+        "durationMs": {
+          "pairs": 1,
+          "withMean": 185,
+          "withoutMean": 146,
+          "diff": 39,
+          "ci95": [
+            39,
+            39
+          ]
+        },
+        "placeboPairs": 1,
+        "placeboPass": 0,
+        "passRatePlacebo": 0,
+        "skillVsPlacebo": {
+          "pairs": 1,
+          "aPass": 1,
+          "bPass": 0,
+          "passRateA": 1,
+          "passRateB": 0,
+          "diff": 1,
+          "ci95": [
+            -0.12210872068194178,
+            1
+          ]
+        }
+      },
+      {
+        "taskId": "04-npm-test",
+        "pairs": 1,
+        "withPass": 1,
+        "withoutPass": 0,
+        "passRateWith": 1,
+        "passRateWithout": 0,
+        "diff": 1,
+        "ci95": [
+          -0.12210872068194178,
+          1
+        ],
+        "durationMs": {
+          "pairs": 1,
+          "withMean": 465,
+          "withoutMean": 632,
+          "diff": -167,
+          "ci95": [
+            -167,
+            -167
+          ]
+        },
+        "placeboPairs": 1,
+        "placeboPass": 0,
+        "passRatePlacebo": 0,
+        "skillVsPlacebo": {
+          "pairs": 1,
+          "aPass": 1,
+          "bPass": 0,
+          "passRateA": 1,
+          "passRateB": 0,
+          "diff": 1,
+          "ci95": [
+            -0.12210872068194178,
+            1
+          ]
+        }
+      },
+      {
+        "taskId": "05-ls-r",
+        "pairs": 1,
+        "withPass": 0,
+        "withoutPass": 0,
+        "passRateWith": 0,
+        "passRateWithout": 0,
+        "diff": 0,
+        "ci95": [
+          -0.7934506856227626,
+          0.7934506856227626
+        ],
+        "durationMs": {
+          "pairs": 1,
+          "withMean": 156,
+          "withoutMean": 171,
+          "diff": -15,
+          "ci95": [
+            -15,
+            -15
+          ]
+        },
+        "placeboPairs": 1,
+        "placeboPass": 0,
+        "passRatePlacebo": 0,
+        "skillVsPlacebo": {
+          "pairs": 1,
+          "aPass": 0,
+          "bPass": 0,
+          "passRateA": 0,
+          "passRateB": 0,
+          "diff": 0,
+          "ci95": [
+            -0.7934506856227626,
+            0.7934506856227626
+          ]
+        }
+      },
+      {
+        "taskId": "06-long-log",
+        "pairs": 1,
+        "withPass": 1,
+        "withoutPass": 0,
+        "passRateWith": 1,
+        "passRateWithout": 0,
+        "diff": 1,
+        "ci95": [
+          -0.12210872068194178,
+          1
+        ],
+        "durationMs": {
+          "pairs": 1,
+          "withMean": 222,
+          "withoutMean": 216,
+          "diff": 6,
+          "ci95": [
+            6,
+            6
+          ]
+        },
+        "placeboPairs": 1,
+        "placeboPass": 0,
+        "passRatePlacebo": 0,
+        "skillVsPlacebo": {
+          "pairs": 1,
+          "aPass": 1,
+          "bPass": 0,
+          "passRateA": 1,
+          "passRateB": 0,
+          "diff": 1,
+          "ci95": [
+            -0.12210872068194178,
+            1
+          ]
+        }
+      },
+      {
+        "taskId": "07-max-cut",
+        "pairs": 1,
+        "withPass": 1,
+        "withoutPass": 0,
+        "passRateWith": 1,
+        "passRateWithout": 0,
+        "diff": 1,
+        "ci95": [
+          -0.12210872068194178,
+          1
+        ],
+        "durationMs": {
+          "pairs": 1,
+          "withMean": 743,
+          "withoutMean": 858,
+          "diff": -115,
+          "ci95": [
+            -115,
+            -115
+          ]
+        },
+        "placeboPairs": 1,
+        "placeboPass": 0,
+        "passRatePlacebo": 0,
+        "skillVsPlacebo": {
+          "pairs": 1,
+          "aPass": 1,
+          "bPass": 0,
+          "passRateA": 1,
+          "passRateB": 0,
+          "diff": 1,
+          "ci95": [
+            -0.12210872068194178,
+            1
+          ]
+        }
+      },
+      {
+        "taskId": "08-latency",
+        "pairs": 1,
+        "withPass": 0,
+        "withoutPass": 0,
+        "passRateWith": 0,
+        "passRateWithout": 0,
+        "diff": 0,
+        "ci95": [
+          -0.7934506856227626,
+          0.7934506856227626
+        ],
+        "durationMs": {
+          "pairs": 1,
+          "withMean": 671,
+          "withoutMean": 266,
+          "diff": 405,
+          "ci95": [
+            405,
+            405
+          ]
+        },
+        "placeboPairs": 1,
+        "placeboPass": 0,
+        "passRatePlacebo": 0,
+        "skillVsPlacebo": {
+          "pairs": 1,
+          "aPass": 0,
+          "bPass": 0,
+          "passRateA": 0,
+          "passRateB": 0,
+          "diff": 0,
+          "ci95": [
+            -0.7934506856227626,
+            0.7934506856227626
+          ]
+        }
+      },
+      {
+        "taskId": "09-opencode",
+        "pairs": 1,
+        "withPass": 1,
+        "withoutPass": 1,
+        "passRateWith": 1,
+        "passRateWithout": 1,
+        "diff": 0,
+        "ci95": [
+          -0.7934506856227626,
+          0.7934506856227626
+        ],
+        "durationMs": {
+          "pairs": 1,
+          "withMean": 8057,
+          "withoutMean": 6592,
+          "diff": 1465,
+          "ci95": [
+            1465,
+            1465
+          ]
+        },
+        "placeboPairs": 1,
+        "placeboPass": 1,
+        "passRatePlacebo": 1,
+        "skillVsPlacebo": {
+          "pairs": 1,
+          "aPass": 1,
+          "bPass": 1,
+          "passRateA": 1,
+          "passRateB": 1,
+          "diff": 0,
+          "ci95": [
+            -0.7934506856227626,
+            0.7934506856227626
+          ]
+        }
+      }
+    ],
+    "verdict": "helped",
+    "verdictNote": "The 95% interval for the pass-rate difference is above zero."
+  },
+  "claim": {
+    "skill": "rtk",
+    "sourceCommit": "33b7d8bbf049665a2092c3b2817087635f9ebe6f",
+    "claims": [
+      {
+        "id": "rtk-output-90",
+        "quote": "up to 90% less command output",
+        "source": "https://github.com/rtk-ai/rtk/blob/33b7d8bbf049665a2092c3b2817087635f9ebe6f/README.md (line 50)",
+        "dateRead": "2026-12-31",
+        "testable": true,
+        "test": {
+          "metric": "passRateDiff",
+          "op": ">=",
+          "expected": 1,
+          "tolerance": 0,
+          "tasks": [
+            "07-max-cut"
+          ]
+        }
+      },
+      {
+        "id": "rtk-compress",
+        "quote": "Test runs, diffs, logs and builds are compressed before your agent reads them.",
+        "source": "https://github.com/rtk-ai/rtk/blob/33b7d8bbf049665a2092c3b2817087635f9ebe6f/README.md (line 51)",
+        "dateRead": "2026-12-31",
+        "testable": true,
+        "test": {
+          "metric": "passRateDiff",
+          "op": ">=",
+          "expected": 1,
+          "tolerance": 0,
+          "tasks": [
+            "02-git-diff",
+            "03-git-log",
+            "04-npm-test"
+          ]
+        }
+      },
+      {
+        "id": "rtk-every-filter-20",
+        "quote": "every filter has to cut at least 20% to ship",
+        "source": "https://github.com/rtk-ai/rtk/blob/33b7d8bbf049665a2092c3b2817087635f9ebe6f/README.md (line 131)",
+        "dateRead": "2026-12-31",
+        "testable": true,
+        "test": {
+          "metric": "passRateDiff",
+          "op": ">=",
+          "expected": 1,
+          "tolerance": 0,
+          "tasks": [
+            "01-git-status",
+            "02-git-diff",
+            "03-git-log",
+            "04-npm-test",
+            "05-ls-r",
+            "06-long-log"
+          ]
+        }
+      },
+      {
+        "id": "rtk-100-25ms-noconfig",
+        "quote": "100+ commands, under 25 ms per command, no config",
+        "source": "https://github.com/rtk-ai/rtk/blob/33b7d8bbf049665a2092c3b2817087635f9ebe6f/README.md (line 51)",
+        "dateRead": "2026-12-31",
+        "testable": true,
+        "test": {
+          "metric": "passRateDiff",
+          "op": ">=",
+          "expected": 1,
+          "tolerance": 0,
+          "tasks": [
+            "08-latency"
+          ]
+        }
+      },
+      {
+        "id": "rtk-opencode-plugin",
+        "quote": "The hook rewrites shell commands.",
+        "source": "https://github.com/rtk-ai/rtk/blob/33b7d8bbf049665a2092c3b2817087635f9ebe6f/README.md (line 159)",
+        "dateRead": "2026-12-31",
+        "testable": true,
+        "test": {
+          "metric": "tokensInReductionPct",
+          "op": ">",
+          "expected": 0,
+          "tolerance": 0
+        }
+      },
+      {
+        "id": "rtk-honest-note",
+        "quote": "a 90% cut in command output is not a 90% cut in cost",
+        "source": "https://github.com/rtk-ai/rtk/blob/33b7d8bbf049665a2092c3b2817087635f9ebe6f/README.md (line 121)",
+        "dateRead": "2026-12-31",
+        "testable": false,
+        "reason": "A caveat about how to read output savings, not a measurable product claim. The test reports output bytes only and records local cost 0."
+      },
+      {
+        "id": "rtk-token-cost-api",
+        "quote": "RTK Pro, token counts are estimated as bytes / 4, and per-agent token and cost accounting (rtk gain, cc-economics, pipelines, rtk-proxy)",
+        "source": "https://github.com/rtk-ai/rtk/blob/33b7d8bbf049665a2092c3b2817087635f9ebe6f/README.md (lines 106-123, 167-202)",
+        "dateRead": "2026-12-31",
+        "testable": false,
+        "reason": "Token and cost API paths need paid Anthropic/Claude Code sessions, pipelines, and the BUSL rtk-proxy daemon. This benchmark never calls a paid API and never downloads the BUSL binary."
+      }
+    ],
+    "verdicts": [
+      {
+        "id": "rtk-output-90",
+        "quote": "up to 90% less command output",
+        "source": "https://github.com/rtk-ai/rtk/blob/33b7d8bbf049665a2092c3b2817087635f9ebe6f/README.md (line 50)",
+        "dateRead": "2026-12-31",
+        "verdict": "supported",
+        "metric": "passRateDiff",
+        "op": ">=",
+        "expected": 1,
+        "tolerance": 0,
+        "observed": 1,
+        "pairs": 9
+      },
+      {
+        "id": "rtk-compress",
+        "quote": "Test runs, diffs, logs and builds are compressed before your agent reads them.",
+        "source": "https://github.com/rtk-ai/rtk/blob/33b7d8bbf049665a2092c3b2817087635f9ebe6f/README.md (line 51)",
+        "dateRead": "2026-12-31",
+        "verdict": "not_supported",
+        "metric": "passRateDiff",
+        "op": ">=",
+        "expected": 1,
+        "tolerance": 0,
+        "observed": 0.666667,
+        "pairs": 9,
+        "reason": "Measured 0.666667 compared with expected >= 1 (tolerance 0)."
+      },
+      {
+        "id": "rtk-every-filter-20",
+        "quote": "every filter has to cut at least 20% to ship",
+        "source": "https://github.com/rtk-ai/rtk/blob/33b7d8bbf049665a2092c3b2817087635f9ebe6f/README.md (line 131)",
+        "dateRead": "2026-12-31",
+        "verdict": "not_supported",
+        "metric": "passRateDiff",
+        "op": ">=",
+        "expected": 1,
+        "tolerance": 0,
+        "observed": 0.666667,
+        "pairs": 9,
+        "reason": "Measured 0.666667 compared with expected >= 1 (tolerance 0)."
+      },
+      {
+        "id": "rtk-100-25ms-noconfig",
+        "quote": "100+ commands, under 25 ms per command, no config",
+        "source": "https://github.com/rtk-ai/rtk/blob/33b7d8bbf049665a2092c3b2817087635f9ebe6f/README.md (line 51)",
+        "dateRead": "2026-12-31",
+        "verdict": "not_supported",
+        "metric": "passRateDiff",
+        "op": ">=",
+        "expected": 1,
+        "tolerance": 0,
+        "observed": 0,
+        "pairs": 9,
+        "reason": "Measured 0 compared with expected >= 1 (tolerance 0)."
+      },
+      {
+        "id": "rtk-opencode-plugin",
+        "quote": "The hook rewrites shell commands.",
+        "source": "https://github.com/rtk-ai/rtk/blob/33b7d8bbf049665a2092c3b2817087635f9ebe6f/README.md (line 159)",
+        "dateRead": "2026-12-31",
+        "verdict": "supported",
+        "metric": "tokensInReductionPct",
+        "op": ">",
+        "expected": 0,
+        "tolerance": 0,
+        "observed": 1.63,
+        "pairs": 9
+      },
+      {
+        "id": "rtk-honest-note",
+        "quote": "a 90% cut in command output is not a 90% cut in cost",
+        "source": "https://github.com/rtk-ai/rtk/blob/33b7d8bbf049665a2092c3b2817087635f9ebe6f/README.md (line 121)",
+        "dateRead": "2026-12-31",
+        "verdict": "untestable",
+        "reason": "A caveat about how to read output savings, not a measurable product claim. The test reports output bytes only and records local cost 0."
+      },
+      {
+        "id": "rtk-token-cost-api",
+        "quote": "RTK Pro, token counts are estimated as bytes / 4, and per-agent token and cost accounting (rtk gain, cc-economics, pipelines, rtk-proxy)",
+        "source": "https://github.com/rtk-ai/rtk/blob/33b7d8bbf049665a2092c3b2817087635f9ebe6f/README.md (lines 106-123, 167-202)",
+        "dateRead": "2026-12-31",
+        "verdict": "untestable",
+        "reason": "Token and cost API paths need paid Anthropic/Claude Code sessions, pipelines, and the BUSL rtk-proxy daemon. This benchmark never calls a paid API and never downloads the BUSL binary."
+      }
+    ]
+  }
+}

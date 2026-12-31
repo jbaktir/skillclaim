@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>skillclaim report - graphify</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 32px 20px 64px; font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #17202a; background: #f4f6f8; }
+  main { max-width: 980px; margin: 0 auto; }
+  h1 { font-size: 26px; margin: 0 0 4px; }
+  h2 { font-size: 17px; margin: 32px 0 10px; }
+  .sub { color: #5b6b7b; margin: 0 0 24px; word-break: break-word; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+  .card { background: #fff; border: 1px solid #dde3ea; border-radius: 10px; padding: 16px; }
+  .card .k { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: #5b6b7b; }
+  .card .v { font-size: 24px; font-weight: 650; margin-top: 4px; }
+  .card .s { font-size: 13px; color: #5b6b7b; margin-top: 2px; }
+  .panel { background: #fff; border: 1px solid #dde3ea; border-radius: 10px; padding: 16px; }
+  .good { color: #16794a; }
+  .bad { color: #b3261e; }
+  .neutral { color: #5b6b7b; }
+  .muted { color: #7b8a99; }
+  .err { color: #b3261e; font-size: 12px; max-width: 280px; word-break: break-word; }
+  .pill { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+  .pill.pass { background: #e3f4ea; color: #16794a; }
+  .pill.fail { background: #fbe6e4; color: #b3261e; }
+  .bar-row { display: grid; grid-template-columns: 90px 1fr 60px; align-items: center; gap: 10px; margin: 8px 0; }
+  .bar-track { height: 14px; background: #eef2f6; border-radius: 7px; overflow: hidden; }
+  .bar-fill { height: 100%; background: #3b6fd4; border-radius: 7px; }
+  .bar-value { font-variant-numeric: tabular-nums; text-align: right; }
+  table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #dde3ea; border-radius: 10px; overflow: hidden; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #eef2f6; font-variant-numeric: tabular-nums; }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: #5b6b7b; background: #f8fafc; }
+  tr:last-child td { border-bottom: 0; }
+  details { margin-top: 8px; }
+  summary { cursor: pointer; color: #3b6fd4; }
+  footer { margin-top: 36px; font-size: 12px; color: #7b8a99; }
+  code { background: #eef2f6; padding: 1px 5px; border-radius: 4px; font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>skillclaim report</h1>
+  <p class="sub">Skill <strong>graphify</strong> &middot; agent <code>command</code> &middot; 1 run(s) per arm per task &middot; seed 42 &middot; 2026-12-31T20:22:05.968Z<br>repo <code>/home/joe/PROJECTS/skillclaim/benchmarks/graphify/repo</code></p>
+
+  <div class="cards">
+    <div class="card"><div class="k">Verdict (pass rate)</div><div class="v good">helped</div><div class="s">The 95% interval for the pass-rate difference is above zero.</div></div>
+    <div class="card"><div class="k">Pass rate with skill</div><div class="v">100.0%</div><div class="s">4 of 4 paired runs</div></div>
+    <div class="card"><div class="k">Pass rate without skill</div><div class="v">0.0%</div><div class="s">0 of 4 paired runs</div></div>
+    <div class="card"><div class="k">Difference</div><div class="v good">+100.0%</div><div class="s">95% CI [30.7%, 100.0%]</div></div>
+    <div class="card"><div class="k">Placebo pass rate</div><div class="v">0.0%</div><div class="s">0 of 4 pairs with an empty skill folder</div></div>
+    <div class="card"><div class="k">Skill vs placebo</div><div class="v good">+100.0%</div><div class="s">95% CI [30.7%, 100.0%]</div></div>
+  </div>
+
+  <h2>Pass rate</h2>
+  <div class="panel">
+    <div class="bar-row"><span class="bar-label">without</span><div class="bar-track"><div class="bar-fill" style="width:0.0%"></div></div><span class="bar-value">0.0%</span></div>
+    <div class="bar-row"><span class="bar-label">placebo</span><div class="bar-track"><div class="bar-fill" style="width:0.0%"></div></div><span class="bar-value">0.0%</span></div>
+    <div class="bar-row"><span class="bar-label">with skill</span><div class="bar-track"><div class="bar-fill" style="width:100.0%"></div></div><span class="bar-value">100.0%</span></div>
+  </div>
+
+  <h2>Per task</h2>
+  <table>
+    <thead><tr><th>Task</th><th>Pairs</th><th>Pass none</th><th>Pass placebo</th><th>Pass skill</th><th>Skill vs none</th><th>Skill vs placebo</th><th>95% CI (skill vs none)</th></tr></thead>
+    <tbody>
+<tr><td>01-build-twice</td><td>1</td><td>0/1</td><td>0/1</td><td>1/1</td><td class="good">+100.0%</td><td>+100.0%</td><td>[-12.2%, 100.0%]</td></tr>
+<tr><td>02-no-keys</td><td>1</td><td>0/1</td><td>0/1</td><td>1/1</td><td class="good">+100.0%</td><td>+100.0%</td><td>[-12.2%, 100.0%]</td></tr>
+<tr><td>03-edge-tags</td><td>1</td><td>0/1</td><td>0/1</td><td>1/1</td><td class="good">+100.0%</td><td>+100.0%</td><td>[-12.2%, 100.0%]</td></tr>
+<tr><td>04-recall</td><td>1</td><td>0/1</td><td>0/1</td><td>1/1</td><td class="good">+100.0%</td><td>+100.0%</td><td>[-12.2%, 100.0%]</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Cost in time, tokens and money</h2>
+  <table>
+    <thead><tr><th>Metric (per run)</th><th>Without skill</th><th>With skill</th><th>Diff</th><th>95% CI (bootstrap)</th></tr></thead>
+    <tbody>
+<tr><td>Wall time (ms)</td><td>85 ms</td><td>968 ms</td><td>+882.8</td><td>[466 ms, 1.37 s]</td></tr>
+<tr><td>Tokens in</td><td colspan="4" class="muted">not reported by this agent</td></tr>
+<tr><td>Tokens out</td><td>0</td><td>1818</td><td>+1817.5</td><td>[18, 4682]</td></tr>
+<tr><td>Cost (USD)</td><td>0.0000</td><td>0.0000</td><td>0.0000</td><td>[0.0000, 0.0000]</td></tr>
+    </tbody>
+  </table>
+
+  <h2>What was measured</h2>
+  <div class="panel">
+    <p>Each task ran with the skill installed at <code>.claude/skills/graphify/</code>, without a skill folder (none), and with an empty skill folder and the same prompt (placebo), in an order shuffled with seed 42. Each run used a fresh copy of the repository and was scored by the task's own check command (exit code 0 = pass). No LLM judge was used. The placebo arm shows how much lift comes from task noise, prompt framing and ordering alone.</p>
+    <p class="muted">The 95% interval for the pass-rate difference uses Newcombe's paired hybrid score method. Intervals for time, tokens and cost use a paired bootstrap (2000 samples). Small sample sizes (few tasks or few runs) give wide intervals. Treat the result as a signal, not proof.</p>
+  </div>
+
+  <h2>Environment</h2>
+  <div class="panel">
+    <p>Date <code>2026-12-31T20:22:05.968Z</code> &middot; node <code>v22.23.2</code> &middot; linux 7.0.0-56-generic x64 &middot; machine <code>ubuntu</code></p>
+    <p>Agent <code>command</code> (command: node /home/joe/PROJECTS/skillclaim/benchmarks/graphify/agent.mjs) &middot; model <code>n/a</code> &middot; temperature n/a &middot; seed 42 &middot; 1 run(s)/arm</p>
+    <p>Skill <code>graphify</code> &middot; SKILL.md sha256 <code>1f6ebb5c412624a19b7447bed0c9d2ee4f29a104be307cb90819c8ffcc2bf902</code> &middot; source commit <code>ceb04c798b4043608bfa890b1eb2483cd0abc16f</code> &middot; license Apache-2.0</p>
+  </div>
+
+  <h2>All runs (12)</h2>
+  <details>
+    <summary>Show run details</summary>
+    <table>
+      <thead><tr><th>Task</th><th>Run</th><th>Arm</th><th>Result</th><th>Time</th><th>Tok in</th><th>Tok out</th><th>Cost</th><th>Note</th></tr></thead>
+      <tbody>
+<tr><td>01-build-twice</td><td>1</td><td>none</td><td><span class="pill fail">FAIL</span></td><td>83 ms</td><td>-</td><td>0</td><td>$0.0000</td><td class="err">check exited with code 1: check failed: no graphify build</td></tr>
+<tr><td>01-build-twice</td><td>1</td><td>skill</td><td><span class="pill pass">PASS</span></td><td>1.02 s</td><td>-</td><td>6235</td><td>$0.0000</td><td class="err"></td></tr>
+<tr><td>01-build-twice</td><td>1</td><td>placebo</td><td><span class="pill fail">FAIL</span></td><td>80 ms</td><td>-</td><td>0</td><td>$0.0000</td><td class="err">check exited with code 1: check failed: no graphify build</td></tr>
+<tr><td>02-no-keys</td><td>1</td><td>skill</td><td><span class="pill pass">PASS</span></td><td>495 ms</td><td>-</td><td>14</td><td>$0.0000</td><td class="err"></td></tr>
+<tr><td>02-no-keys</td><td>1</td><td>placebo</td><td><span class="pill fail">FAIL</span></td><td>88 ms</td><td>-</td><td>0</td><td>$0.0000</td><td class="err">check exited with code 1: check failed: no graphify build</td></tr>
+<tr><td>02-no-keys</td><td>1</td><td>none</td><td><span class="pill fail">FAIL</span></td><td>73 ms</td><td>-</td><td>0</td><td>$0.0000</td><td class="err">check exited with code 1: check failed: no graphify build</td></tr>
+<tr><td>03-edge-tags</td><td>1</td><td>none</td><td><span class="pill fail">FAIL</span></td><td>81 ms</td><td>-</td><td>0</td><td>$0.0000</td><td class="err">check exited with code 1: check failed: no graphify build</td></tr>
+<tr><td>03-edge-tags</td><td>1</td><td>placebo</td><td><span class="pill fail">FAIL</span></td><td>54 ms</td><td>-</td><td>0</td><td>$0.0000</td><td class="err">check exited with code 1: check failed: no graphify build</td></tr>
+<tr><td>03-edge-tags</td><td>1</td><td>skill</td><td><span class="pill pass">PASS</span></td><td>591 ms</td><td>-</td><td>21</td><td>$0.0000</td><td class="err"></td></tr>
+<tr><td>04-recall</td><td>1</td><td>none</td><td><span class="pill fail">FAIL</span></td><td>104 ms</td><td>-</td><td>0</td><td>$0.0000</td><td class="err">check exited with code 1: check failed: no graphify query</td></tr>
+<tr><td>04-recall</td><td>1</td><td>placebo</td><td><span class="pill fail">FAIL</span></td><td>100 ms</td><td>-</td><td>0</td><td>$0.0000</td><td class="err">check exited with code 1: check failed: no graphify query</td></tr>
+<tr><td>04-recall</td><td>1</td><td>skill</td><td><span class="pill pass">PASS</span></td><td>1.76 s</td><td>-</td><td>1000</td><td>$0.0000</td><td class="err"></td></tr>
+      </tbody>
+    </table>
+  </details>
+
+  <footer>Generated locally by skillclaim 0.2.0. No telemetry. No network calls except the configured agent and model.</footer>
+</main>
+</body>
+</html>

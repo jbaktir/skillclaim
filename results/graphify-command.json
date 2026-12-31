@@ -1,0 +1,645 @@
+{
+  "tool": "skillclaim",
+  "schema": 2,
+  "version": "0.2.0",
+  "generatedAt": "2026-12-31T20:22:05.968Z",
+  "environment": {
+    "date": "2026-12-31T20:22:05.968Z",
+    "node": "v22.23.2",
+    "platform": "linux",
+    "release": "7.0.0-56-generic",
+    "arch": "x64",
+    "machine": "ubuntu",
+    "cpuModel": "AMD Ryzen 9 3900X 12-Core Processor",
+    "agent": {
+      "name": "command",
+      "version": "command: node /home/joe/PROJECTS/skillclaim/benchmarks/graphify/agent.mjs"
+    },
+    "model": null,
+    "temperature": null,
+    "seed": 42,
+    "runs": 1,
+    "arms": [
+      "skill",
+      "placebo",
+      "none"
+    ],
+    "promptMode": "mention",
+    "skillLayout": "single",
+    "skill": {
+      "name": "graphify",
+      "sha256": "1f6ebb5c412624a19b7447bed0c9d2ee4f29a104be307cb90819c8ffcc2bf902",
+      "sourceRepo": "https://github.com/Graphify-Labs/graphify",
+      "sourceCommit": "ceb04c798b4043608bfa890b1eb2483cd0abc16f",
+      "license": "Apache-2.0"
+    }
+  },
+  "skill": {
+    "name": "graphify",
+    "dir": "/home/joe/PROJECTS/skillclaim/.skillclaim-cache/graphify/skills/graphify"
+  },
+  "repo": "/home/joe/PROJECTS/skillclaim/benchmarks/graphify/repo",
+  "tasksDir": "/home/joe/PROJECTS/skillclaim/benchmarks/graphify/tasks",
+  "agent": "command",
+  "runs": 1,
+  "seed": 42,
+  "tasks": [
+    {
+      "id": "01-build-twice"
+    },
+    {
+      "id": "02-no-keys"
+    },
+    {
+      "id": "03-edge-tags"
+    },
+    {
+      "id": "04-recall"
+    }
+  ],
+  "runsData": [
+    {
+      "taskId": "01-build-twice",
+      "run": 1,
+      "arm": "none",
+      "withSkill": false,
+      "order": 1,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 83,
+      "tokensIn": null,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "error": "check exited with code 1: check failed: no graphify build"
+    },
+    {
+      "taskId": "01-build-twice",
+      "run": 1,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 2,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 1024,
+      "tokensIn": null,
+      "tokensOut": 6235,
+      "costUsd": 0
+    },
+    {
+      "taskId": "01-build-twice",
+      "run": 1,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 3,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 80,
+      "tokensIn": null,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "error": "check exited with code 1: check failed: no graphify build"
+    },
+    {
+      "taskId": "02-no-keys",
+      "run": 1,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 4,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 495,
+      "tokensIn": null,
+      "tokensOut": 14,
+      "costUsd": 0
+    },
+    {
+      "taskId": "02-no-keys",
+      "run": 1,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 5,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 88,
+      "tokensIn": null,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "error": "check exited with code 1: check failed: no graphify build"
+    },
+    {
+      "taskId": "02-no-keys",
+      "run": 1,
+      "arm": "none",
+      "withSkill": false,
+      "order": 6,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 73,
+      "tokensIn": null,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "error": "check exited with code 1: check failed: no graphify build"
+    },
+    {
+      "taskId": "03-edge-tags",
+      "run": 1,
+      "arm": "none",
+      "withSkill": false,
+      "order": 7,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 81,
+      "tokensIn": null,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "error": "check exited with code 1: check failed: no graphify build"
+    },
+    {
+      "taskId": "03-edge-tags",
+      "run": 1,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 8,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 54,
+      "tokensIn": null,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "error": "check exited with code 1: check failed: no graphify build"
+    },
+    {
+      "taskId": "03-edge-tags",
+      "run": 1,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 9,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 591,
+      "tokensIn": null,
+      "tokensOut": 21,
+      "costUsd": 0
+    },
+    {
+      "taskId": "04-recall",
+      "run": 1,
+      "arm": "none",
+      "withSkill": false,
+      "order": 10,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 104,
+      "tokensIn": null,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "error": "check exited with code 1: check failed: no graphify query"
+    },
+    {
+      "taskId": "04-recall",
+      "run": 1,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 11,
+      "passed": false,
+      "checkExitCode": 1,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 100,
+      "tokensIn": null,
+      "tokensOut": 0,
+      "costUsd": 0,
+      "error": "check exited with code 1: check failed: no graphify query"
+    },
+    {
+      "taskId": "04-recall",
+      "run": 1,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 12,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 1762,
+      "tokensIn": null,
+      "tokensOut": 1000,
+      "costUsd": 0
+    }
+  ],
+  "summary": {
+    "pairs": 4,
+    "passes": {
+      "withSkill": 4,
+      "withoutSkill": 0
+    },
+    "passRate": {
+      "withSkill": 1,
+      "withoutSkill": 0,
+      "diff": 1,
+      "ci95": [
+        0.3071897350036087,
+        1
+      ]
+    },
+    "metrics": {
+      "durationMs": {
+        "pairs": 4,
+        "withMean": 968,
+        "withoutMean": 85.25,
+        "diff": 882.75,
+        "ci95": [
+          466,
+          1371
+        ]
+      },
+      "tokensIn": null,
+      "tokensOut": {
+        "pairs": 4,
+        "withMean": 1817.5,
+        "withoutMean": 0,
+        "diff": 1817.5,
+        "ci95": [
+          17.5,
+          4681.5
+        ]
+      },
+      "costUsd": {
+        "pairs": 4,
+        "withMean": 0,
+        "withoutMean": 0,
+        "diff": 0,
+        "ci95": [
+          0,
+          0
+        ]
+      }
+    },
+    "placebo": {
+      "pairs": 4,
+      "passes": 0,
+      "passRate": 0,
+      "skillVsPlacebo": {
+        "pairs": 4,
+        "aPass": 4,
+        "bPass": 0,
+        "passRateA": 1,
+        "passRateB": 0,
+        "diff": 1,
+        "ci95": [
+          0.3071897350036087,
+          1
+        ]
+      },
+      "metrics": {
+        "durationMs": {
+          "pairs": 4,
+          "withMean": 968,
+          "withoutMean": 80.5,
+          "diff": 887.5,
+          "ci95": [
+            472,
+            1380.75
+          ]
+        },
+        "tokensIn": null,
+        "tokensOut": {
+          "pairs": 4,
+          "withMean": 1817.5,
+          "withoutMean": 0,
+          "diff": 1817.5,
+          "ci95": [
+            17.5,
+            4681.5
+          ]
+        },
+        "costUsd": {
+          "pairs": 4,
+          "withMean": 0,
+          "withoutMean": 0,
+          "diff": 0,
+          "ci95": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "perTask": [
+      {
+        "taskId": "01-build-twice",
+        "pairs": 1,
+        "withPass": 1,
+        "withoutPass": 0,
+        "passRateWith": 1,
+        "passRateWithout": 0,
+        "diff": 1,
+        "ci95": [
+          -0.12210872068194178,
+          1
+        ],
+        "durationMs": {
+          "pairs": 1,
+          "withMean": 1024,
+          "withoutMean": 83,
+          "diff": 941,
+          "ci95": [
+            941,
+            941
+          ]
+        },
+        "placeboPairs": 1,
+        "placeboPass": 0,
+        "passRatePlacebo": 0,
+        "skillVsPlacebo": {
+          "pairs": 1,
+          "aPass": 1,
+          "bPass": 0,
+          "passRateA": 1,
+          "passRateB": 0,
+          "diff": 1,
+          "ci95": [
+            -0.12210872068194178,
+            1
+          ]
+        }
+      },
+      {
+        "taskId": "02-no-keys",
+        "pairs": 1,
+        "withPass": 1,
+        "withoutPass": 0,
+        "passRateWith": 1,
+        "passRateWithout": 0,
+        "diff": 1,
+        "ci95": [
+          -0.12210872068194178,
+          1
+        ],
+        "durationMs": {
+          "pairs": 1,
+          "withMean": 495,
+          "withoutMean": 73,
+          "diff": 422,
+          "ci95": [
+            422,
+            422
+          ]
+        },
+        "placeboPairs": 1,
+        "placeboPass": 0,
+        "passRatePlacebo": 0,
+        "skillVsPlacebo": {
+          "pairs": 1,
+          "aPass": 1,
+          "bPass": 0,
+          "passRateA": 1,
+          "passRateB": 0,
+          "diff": 1,
+          "ci95": [
+            -0.12210872068194178,
+            1
+          ]
+        }
+      },
+      {
+        "taskId": "03-edge-tags",
+        "pairs": 1,
+        "withPass": 1,
+        "withoutPass": 0,
+        "passRateWith": 1,
+        "passRateWithout": 0,
+        "diff": 1,
+        "ci95": [
+          -0.12210872068194178,
+          1
+        ],
+        "durationMs": {
+          "pairs": 1,
+          "withMean": 591,
+          "withoutMean": 81,
+          "diff": 510,
+          "ci95": [
+            510,
+            510
+          ]
+        },
+        "placeboPairs": 1,
+        "placeboPass": 0,
+        "passRatePlacebo": 0,
+        "skillVsPlacebo": {
+          "pairs": 1,
+          "aPass": 1,
+          "bPass": 0,
+          "passRateA": 1,
+          "passRateB": 0,
+          "diff": 1,
+          "ci95": [
+            -0.12210872068194178,
+            1
+          ]
+        }
+      },
+      {
+        "taskId": "04-recall",
+        "pairs": 1,
+        "withPass": 1,
+        "withoutPass": 0,
+        "passRateWith": 1,
+        "passRateWithout": 0,
+        "diff": 1,
+        "ci95": [
+          -0.12210872068194178,
+          1
+        ],
+        "durationMs": {
+          "pairs": 1,
+          "withMean": 1762,
+          "withoutMean": 104,
+          "diff": 1658,
+          "ci95": [
+            1658,
+            1658
+          ]
+        },
+        "placeboPairs": 1,
+        "placeboPass": 0,
+        "passRatePlacebo": 0,
+        "skillVsPlacebo": {
+          "pairs": 1,
+          "aPass": 1,
+          "bPass": 0,
+          "passRateA": 1,
+          "passRateB": 0,
+          "diff": 1,
+          "ci95": [
+            -0.12210872068194178,
+            1
+          ]
+        }
+      }
+    ],
+    "verdict": "helped",
+    "verdictNote": "The 95% interval for the pass-rate difference is above zero."
+  },
+  "claim": {
+    "skill": "graphify",
+    "sourceCommit": "ceb04c798b4043608bfa890b1eb2483cd0abc16f",
+    "claims": [
+      {
+        "id": "graphify-local-ast",
+        "quote": "Code is parsed with tree-sitter AST: deterministic, no LLM, nothing leaves your machine.",
+        "source": "https://github.com/Graphify-Labs/graphify/blob/ceb04c798b4043608bfa890b1eb2483cd0abc16f/README.md (line 45)",
+        "dateRead": "2026-12-31",
+        "testable": true,
+        "test": {
+          "metric": "passRateDiff",
+          "op": ">=",
+          "expected": 1,
+          "tolerance": 0,
+          "tasks": [
+            "01-build-twice"
+          ]
+        }
+      },
+      {
+        "id": "graphify-zero-llm-credits",
+        "quote": "Graph build | LLM credits | **0**",
+        "source": "https://github.com/Graphify-Labs/graphify/blob/ceb04c798b4043608bfa890b1eb2483cd0abc16f/README.md (line 169)",
+        "dateRead": "2026-12-31",
+        "testable": true,
+        "test": {
+          "metric": "passRateDiff",
+          "op": ">=",
+          "expected": 1,
+          "tolerance": 0,
+          "tasks": [
+            "02-no-keys"
+          ]
+        }
+      },
+      {
+        "id": "graphify-edges-tagged",
+        "quote": "Every edge is explained. Each connection is tagged EXTRACTED (explicit in the source) or INFERRED (resolved by graphify)",
+        "source": "https://github.com/Graphify-Labs/graphify/blob/ceb04c798b4043608bfa890b1eb2483cd0abc16f/README.md (line 46)",
+        "dateRead": "2026-12-31",
+        "testable": true,
+        "test": {
+          "metric": "passRateDiff",
+          "op": ">=",
+          "expected": 1,
+          "tolerance": 0,
+          "tasks": [
+            "03-edge-tags"
+          ]
+        }
+      },
+      {
+        "id": "graphify-query-not-grep",
+        "quote": "query instead of grepping",
+        "source": "https://github.com/Graphify-Labs/graphify/blob/ceb04c798b4043608bfa890b1eb2483cd0abc16f/README.md (line 43)",
+        "dateRead": "2026-12-31",
+        "testable": true,
+        "test": {
+          "metric": "passRateDiff",
+          "op": ">=",
+          "expected": 1,
+          "tolerance": 0,
+          "tasks": [
+            "04-recall"
+          ]
+        }
+      },
+      {
+        "id": "graphify-published-benchmarks",
+        "quote": "recall@10 0.497",
+        "source": "https://github.com/Graphify-Labs/graphify/blob/ceb04c798b4043608bfa890b1eb2483cd0abc16f/README.md (line 161) and BENCHMARKS.md",
+        "dateRead": "2026-12-31",
+        "testable": false,
+        "reason": "Not reproducible from the repo here: LOCOMO (locomo10.json, n=300) is not redistributed, the ERPNext result uses a 1M-LOC repo and a coding agent, and scoring uses a Kimi K2.6 judge (paid model). The benchmark documents the expected local layout only. Task 04 reports our own small-fixture recall instead."
+      }
+    ],
+    "verdicts": [
+      {
+        "id": "graphify-local-ast",
+        "quote": "Code is parsed with tree-sitter AST: deterministic, no LLM, nothing leaves your machine.",
+        "source": "https://github.com/Graphify-Labs/graphify/blob/ceb04c798b4043608bfa890b1eb2483cd0abc16f/README.md (line 45)",
+        "dateRead": "2026-12-31",
+        "verdict": "supported",
+        "metric": "passRateDiff",
+        "op": ">=",
+        "expected": 1,
+        "tolerance": 0,
+        "observed": 1,
+        "pairs": 4
+      },
+      {
+        "id": "graphify-zero-llm-credits",
+        "quote": "Graph build | LLM credits | **0**",
+        "source": "https://github.com/Graphify-Labs/graphify/blob/ceb04c798b4043608bfa890b1eb2483cd0abc16f/README.md (line 169)",
+        "dateRead": "2026-12-31",
+        "verdict": "supported",
+        "metric": "passRateDiff",
+        "op": ">=",
+        "expected": 1,
+        "tolerance": 0,
+        "observed": 1,
+        "pairs": 4
+      },
+      {
+        "id": "graphify-edges-tagged",
+        "quote": "Every edge is explained. Each connection is tagged EXTRACTED (explicit in the source) or INFERRED (resolved by graphify)",
+        "source": "https://github.com/Graphify-Labs/graphify/blob/ceb04c798b4043608bfa890b1eb2483cd0abc16f/README.md (line 46)",
+        "dateRead": "2026-12-31",
+        "verdict": "supported",
+        "metric": "passRateDiff",
+        "op": ">=",
+        "expected": 1,
+        "tolerance": 0,
+        "observed": 1,
+        "pairs": 4
+      },
+      {
+        "id": "graphify-query-not-grep",
+        "quote": "query instead of grepping",
+        "source": "https://github.com/Graphify-Labs/graphify/blob/ceb04c798b4043608bfa890b1eb2483cd0abc16f/README.md (line 43)",
+        "dateRead": "2026-12-31",
+        "verdict": "supported",
+        "metric": "passRateDiff",
+        "op": ">=",
+        "expected": 1,
+        "tolerance": 0,
+        "observed": 1,
+        "pairs": 4
+      },
+      {
+        "id": "graphify-published-benchmarks",
+        "quote": "recall@10 0.497",
+        "source": "https://github.com/Graphify-Labs/graphify/blob/ceb04c798b4043608bfa890b1eb2483cd0abc16f/README.md (line 161) and BENCHMARKS.md",
+        "dateRead": "2026-12-31",
+        "verdict": "untestable",
+        "reason": "Not reproducible from the repo here: LOCOMO (locomo10.json, n=300) is not redistributed, the ERPNext result uses a 1M-LOC repo and a coding agent, and scoring uses a Kimi K2.6 judge (paid model). The benchmark documents the expected local layout only. Task 04 reports our own small-fixture recall instead."
+      }
+    ]
+  }
+}

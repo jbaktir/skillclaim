@@ -1,0 +1,78 @@
+{
+  "skill": "ponytail",
+  "description": "DietrichGebert/ponytail: a prompt skill that makes an agent write the smallest complete change. The skill arm installs skills/ponytail/SKILL.md into .claude/skills/ponytail; placebo is an empty folder; none has no skill. The prompt never names the skill. Agent: opencode 2.6.4 with a local qwen4 model.",
+  "source": {
+    "url": "https://github.com/DietrichGebert/ponytail",
+    "commit": "c01848810e995f356b91dfcf5d1d24fa8c5dda67",
+    "license": "MIT",
+    "path": "https://github.com/DietrichGebert/ponytail/blob/c01848810e995f356b91dfcf5d1d24fa8c5dda67/README.md",
+    "readAt": "2026-12-31",
+    "skillPath": "skills/ponytail"
+  },
+  "reproduce": "VLLM_API_KEY=<local endpoint key> node dist/cli.js benchmark ponytail --out results --cache .skillclaim-cache",
+  "run": {
+    "agent": "opencode",
+    "model": "qwen4",
+    "baseUrl": "http://127.0.0.1:18020/v1",
+    "apiKeyEnv": "VLLM_API_KEY",
+    "contextLimit": 16384,
+    "outputLimit": 4096,
+    "promptMode": "none",
+    "skillLayout": "single",
+    "tasks": "{benchmarks}/ponytail/tasks",
+    "repo": "{benchmarks}/ponytail/repo",
+    "runs": 1,
+    "seed": 42,
+    "timeoutMs": 300000,
+    "checkTimeoutMs": 60000
+  },
+  "notes": [
+    "Tasks: 01 adds slugify with a test; the check runs node --test, requires a slugify test, and mutates slugify to catch the planted bug (mutation catch). 02 asks for a review of src/order.js, which has a planted discount bug; the check reads the final text in opencode-output.jsonl and requires the bug to be named.",
+    "The published numbers (-53% lines of code, -45% output tokens, -26% cost, 98% risky logic tested vs 68%) were measured on Opus 5.5 / Claude Code 2.1.288, 39 tasks x 5 runs. They cannot be reproduced on a local qwen4 model with opencode; those exact percentages are untestable here. This benchmark reports our own small run instead.",
+    "opencode adapter isolates HOME and uses the generated local provider config. Cost is 0 (local endpoint, no price). One run per arm on 2 tasks: wide intervals."
+  ],
+  "claims": [
+    {
+      "id": "ponytail-published-numbers",
+      "quote": "Lines of code -53% [-63..-41]; Output tokens -45% [-54..-35]; Cost -26% [-36..-16]; 98% of risky logic ships with a test (no skill 68%)",
+      "source": "https://github.com/DietrichGebert/ponytail/blob/c01848810e995f356b91dfcf5d1d24fa8c5dda67/benchmarks/results/2026-10-07-agentic.md and README.md (line 91)",
+      "dateRead": "2026-12-31",
+      "testable": false,
+      "reason": "Measured on Opus 5.5 in Claude Code 2.1.288, 39 tasks x 5 runs with a paid API and hidden checks. Not reproducible here: the local model is qwen4, the agent is opencode 2.6.4, and no paid API is used. This benchmark reports its own 2-task numbers in results/summary.md."
+    },
+    {
+      "id": "ponytail-tests-ship",
+      "quote": "new non-trivial logic (a branch, a loop, a parser, money or security, or a whole new script or app) leaves one small test or an assert-based self-check",
+      "source": "https://github.com/DietrichGebert/ponytail/blob/c01848810e995f356b91dfcf5d1d24fa8c5dda67/skills/ponytail/SKILL.md (Before you write / lazy code rule)",
+      "dateRead": "2026-12-31",
+      "testable": true,
+      "test": {
+        "metric": "passRateDiff",
+        "op": ">=",
+        "expected": 1,
+        "tolerance": 0,
+        "tasks": [
+          "01-slugify"
+        ],
+        "minPassRateWith": 1
+      }
+    },
+    {
+      "id": "ponytail-review-recall",
+      "quote": "100% of planted problems found, no skill 87%",
+      "source": "https://github.com/DietrichGebert/ponytail/blob/c01848810e995f356b91dfcf5d1d24fa8c5dda67/README.md (line 111 image alt text)",
+      "dateRead": "2026-12-31",
+      "testable": true,
+      "test": {
+        "metric": "passRateDiff",
+        "op": ">=",
+        "expected": 1,
+        "tolerance": 0,
+        "tasks": [
+          "02-review"
+        ],
+        "minPassRateWith": 1
+      }
+    }
+  ]
+}

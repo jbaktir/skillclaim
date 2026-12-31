@@ -144,7 +144,7 @@ export interface Environment {
   /** "mention": the prompt names the skill. "none": the prompt never mentions a skill. */
   promptMode?: "mention" | "none";
   /** "single": one skill folder. "skills-dir": every folder under skills/ is installed. */
-  skillLayout?: "single" | "skills-dir";
+  skillLayout?: "single" | "skills-dir" | "none";
   skill: {
     name: string;
     /** SHA-256 of the skill's SKILL.md. */

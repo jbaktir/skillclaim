@@ -56,8 +56,11 @@ Pinned SHAs live in [`benchmarks/lock.json`](benchmarks/lock.json). The full hum
 | caveman | [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman/blob/95227c7c981aa64e97c2398cb3d704e2612fe4b7/README.md) @ `95227c7c981aa64e97c2398cb3d704e2612fe4b7` | Apache-2.0 | Real run, local qwen4 (text-only), 2 tasks × 1 run/arm, seed 42 |
 | headroom | [roman-ryzenadvanced/headroom-skill](https://github.com/roman-ryzenadvanced/headroom-skill/blob/118466d7737ebc42806c331e44bd251b5222d59b/README.md) @ `118466d7737ebc42806c331e44bd251b5222d59b` | Apache-2.0 | Real run, deterministic local agent, 5 tasks × 5 runs/arm, seed 42 |
 | superpowers | [obra/superpowers](https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/README.md) @ `522986dabe61efd8bee711a6ffe30df679cf6195` | MIT | Real run, opencode + local qwen4 (text-only), 2 tasks × 1 run/arm, seed 42 |
+| rtk | [rtk-ai/rtk](https://github.com/rtk-ai/rtk/blob/33b7d8bbf049665a2092c3b2817087635f9ebe6f/README.md) @ `33b7d8bbf049665a2092c3b2817087635f9ebe6f` | Apache-2.0 + BUSL-1.1 (uses only the Apache-2.0 rtk-oss binary; BUSL binary never downloaded or vendored) | Real run, rtk-oss v1.4.0 binary (downloaded, not vendored) + opencode plugin, 9 tasks × 1 run/arm, seed 42 |
+| graphify | [Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify/blob/ceb04c798b4043608bfa890b1eb2483cd0abc16f/README.md) @ `ceb04c798b4043608bfa890b1eb2483cd0abc16f` | Apache-2.0 | Real run, graphifyy 0.9.139 CLI, no model, 4 tasks × 1 run/arm, seed 42 |
+| ponytail | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail/blob/c01848810e995f356b91dfcf5d1d24fa8c5dda67/README.md) @ `c01848810e995f356b91dfcf5d1d24fa8c5dda67` | MIT | Real run, opencode + local qwen4 (text-only), 2 tasks × 1 run/arm, seed 42 |
 
-Placebo pass rates (empty skill folder): headroom 0/25, caveman 1/2, superpowers 0/2. Skill vs placebo pass-rate lift: headroom +80.0% [56.7%, 91.1%], caveman 0.0%, superpowers +50.0% [−27.3%, 90.5%].
+Placebo pass rates (empty skill folder): headroom 0/25, caveman 1/2, superpowers 0/2, rtk 1/9 (the raw command passes the opencode task), graphify 0/4, ponytail 2/2. Skill vs placebo pass-rate lift: headroom +80.0% [56.7%, 91.1%], caveman 0.0%, superpowers +50.0% [−27.3%, 90.5%].
 
 Each claim, its exact quote, and its test are in `benchmarks/<skill>/manifest.json`. Current verdicts:
 
@@ -79,6 +82,18 @@ Each claim, its exact quote, and its test are in `benchmarks/<skill>/manifest.js
 | "The agent checks for relevant skills before any task." | superpowers | **not supported** as tested (0/1 with skill, 0/1 placebo; no skill load before the first edit) |
 | "Enforces RED-GREEN-REFACTOR: write failing test, watch it fail, write minimal code, watch it pass, commit." | superpowers | supported (1/1 with skill vs 0/1 placebo and 0/1 none; test file edited before src) |
 | Hours of autonomous work, telemetry scope | superpowers | untestable here (needs long sessions, subagents, or a live network capture of the visual companion) |
+| "up to 90% less command output" | rtk | supported as tested (best of our 6 commands cut 96.6%: long log 7,036 -> 241 bytes) |
+| "Test runs, diffs, logs and builds are compressed before your agent reads them." | rtk | **not supported** as tested (npm test cut 90.7%, git log 79.0%, but git diff cut only 3.0%) |
+| "every filter has to cut at least 20% to ship" | rtk | **not supported** as tested (2 of 6 commands under 20%: git diff 3.0%, ls -R 0.0%) |
+| "100+ commands, under 25 ms per command, no config" | rtk | **not supported** as tested (average 25.25 ms over 10 runs with empty HOME; command count not counted) |
+| "The hook rewrites shell commands." (opencode plugin prompt tokens) | rtk | supported as tested (1 run: 19,508 prompt tokens with plugin vs 19,832 without, 1.6% less) |
+| RTK token/cost accounting and proxy paths; the honest note that output cut is not cost cut | rtk | untestable here (paid Claude Code/API sessions and BUSL rtk-proxy; the note is a caveat) |
+| "deterministic, no LLM, nothing leaves your machine" + "LLM credits 0" | graphify | supported (two builds byte-identical; built with no API keys, 0 LLM tokens) |
+| "Every edge is explained. Each connection is tagged EXTRACTED or INFERRED" | graphify | supported (all edges tagged on our fixture) |
+| "query instead of grepping" | graphify | supported on our small fixture (4/4 answers found, same as grep) |
+| "recall@10 0.497", "82.0% vs 70.8% for grep" | graphify | untestable here (LOCOMO dataset not redistributed; ERPNext 1M-LOC run and Kimi K2.6 judge not reproducible) |
+| New logic leaves a test; planted-bug review recall ("100% of planted problems found, no skill 87%") | ponytail | **not supported** as a skill lift (all 3 arms passed both checks: test caught the mutated slugify and review named the planted discount bug) |
+| "-53% code, -45% tokens, -26% cost, 98% of risky logic tested vs 68%" | ponytail | untestable here (Opus 5.5 / Claude Code, 39 tasks x 5 runs, paid API; our 2-task local numbers are in results/summary.md) |
 
 ### Pricing and local runs
 
@@ -89,6 +104,9 @@ All three runs cost $0: local tools and a local model with no price set. Minutes
 | headroom | Yes. Node 22+, python3, GitHub access on the first run | No | $0; 0.2 min (12 s) | 57,940 words without skill vs 8,935 with skill over 75 runs (2,318 vs 357 per run); 0 model tokens | Nothing in this run needs a paid API; the verbosity claim needs a live model (not run here); upstream ratios need unpublished datasets | `node dist/cli.js benchmark headroom` |
 | caveman | Yes. Node 22+, Docker, local qwen4 container (text-only, 16k context) on 127.0.0.1:18020, `VLLM_API_KEY` | No for the two voice claims; the other 5 claims name paid Claude Code / Sonnet API runs | $0 (local model); 0.1 min (7 s) | 2,762 prompt + 327 output tokens with skill vs 250 + 840 without, over 6 runs | Session cost needs the paid Anthropic API and Claude Code; Blocks and trim-2 need the caveman CLI and proxy | `bash scripts/run-caveman-when-gpu-free.sh` |
 | superpowers | Yes. Node 22+, `opencode` 2.6.4, local qwen4 container, `VLLM_API_KEY` | No ($0 with the local model); long autonomous sessions and telemetry capture would need a logged-in agent | $0; 1.4 min (82 s) | 164,652 prompt + 3,305 output tokens with skill vs 98,399 + 1,447 without, over 6 runs | Hours of autonomous work need a paid/logged-in agent with subagents; telemetry scope needs a live network capture | `VLLM_API_KEY=<key> node dist/cli.js benchmark superpowers` |
+| rtk | Yes. Node 22+, GitHub to download rtk-oss v1.4.0 (SHA-256 checked, not vendored); opencode + local qwen4 only for the prompt-token task | No (uses the Apache-2.0 rtk-oss binary; no BUSL binary, no paid API) | $0; 0.5 min (30.3 s of runs, measured) | Command tasks: 9,378 raw bytes vs 1,240 rtk bytes over 6 commands; opencode prompt tokens 19,508 with plugin vs 19,832 without | Token/cost accounting (rtk gain, cc-economics), pipelines and rtk-proxy need paid Claude Code/API sessions and the BUSL daemon | `node dist/cli.js benchmark rtk` |
+| graphify | Yes. Node 22+, python3 + `pip install graphifyy==0.9.139`; no model or key | No | $0; 0.1 min (4.5 s of runs, measured) | Graph build 7,270 bytes over 4 tasks; 0 model tokens; recall 4/4 vs grep 4/4 on our fixture | Published LOCOMO/ERPNext benchmarks need datasets not in the repo and a paid Kimi K2.6 judge | `node dist/cli.js benchmark graphify` |
+| ponytail | Yes. Node 22+, opencode 2.6.4, local qwen4 container, `VLLM_API_KEY` | No ($0 local model); published Opus numbers would need paid Claude Code | $0; 1.3 min (76.9 s of runs, measured) | 62,209 prompt + 2,430 output tokens with skill vs 62,247 + 1,924 placebo, over 6 runs | The exact published -53%/-45%/-26%/98% numbers need Opus 5.5, Claude Code and 39 tasks x 5 runs on a paid API | `VLLM_API_KEY=<key> node dist/cli.js benchmark ponytail` |
 
 ## Cost and requirements
 
@@ -128,7 +146,7 @@ For a published benchmark:
 | Field | Default | Allowed values |
 | --- | --- | --- |
 | `promptMode` | `"mention"` | `"mention"` (with-skill prompt names the skill) or `"none"` |
-| `skillLayout` | `"single"` | `"single"` (one `SKILL.md`) or `"skills-dir"` (every folder under `skills/`) |
+| `skillLayout` | `"single"` | `"single"` (one `SKILL.md`), `"skills-dir"` (every folder under `skills/`) or `"none"` (tool benchmark, no skill folder; hash covers `README.md`) |
 | `placebo` | `true` | `true` (run the empty-folder arm) or `false` |
 | `runs` | `1` | integer >= 1 |
 | `seed` | `42` | number |

@@ -52,7 +52,7 @@ export interface BenchmarkManifest {
     /** Default true. Set false to skip the placebo arm. */
     placebo?: boolean;
     promptMode?: "mention" | "none";
-    skillLayout?: "single" | "skills-dir";
+    skillLayout?: "single" | "skills-dir" | "none";
     tasks: string;
     repo: string;
     runs: number;

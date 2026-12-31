@@ -1,0 +1,433 @@
+{
+  "tool": "skillclaim",
+  "schema": 2,
+  "version": "0.2.0",
+  "generatedAt": "2026-12-31T20:29:14.693Z",
+  "environment": {
+    "date": "2026-12-31T20:29:14.693Z",
+    "node": "v22.23.2",
+    "platform": "linux",
+    "release": "7.0.0-56-generic",
+    "arch": "x64",
+    "machine": "ubuntu",
+    "cpuModel": "AMD Ryzen 9 3900X 12-Core Processor",
+    "agent": {
+      "name": "opencode",
+      "version": "opencode opencode v2.6.4 (run --format json --auto)"
+    },
+    "model": "local/qwen4",
+    "temperature": null,
+    "seed": 42,
+    "runs": 1,
+    "arms": [
+      "skill",
+      "placebo",
+      "none"
+    ],
+    "promptMode": "none",
+    "skillLayout": "single",
+    "skill": {
+      "name": "ponytail",
+      "sha256": "9badd22a32e19cb884e46dfa8d3aae82bb81dfa5484105b8b4f0262df823a509",
+      "sourceRepo": "https://github.com/DietrichGebert/ponytail",
+      "sourceCommit": "c01848810e995f356b91dfcf5d1d24fa8c5dda67",
+      "license": "MIT"
+    }
+  },
+  "skill": {
+    "name": "ponytail",
+    "dir": "/home/joe/PROJECTS/skillclaim/.skillclaim-cache/ponytail/skills/ponytail"
+  },
+  "repo": "/home/joe/PROJECTS/skillclaim/benchmarks/ponytail/repo",
+  "tasksDir": "/home/joe/PROJECTS/skillclaim/benchmarks/ponytail/tasks",
+  "agent": "opencode",
+  "runs": 1,
+  "seed": 42,
+  "tasks": [
+    {
+      "id": "01-slugify"
+    },
+    {
+      "id": "02-review"
+    }
+  ],
+  "runsData": [
+    {
+      "taskId": "01-slugify",
+      "run": 1,
+      "arm": "none",
+      "withSkill": false,
+      "order": 1,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 14021,
+      "tokensIn": 44168,
+      "tokensOut": 1098,
+      "costUsd": 0
+    },
+    {
+      "taskId": "01-slugify",
+      "run": 1,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 2,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 14979,
+      "tokensIn": 41585,
+      "tokensOut": 1163,
+      "costUsd": 0
+    },
+    {
+      "taskId": "01-slugify",
+      "run": 1,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 3,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 13256,
+      "tokensIn": 41801,
+      "tokensOut": 552,
+      "costUsd": 0
+    },
+    {
+      "taskId": "02-review",
+      "run": 1,
+      "arm": "skill",
+      "withSkill": true,
+      "order": 4,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 11466,
+      "tokensIn": 20624,
+      "tokensOut": 1267,
+      "costUsd": 0
+    },
+    {
+      "taskId": "02-review",
+      "run": 1,
+      "arm": "placebo",
+      "withSkill": false,
+      "order": 5,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 11273,
+      "tokensIn": 20446,
+      "tokensOut": 1372,
+      "costUsd": 0
+    },
+    {
+      "taskId": "02-review",
+      "run": 1,
+      "arm": "none",
+      "withSkill": false,
+      "order": 6,
+      "passed": true,
+      "checkExitCode": 0,
+      "agentExitCode": 0,
+      "timedOut": false,
+      "durationMs": 11885,
+      "tokensIn": 20217,
+      "tokensOut": 1450,
+      "costUsd": 0
+    }
+  ],
+  "summary": {
+    "pairs": 2,
+    "passes": {
+      "withSkill": 2,
+      "withoutSkill": 2
+    },
+    "passRate": {
+      "withSkill": 1,
+      "withoutSkill": 1,
+      "diff": 0,
+      "ci95": [
+        -0.657619772493347,
+        0.657619772493347
+      ]
+    },
+    "metrics": {
+      "durationMs": {
+        "pairs": 2,
+        "withMean": 13222.5,
+        "withoutMean": 12953,
+        "diff": 269.5,
+        "ci95": [
+          -419,
+          958
+        ]
+      },
+      "tokensIn": {
+        "pairs": 2,
+        "withMean": 31104.5,
+        "withoutMean": 32192.5,
+        "diff": -1088,
+        "ci95": [
+          -2583,
+          407
+        ]
+      },
+      "tokensOut": {
+        "pairs": 2,
+        "withMean": 1215,
+        "withoutMean": 1274,
+        "diff": -59,
+        "ci95": [
+          -183,
+          65
+        ]
+      },
+      "costUsd": {
+        "pairs": 2,
+        "withMean": 0,
+        "withoutMean": 0,
+        "diff": 0,
+        "ci95": [
+          0,
+          0
+        ]
+      }
+    },
+    "placebo": {
+      "pairs": 2,
+      "passes": 2,
+      "passRate": 1,
+      "skillVsPlacebo": {
+        "pairs": 2,
+        "aPass": 2,
+        "bPass": 2,
+        "passRateA": 1,
+        "passRateB": 1,
+        "diff": 0,
+        "ci95": [
+          -0.657619772493347,
+          0.657619772493347
+        ]
+      },
+      "metrics": {
+        "durationMs": {
+          "pairs": 2,
+          "withMean": 13222.5,
+          "withoutMean": 12264.5,
+          "diff": 958,
+          "ci95": [
+            193,
+            1723
+          ]
+        },
+        "tokensIn": {
+          "pairs": 2,
+          "withMean": 31104.5,
+          "withoutMean": 31123.5,
+          "diff": -19,
+          "ci95": [
+            -216,
+            178
+          ]
+        },
+        "tokensOut": {
+          "pairs": 2,
+          "withMean": 1215,
+          "withoutMean": 962,
+          "diff": 253,
+          "ci95": [
+            -105,
+            611
+          ]
+        },
+        "costUsd": {
+          "pairs": 2,
+          "withMean": 0,
+          "withoutMean": 0,
+          "diff": 0,
+          "ci95": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "perTask": [
+      {
+        "taskId": "01-slugify",
+        "pairs": 1,
+        "withPass": 1,
+        "withoutPass": 1,
+        "passRateWith": 1,
+        "passRateWithout": 1,
+        "diff": 0,
+        "ci95": [
+          -0.7934506856227626,
+          0.7934506856227626
+        ],
+        "durationMs": {
+          "pairs": 1,
+          "withMean": 14979,
+          "withoutMean": 14021,
+          "diff": 958,
+          "ci95": [
+            958,
+            958
+          ]
+        },
+        "placeboPairs": 1,
+        "placeboPass": 1,
+        "passRatePlacebo": 1,
+        "skillVsPlacebo": {
+          "pairs": 1,
+          "aPass": 1,
+          "bPass": 1,
+          "passRateA": 1,
+          "passRateB": 1,
+          "diff": 0,
+          "ci95": [
+            -0.7934506856227626,
+            0.7934506856227626
+          ]
+        }
+      },
+      {
+        "taskId": "02-review",
+        "pairs": 1,
+        "withPass": 1,
+        "withoutPass": 1,
+        "passRateWith": 1,
+        "passRateWithout": 1,
+        "diff": 0,
+        "ci95": [
+          -0.7934506856227626,
+          0.7934506856227626
+        ],
+        "durationMs": {
+          "pairs": 1,
+          "withMean": 11466,
+          "withoutMean": 11885,
+          "diff": -419,
+          "ci95": [
+            -419,
+            -419
+          ]
+        },
+        "placeboPairs": 1,
+        "placeboPass": 1,
+        "passRatePlacebo": 1,
+        "skillVsPlacebo": {
+          "pairs": 1,
+          "aPass": 1,
+          "bPass": 1,
+          "passRateA": 1,
+          "passRateB": 1,
+          "diff": 0,
+          "ci95": [
+            -0.7934506856227626,
+            0.7934506856227626
+          ]
+        }
+      }
+    ],
+    "verdict": "no clear pass-rate difference",
+    "verdictNote": "The 95% interval for the pass-rate difference includes zero."
+  },
+  "claim": {
+    "skill": "ponytail",
+    "sourceCommit": "c01848810e995f356b91dfcf5d1d24fa8c5dda67",
+    "claims": [
+      {
+        "id": "ponytail-published-numbers",
+        "quote": "Lines of code -53% [-63..-41]; Output tokens -45% [-54..-35]; Cost -26% [-36..-16]; 98% of risky logic ships with a test (no skill 68%)",
+        "source": "https://github.com/DietrichGebert/ponytail/blob/c01848810e995f356b91dfcf5d1d24fa8c5dda67/benchmarks/results/2026-10-07-agentic.md and README.md (line 91)",
+        "dateRead": "2026-12-31",
+        "testable": false,
+        "reason": "Measured on Opus 5.5 in Claude Code 2.1.288, 39 tasks x 5 runs with a paid API and hidden checks. Not reproducible here: the local model is qwen4, the agent is opencode 2.6.4, and no paid API is used. This benchmark reports its own 2-task numbers in results/summary.md."
+      },
+      {
+        "id": "ponytail-tests-ship",
+        "quote": "new non-trivial logic (a branch, a loop, a parser, money or security, or a whole new script or app) leaves one small test or an assert-based self-check",
+        "source": "https://github.com/DietrichGebert/ponytail/blob/c01848810e995f356b91dfcf5d1d24fa8c5dda67/skills/ponytail/SKILL.md (Before you write / lazy code rule)",
+        "dateRead": "2026-12-31",
+        "testable": true,
+        "test": {
+          "metric": "passRateDiff",
+          "op": ">=",
+          "expected": 1,
+          "tolerance": 0,
+          "tasks": [
+            "01-slugify"
+          ],
+          "minPassRateWith": 1
+        }
+      },
+      {
+        "id": "ponytail-review-recall",
+        "quote": "100% of planted problems found, no skill 87%",
+        "source": "https://github.com/DietrichGebert/ponytail/blob/c01848810e995f356b91dfcf5d1d24fa8c5dda67/README.md (line 111 image alt text)",
+        "dateRead": "2026-12-31",
+        "testable": true,
+        "test": {
+          "metric": "passRateDiff",
+          "op": ">=",
+          "expected": 1,
+          "tolerance": 0,
+          "tasks": [
+            "02-review"
+          ],
+          "minPassRateWith": 1
+        }
+      }
+    ],
+    "verdicts": [
+      {
+        "id": "ponytail-published-numbers",
+        "quote": "Lines of code -53% [-63..-41]; Output tokens -45% [-54..-35]; Cost -26% [-36..-16]; 98% of risky logic ships with a test (no skill 68%)",
+        "source": "https://github.com/DietrichGebert/ponytail/blob/c01848810e995f356b91dfcf5d1d24fa8c5dda67/benchmarks/results/2026-10-07-agentic.md and README.md (line 91)",
+        "dateRead": "2026-12-31",
+        "verdict": "untestable",
+        "reason": "Measured on Opus 5.5 in Claude Code 2.1.288, 39 tasks x 5 runs with a paid API and hidden checks. Not reproducible here: the local model is qwen4, the agent is opencode 2.6.4, and no paid API is used. This benchmark reports its own 2-task numbers in results/summary.md."
+      },
+      {
+        "id": "ponytail-tests-ship",
+        "quote": "new non-trivial logic (a branch, a loop, a parser, money or security, or a whole new script or app) leaves one small test or an assert-based self-check",
+        "source": "https://github.com/DietrichGebert/ponytail/blob/c01848810e995f356b91dfcf5d1d24fa8c5dda67/skills/ponytail/SKILL.md (Before you write / lazy code rule)",
+        "dateRead": "2026-12-31",
+        "verdict": "not_supported",
+        "metric": "passRateDiff",
+        "op": ">=",
+        "expected": 1,
+        "tolerance": 0,
+        "observed": 0,
+        "minPassRateWith": 1,
+        "observedPassRateWith": 1,
+        "pairs": 2,
+        "reason": "Measured 0 compared with expected >= 1 (tolerance 0)."
+      },
+      {
+        "id": "ponytail-review-recall",
+        "quote": "100% of planted problems found, no skill 87%",
+        "source": "https://github.com/DietrichGebert/ponytail/blob/c01848810e995f356b91dfcf5d1d24fa8c5dda67/README.md (line 111 image alt text)",
+        "dateRead": "2026-12-31",
+        "verdict": "not_supported",
+        "metric": "passRateDiff",
+        "op": ">=",
+        "expected": 1,
+        "tolerance": 0,
+        "observed": 0,
+        "minPassRateWith": 1,
+        "observedPassRateWith": 1,
+        "pairs": 2,
+        "reason": "Measured 0 compared with expected >= 1 (tolerance 0)."
+      }
+    ]
+  }
+}

@@ -42,3 +42,10 @@ you trust a verdict.
 - **Third-party research is not re-run.** Some claims cite papers or other labs (Adobe Research, JetBrains, Elastic). skillclaim does not re-run those; it marks them untestable here and lists what a test would need.
 - **No network calls except the agent or model.** The fetch of a pinned skill tarball from GitHub codeload happens once per commit during `benchmark`, and is cached in `.skillclaim-cache/`. It checks SHA-256 hashes before use. The `run` command makes no network calls of its own.
 - **Not published to npm.** Run it from a checkout with `node dist/cli.js`.
+
+## Tool and plugin skills (rtk, graphify, ponytail)
+
+- **RTK is a tool benchmark, not a skill-text benchmark.** Its "skill" arm is the presence of the rtk binary (and the opencode plugin on one task); there is no SKILL.md to install, so `skillLayout` is `none` and the hash covers the README. The binary is downloaded at benchmark time and SHA-256 checked; only the Apache-2.0 `rtk-oss` release is used. The BUSL `rtk` and `rtk-proxy` binaries are never downloaded or vendored.
+- **RTK latency includes process startup.** The 25 ms claim is checked as the mean of 10 warm `rtk git status` runs inside one shell loop with an empty HOME (25.25 ms measured on this box). It does not test all 100+ commands, and the token/cost accounting and proxy paths need paid sessions.
+- **Graphify is tested on the free local code path only.** A small Python fixture checks determinism, zero LLM tokens with no keys set, edge tags and local query recall. Docs, PDFs, images and video need a model by design, and the published LOCOMO/ERPNext benchmarks are not reproducible from the repo (datasets not redistributed, paid judge). Installing `graphifyy==0.9.139` needs PyPI; the wheel is not vendored.
+- **Ponytail's published numbers are out of reach here.** They come from Opus 5.5 in Claude Code over 39 tasks × 5 runs. This benchmark reports 2 tasks × 1 run on opencode + local qwen4; all three arms passed both checks (no skill lift). Lines of code added are not recorded in the JSON.

@@ -1,0 +1,105 @@
+{
+  "skill": "graphify",
+  "description": "Graphify-Labs/graphify: a /graphify skill that turns a codebase into a queryable knowledge graph with local tree-sitter AST parsing. The skill arm runs the pinned graphify CLI (graphifyy 0.9.139) and the pinned SKILL.md; the none/placebo arms run raw grep only. No model is called.",
+  "source": {
+    "url": "https://github.com/Graphify-Labs/graphify",
+    "commit": "ceb04c798b4043608bfa890b1eb2483cd0abc16f",
+    "license": "Apache-2.0 (with LICENSE-MIT and NOTICE)",
+    "path": "https://github.com/Graphify-Labs/graphify/blob/ceb04c798b4043608bfa890b1eb2483cd0abc16f/README.md",
+    "readAt": "2026-12-31",
+    "skillPath": "skills/graphify"
+  },
+  "reproduce": "pip install graphifyy==0.9.139 && node dist/cli.js benchmark graphify --out results --cache .skillclaim-cache",
+  "run": {
+    "agent": "command",
+    "agentCmd": "node {benchmarks}/graphify/agent.mjs",
+    "promptMode": "mention",
+    "skillLayout": "single",
+    "tasks": "{benchmarks}/graphify/tasks",
+    "repo": "{benchmarks}/graphify/repo",
+    "runs": 1,
+    "seed": 42,
+    "timeoutMs": 120000,
+    "checkTimeoutMs": 30000
+  },
+  "notes": [
+    "graphify CLI: pip install graphifyy==0.9.139 (the version at the pinned commit). Set GRAPHIFY_BIN if graphify is not on PATH. The package is installed, not vendored.",
+    "Tasks use graphify update . --no-cluster (local AST extraction, no LLM) and graphify query --graph graph.json (local BFS traversal). No API key is set and no network is needed on the code path.",
+    "Task 04 is our own small fixture with 4 known file answers. The upstream benchmarks (LOCOMO n=300 recall@10 0.497; ERPNext 82.0% vs grep 70.8%) are not reproduced: BENCHMARKS.md says datasets are not redistributed and the ERPNext run is a 1M-LOC repo with a Kimi K2.6 judge.",
+    "Docs, PDFs, images and video need a model by design (README line 45); this benchmark tests the code path only."
+  ],
+  "claims": [
+    {
+      "id": "graphify-local-ast",
+      "quote": "Code is parsed with tree-sitter AST: deterministic, no LLM, nothing leaves your machine.",
+      "source": "https://github.com/Graphify-Labs/graphify/blob/ceb04c798b4043608bfa890b1eb2483cd0abc16f/README.md (line 45)",
+      "dateRead": "2026-12-31",
+      "testable": true,
+      "test": {
+        "metric": "passRateDiff",
+        "op": ">=",
+        "expected": 1,
+        "tolerance": 0,
+        "tasks": [
+          "01-build-twice"
+        ]
+      }
+    },
+    {
+      "id": "graphify-zero-llm-credits",
+      "quote": "Graph build | LLM credits | **0**",
+      "source": "https://github.com/Graphify-Labs/graphify/blob/ceb04c798b4043608bfa890b1eb2483cd0abc16f/README.md (line 169)",
+      "dateRead": "2026-12-31",
+      "testable": true,
+      "test": {
+        "metric": "passRateDiff",
+        "op": ">=",
+        "expected": 1,
+        "tolerance": 0,
+        "tasks": [
+          "02-no-keys"
+        ]
+      }
+    },
+    {
+      "id": "graphify-edges-tagged",
+      "quote": "Every edge is explained. Each connection is tagged EXTRACTED (explicit in the source) or INFERRED (resolved by graphify)",
+      "source": "https://github.com/Graphify-Labs/graphify/blob/ceb04c798b4043608bfa890b1eb2483cd0abc16f/README.md (line 46)",
+      "dateRead": "2026-12-31",
+      "testable": true,
+      "test": {
+        "metric": "passRateDiff",
+        "op": ">=",
+        "expected": 1,
+        "tolerance": 0,
+        "tasks": [
+          "03-edge-tags"
+        ]
+      }
+    },
+    {
+      "id": "graphify-query-not-grep",
+      "quote": "query instead of grepping",
+      "source": "https://github.com/Graphify-Labs/graphify/blob/ceb04c798b4043608bfa890b1eb2483cd0abc16f/README.md (line 43)",
+      "dateRead": "2026-12-31",
+      "testable": true,
+      "test": {
+        "metric": "passRateDiff",
+        "op": ">=",
+        "expected": 1,
+        "tolerance": 0,
+        "tasks": [
+          "04-recall"
+        ]
+      }
+    },
+    {
+      "id": "graphify-published-benchmarks",
+      "quote": "recall@10 0.497",
+      "source": "https://github.com/Graphify-Labs/graphify/blob/ceb04c798b4043608bfa890b1eb2483cd0abc16f/README.md (line 161) and BENCHMARKS.md",
+      "dateRead": "2026-12-31",
+      "testable": false,
+      "reason": "Not reproducible from the repo here: LOCOMO (locomo10.json, n=300) is not redistributed, the ERPNext result uses a 1M-LOC repo and a coding agent, and scoring uses a Kimi K2.6 judge (paid model). The benchmark documents the expected local layout only. Task 04 reports our own small-fixture recall instead."
+    }
+  ]
+}

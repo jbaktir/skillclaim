@@ -50,8 +50,8 @@ export interface RunOptions {
   placebo?: boolean;
   /** "mention" (default): the with-skill prompt names the skill. "none": the prompt never mentions a skill. */
   promptMode?: "mention" | "none";
-  /** "single" (default): skillDir holds one SKILL.md. "skills-dir": every folder under skillDir/skills/ is installed. */
-  skillLayout?: "single" | "skills-dir";
+  /** "single" (default): skillDir holds one SKILL.md. "skills-dir": every folder under skillDir/skills/ is installed. "none": a tool benchmark with no skill folder; the skill arm turns on the tool (SKILLCLAIM_WITH_SKILL=1) and the hash covers README.md. */
+  skillLayout?: "single" | "skills-dir" | "none";
   /** Pinned source of a third-party skill; recorded in the environment block. */
   skillSource?: SkillSource;
   /** Claims to evaluate against the run; verdicts are stored in the results file. */
@@ -65,7 +65,7 @@ export function buildEnvironment(input: {
   runs: number;
   arms: Arm[];
   promptMode?: "mention" | "none";
-  skillLayout?: "single" | "skills-dir";
+  skillLayout?: "single" | "skills-dir" | "none";
   skillName: string;
   skillSha256: string;
   skillSource?: SkillSource;
@@ -329,7 +329,10 @@ export async function runSuite(opts: RunOptions): Promise<Results> {
   // Fail early if the skill has no SKILL.md.
   let skillSha256: string;
   let bundleSkillDirs: string[] = [];
-  if (skillLayout === "skills-dir") {
+  if (skillLayout === "none") {
+    // Tool benchmark: no skill folder. The skill hash covers the pinned README.
+    skillSha256 = sha256Hex(await readFile(path.join(skillDir, "README.md"), "utf8"));
+  } else if (skillLayout === "skills-dir") {
     const bundleRoot = path.join(skillDir, "skills");
     const entries = await readdir(bundleRoot, { withFileTypes: true });
     bundleSkillDirs = entries.filter((e) => e.isDirectory()).map((e) => e.name).sort();
@@ -364,7 +367,9 @@ export async function runSuite(opts: RunOptions): Promise<Results> {
         try {
           let armSkillDir = skillDir;
           const skillsRoot = path.join(workdir, ".claude", "skills");
-          if (skillLayout === "skills-dir") {
+          if (skillLayout === "none") {
+            armSkillDir = skillDir;
+          } else if (skillLayout === "skills-dir") {
             await mkdir(skillsRoot, { recursive: true });
             for (const name of bundleSkillDirs) {
               if (arm === "skill") {

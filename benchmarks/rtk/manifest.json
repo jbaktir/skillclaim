@@ -1,0 +1,134 @@
+{
+  "skill": "rtk",
+  "description": "rtk-ai/rtk: CLI proxy that compresses command output before an agent reads it. Tool benchmark: the skill arm turns on the pinned rtk-oss binary (or the opencode plugin); no skill folder is installed. The binary is not vendored; the agent downloads rtk-oss v1.4.0 and checks its SHA-256.",
+  "source": {
+    "url": "https://github.com/rtk-ai/rtk",
+    "commit": "33b7d8bbf049665a2092c3b2817087635f9ebe6f",
+    "license": "Apache-2.0 + BUSL-1.1 (default rtk edition and rtk-proxy); this benchmark uses only the Apache-2.0 rtk-oss binary",
+    "path": "https://github.com/rtk-ai/rtk/blob/33b7d8bbf049665a2092c3b2817087635f9ebe6f/README.md",
+    "readAt": "2026-12-31",
+    "skillPath": "."
+  },
+  "reproduce": "RTK_BIN=/path/to/rtk-oss-1.4.0/downloaded/or/leave/unset-to-download node dist/cli.js benchmark rtk --out results --cache .skillclaim-cache",
+  "run": {
+    "agent": "command",
+    "agentCmd": "node {benchmarks}/rtk/agent.mjs",
+    "promptMode": "mention",
+    "skillLayout": "none",
+    "tasks": "{benchmarks}/rtk/tasks",
+    "repo": "{benchmarks}/rtk/repo",
+    "runs": 1,
+    "seed": 42,
+    "timeoutMs": 300000,
+    "checkTimeoutMs": 30000
+  },
+  "notes": [
+    "The RTK binary is the upstream Apache-2.0 rtk-oss v1.4.0 release asset (x86_64-unknown-linux-musl). The script downloads it to .skillclaim-cache/rtk-bin and checks the tarball and binary SHA-256. No BUSL binary is downloaded or vendored.",
+    "Command tasks 01-06 run each dev command raw (none/placebo arms) or through rtk (skill arm). tokensOut is the output byte count and tokensIn is null, so tokensOut reduction is the byte cut; durationMs is wall time. meta.json holds bytes, lines and milliseconds per command.",
+    "Task 07 max-cut runs all six commands raw and through rtk; it passes only when one command cuts at least 90%. Task 08 latency runs rtk git status 5 times with an empty HOME; it passes only when the average is at most 25 ms. Task 09 runs opencode 2.6.4 on a one-line task, with the pinned hooks/opencode/rtk.ts plugin (skill arm) or without it, and reports the prompt and output token totals from the event stream.",
+    "The opencode plugin needs a running local OpenAI-compatible endpoint at 127.0.0.1:18020/v1 (VLLM_API_KEY). Command tasks 01-07 need no model.",
+    "Limits: one run per arm, a small synthetic git repo, one machine. '100+ commands' is a count of filters documented upstream, not counted by this test; 'no config' is only checked for the latency task with an empty HOME."
+  ],
+  "claims": [
+    {
+      "id": "rtk-output-90",
+      "quote": "up to 90% less command output",
+      "source": "https://github.com/rtk-ai/rtk/blob/33b7d8bbf049665a2092c3b2817087635f9ebe6f/README.md (line 50)",
+      "dateRead": "2026-12-31",
+      "testable": true,
+      "test": {
+        "metric": "passRateDiff",
+        "op": ">=",
+        "expected": 1,
+        "tolerance": 0,
+        "tasks": [
+          "07-max-cut"
+        ]
+      }
+    },
+    {
+      "id": "rtk-compress",
+      "quote": "Test runs, diffs, logs and builds are compressed before your agent reads them.",
+      "source": "https://github.com/rtk-ai/rtk/blob/33b7d8bbf049665a2092c3b2817087635f9ebe6f/README.md (line 51)",
+      "dateRead": "2026-12-31",
+      "testable": true,
+      "test": {
+        "metric": "passRateDiff",
+        "op": ">=",
+        "expected": 1,
+        "tolerance": 0,
+        "tasks": [
+          "02-git-diff",
+          "03-git-log",
+          "04-npm-test"
+        ]
+      }
+    },
+    {
+      "id": "rtk-every-filter-20",
+      "quote": "every filter has to cut at least 20% to ship",
+      "source": "https://github.com/rtk-ai/rtk/blob/33b7d8bbf049665a2092c3b2817087635f9ebe6f/README.md (line 131)",
+      "dateRead": "2026-12-31",
+      "testable": true,
+      "test": {
+        "metric": "passRateDiff",
+        "op": ">=",
+        "expected": 1,
+        "tolerance": 0,
+        "tasks": [
+          "01-git-status",
+          "02-git-diff",
+          "03-git-log",
+          "04-npm-test",
+          "05-ls-r",
+          "06-long-log"
+        ]
+      }
+    },
+    {
+      "id": "rtk-100-25ms-noconfig",
+      "quote": "100+ commands, under 25 ms per command, no config",
+      "source": "https://github.com/rtk-ai/rtk/blob/33b7d8bbf049665a2092c3b2817087635f9ebe6f/README.md (line 51)",
+      "dateRead": "2026-12-31",
+      "testable": true,
+      "test": {
+        "metric": "passRateDiff",
+        "op": ">=",
+        "expected": 1,
+        "tolerance": 0,
+        "tasks": [
+          "08-latency"
+        ]
+      }
+    },
+    {
+      "id": "rtk-opencode-plugin",
+      "quote": "The hook rewrites shell commands.",
+      "source": "https://github.com/rtk-ai/rtk/blob/33b7d8bbf049665a2092c3b2817087635f9ebe6f/README.md (line 159)",
+      "dateRead": "2026-12-31",
+      "testable": true,
+      "test": {
+        "metric": "tokensInReductionPct",
+        "op": ">",
+        "expected": 0,
+        "tolerance": 0
+      }
+    },
+    {
+      "id": "rtk-honest-note",
+      "quote": "a 90% cut in command output is not a 90% cut in cost",
+      "source": "https://github.com/rtk-ai/rtk/blob/33b7d8bbf049665a2092c3b2817087635f9ebe6f/README.md (line 121)",
+      "dateRead": "2026-12-31",
+      "testable": false,
+      "reason": "A caveat about how to read output savings, not a measurable product claim. The test reports output bytes only and records local cost 0."
+    },
+    {
+      "id": "rtk-token-cost-api",
+      "quote": "RTK Pro, token counts are estimated as bytes / 4, and per-agent token and cost accounting (rtk gain, cc-economics, pipelines, rtk-proxy)",
+      "source": "https://github.com/rtk-ai/rtk/blob/33b7d8bbf049665a2092c3b2817087635f9ebe6f/README.md (lines 106-123, 167-202)",
+      "dateRead": "2026-12-31",
+      "testable": false,
+      "reason": "Token and cost API paths need paid Anthropic/Claude Code sessions, pipelines, and the BUSL rtk-proxy daemon. This benchmark never calls a paid API and never downloads the BUSL binary."
+    }
+  ]
+}

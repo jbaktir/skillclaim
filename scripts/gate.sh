@@ -74,5 +74,8 @@ echo "== verify committed results =="
 node dist/cli.js verify results/headroom-command.json
 node dist/cli.js verify results/caveman-openai.json
 node dist/cli.js verify results/superpowers-opencode.json
+node dist/cli.js verify results/rtk-command.json
+node dist/cli.js verify results/graphify-command.json
+node dist/cli.js verify results/ponytail-opencode.json
 
 echo "GATE PASS"

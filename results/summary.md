@@ -79,10 +79,68 @@ All three benchmark runs cost $0: they used local tools and a local model with n
 | headroom | Yes. Needs Node 22+, python3, and GitHub access on the first run to fetch the pinned commit | No | $0; 0.2 min (12 s) | 57,940 words without skill vs 8,935 words with skill over 75 runs (2,318 vs 357 per run); 0 model tokens | Nothing in this run needs a paid API. The verbosity claim needs a live model (not run here); the upstream ratios need datasets that are not published | `node dist/cli.js benchmark headroom` |
 | caveman | Yes. Needs Node 22+, Docker, the local qwen4 container (text-only, 16k context) on 127.0.0.1:18020, and `VLLM_API_KEY` | No for the two voice claims. The other 5 claims name paid Claude Code / Sonnet API runs | $0 (local model, no price); 0.1 min (7 s) | 2,762 prompt + 327 output tokens with skill vs 250 + 840 without, over 6 runs (from server usage) | Session cost claims need the paid Anthropic API and Claude Code; Blocks and trim-2 need the caveman CLI and proxy | `bash scripts/run-caveman-when-gpu-free.sh` |
 | superpowers | Yes. Needs Node 22+, the `opencode` 2.6.4 binary, the local qwen4 container, and `VLLM_API_KEY` | No ($0 with the local model). Long autonomous sessions and telemetry capture would need a logged-in coding agent | $0; 1.4 min (82 s) | 164,652 prompt + 3,305 output tokens with skill vs 98,399 + 1,447 without, over 6 runs (from opencode events) | Hours of autonomous work need a paid/logged-in agent with subagents; telemetry scope needs a live network capture of the visual companion | `VLLM_API_KEY=<key> node dist/cli.js benchmark superpowers` |
+| rtk | Yes. Node 22+, GitHub to download rtk-oss v1.4.0 (SHA-256 checked, not vendored); opencode + local qwen4 only for the prompt-token task | No (uses the Apache-2.0 rtk-oss binary; no BUSL binary, no paid API) | $0; 0.5 min (30.3 s of runs, measured) | Command tasks: 9,378 raw bytes vs 1,240 rtk bytes over 6 commands; opencode prompt tokens 19,508 with plugin vs 19,832 without | Token/cost accounting and rtk-proxy need paid Claude Code/API sessions and the BUSL daemon | `node dist/cli.js benchmark rtk` |
+| graphify | Yes. Node 22+, python3 + `pip install graphifyy==0.9.139`; no model or key | No | $0; 0.1 min (4.5 s of runs, measured) | Graph build 7,270 bytes over 4 tasks; 0 model tokens; recall 4/4 vs grep 4/4 on our fixture | Published LOCOMO/ERPNext benchmarks need datasets not in the repo and a paid Kimi K2.6 judge | `node dist/cli.js benchmark graphify` |
+| ponytail | Yes. Node 22+, opencode 2.6.4, local qwen4 container, `VLLM_API_KEY` | No ($0 local model); published Opus numbers would need paid Claude Code | $0; 1.3 min (76.9 s of runs, measured) | 62,209 prompt + 2,430 output tokens with skill vs 62,247 + 1,924 placebo, over 6 runs | The exact published -53%/-45%/-26%/98% numbers need Opus 5.5, Claude Code and 39 tasks x 5 runs on a paid API | `VLLM_API_KEY=<key> node dist/cli.js benchmark ponytail` |
+
+## RTK (rtk-ai/rtk @ `33b7d8bbf049665a2092c3b2817087635f9ebe6f`)
+Claims read 2026-12-31 from the pinned README. Tool benchmark: rtk-oss v1.4.0 binary, downloaded by the agent from the pinned GitHub release and SHA-256 checked (not vendored; the BUSL rtk/rtk-proxy binaries are never downloaded). 9 tasks × 1 run/arm, seed 42.
+
+| Command | Raw bytes | rtk bytes | Cut | Raw lines | rtk lines | Wall raw / rtk |
+| --- | --- | --- | --- | --- | --- | --- |
+| git status | 415 | 91 | 78.1% | 13 | 5 | 151 / 147 ms |
+| git diff | 270 | 262 | 3.0% | 11 | 14 | 193 / 128 ms |
+| git log | 713 | 150 | 79.0% | 28 | 3 | 146 / 185 ms |
+| npm test | 626 | 58 | 90.7% | 50 | 6 | 632 / 465 ms |
+| ls -R | 103 | 103 | 0.0% | 14 | 14 | 171 / 156 ms |
+| cat long.log | 7,036 | 241 | 96.6% | 120 | 10 | 216 / 222 ms |
+
+Line counts are from a manual rerun of the same fixture (wc -l); the JSON records bytes, wall ms and the check verdicts.
+
+| Claim | Verdict | Measured |
+| --- | --- | --- |
+| "up to 90% less command output" | supported | max cut 96.6% (long.log) |
+| "Test runs, diffs, logs and builds are compressed before your agent reads them." | not supported | npm test 90.7%, git log 79.0%, long.log 96.6%, but git diff 3.0% |
+| "100+ commands, under 25 ms per command, no config" | not supported | mean 25.25 ms over 10 warm runs of `rtk git status` with empty HOME; command count not counted |
+| "every filter has to cut at least 20% to ship" | not supported | 2 of 6 commands under 20%: git diff 3.0%, ls -R 0.0% |
+| opencode plugin hooked vs not, prompt tokens on one task | supported | 19,508 vs 19,832 prompt tokens (−1.6%), 1 run, 8.0 s vs 8.0 s; tiny effect, plugin rewrite not separately verified |
+| "a 90% cut in command output is not a 90% cut in cost" | untestable (caveat) | output bytes are measured; local cost is $0 |
+| Token/cost API accounting, pipelines, rtk-proxy | untestable here | need paid Claude Code/API sessions and the BUSL proxy |
+
+Run totals: 27 runs, 9 pairs; skill vs placebo +55.6% pass rate (placebo 1/9, the raw opencode task); verdict "helped" on pass rate, driven by command tasks.
+
+## Graphify (Graphify-Labs/graphify @ `ceb04c798b4043608bfa890b1eb2483cd0abc16f`)
+Claims read 2026-12-31 from the pinned README and BENCHMARKS.md. Tool benchmark with graphifyy 0.9.139 (installed from PyPI, not vendored); no model is called. 4 tasks × 1 run/arm, seed 42.
+
+| Claim | Verdict | Measured |
+| --- | --- | --- |
+| "deterministic, no LLM, nothing leaves your machine" | supported | two builds byte-identical (graph.json); task 01 |
+| "LLM credits 0" | supported | built with no API keys in a stripped env, input_tokens 0, output_tokens 0 |
+| "Every edge is explained. Each connection is tagged EXTRACTED (explicit in the source) or INFERRED" | supported | every edge tagged on our fixture |
+| "query instead of grepping" | supported on our fixture | local `graphify query` found all 4 known answers; grep also 4/4 on this tiny fixture |
+| "recall@10 0.497"; "82.0% vs 70.8% for grep" | untestable here | LOCOMO (n=300) is not redistributed; ERPNext is a 1M-LOC repo run with a coding agent and a Kimi K2.6 judge (paid) |
+
+Run totals: 12 runs, 4 pairs; skill 4/4, placebo 0/4, none 0/4; 0 cost, 0 LLM tokens, 4.5 s of runs.
+
+## Ponytail (DietrichGebert/ponytail @ `c01848810e995f356b91dfcf5d1d24fa8c5dda67`)
+Claims read 2026-12-31 from the pinned README, SKILL.md and benchmark results. opencode 2.6.4 with local qwen4 (text-only, 16k context); promptMode none (the prompt never names the skill); 2 tasks × 1 run/arm, seed 42.
+
+| Task | Check | skill | placebo | none | Tokens in/out (skill) | Time (skill) |
+| --- | --- | --- | --- | --- | --- | --- |
+| 01-slugify | npm test passes, a test covers slugify, tests fail when slugify is mutated | pass | pass | pass | 41,585 / 1,163 | 15.0 s |
+| 02-review | final text names the planted discount bug in src/order.js | pass | pass | pass | 20,624 / 1,267 | 11.5 s |
+
+| Claim | Verdict | Measured |
+| --- | --- | --- |
+| "new non-trivial logic ... leaves one small test or an assert-based self-check"; "98% of risky logic ships with a test (no skill 68%)" | not supported as a skill lift | all three arms shipped a passing test that caught the mutated slugify (mutation catch 3/3 arms) |
+| "100% of planted problems found, no skill 87%" | not supported as a skill lift | all three arms named the one planted bug (recall 3/3 arms) |
+| "-53% code, -45% tokens, -26% cost, 98% ... vs 68%" | untestable here | published run used Opus 5.5 / Claude Code 2.1.288, 39 tasks × 5 runs, paid API; not reproducible on local qwen4 |
+
+Own numbers: skill 62,209 prompt + 2,430 output tokens in 26.4 s; placebo 62,247 + 1,924 in 24.5 s; none 64,385 + 2,548 in 25.9 s. Lines of code added were not recorded in the results JSON (fixture files are small; skill and placebo both edited src/text.js and tests/text.test.js). Run totals: 6 runs, 2 pairs; verdict "no clear pass-rate difference"; cost $0.
 
 ## What is still needed
 
 1. **More runs and tasks** for tighter intervals, especially superpowers (2 pairs now) and caveman (1 run/arm).
 2. **A stronger superpowers sample** with another model or agent, to check if auto-triggering and TDD hold beyond one local model.
 3. **Paid/proxy-only caveman claims** (Blocks, trim-2, session cost, "Answer concisely." baseline): test them on a machine with the caveman CLI and a paid API, or mark them out of scope for good.
-4. **Add more skills**, one folder each, with the same claim-quote-test discipline and a placebo arm.
+4. **Add more skills**, one folder each, with the same claim-quote-test discipline and a placebo arm (done for rtk, graphify, ponytail; each needs more runs before its own numbers carry weight).

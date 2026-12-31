@@ -17,7 +17,7 @@ export interface RunConfigInput {
 
 export interface RunConfig {
   promptMode: "mention" | "none";
-  skillLayout: "single" | "skills-dir";
+  skillLayout: "single" | "skills-dir" | "none";
   placebo: boolean;
   runs: number;
   seed: number;
@@ -53,8 +53,8 @@ export function normalizeRunConfig(input: RunConfigInput, warn: Warn = (m) => co
     else bad("promptMode", input.promptMode, RUN_DEFAULTS.promptMode, '"mention" or "none"', warn);
   }
   if (input.skillLayout !== undefined) {
-    if (input.skillLayout === "single" || input.skillLayout === "skills-dir") out.skillLayout = input.skillLayout;
-    else bad("skillLayout", input.skillLayout, RUN_DEFAULTS.skillLayout, '"single" or "skills-dir"', warn);
+    if (input.skillLayout === "single" || input.skillLayout === "skills-dir" || input.skillLayout === "none") out.skillLayout = input.skillLayout;
+    else bad("skillLayout", input.skillLayout, RUN_DEFAULTS.skillLayout, '"single", "skills-dir" or "none"', warn);
   }
   if (input.placebo !== undefined) {
     if (typeof input.placebo === "boolean") out.placebo = input.placebo;
