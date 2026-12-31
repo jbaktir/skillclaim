@@ -5,6 +5,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { commandAdapter } from "./agents/command.js";
 import { claudeAdapter } from "./agents/claude.js";
+import { opencodeAdapter } from "./agents/opencode.js";
 import { openaiAdapter } from "./agents/openai.js";
 import { runSuite } from "./runner.js";
 import type { AgentAdapter, ClaimDef, Results } from "./types.js";
@@ -39,11 +40,18 @@ export interface BenchmarkManifest {
   reproduce: string;
   /** Null when no claim can be run here (for example superpowers). */
   run: {
-    agent: "command" | "openai" | "claude";
+    agent: "command" | "openai" | "claude" | "opencode";
     agentCmd?: string;
     model?: string;
     baseUrl?: string;
     apiKeyEnv?: string;
+    /** Context and output limits declared to opencode for a local provider model. */
+    contextLimit?: number;
+    outputLimit?: number;
+    /** Default true. Set false to skip the placebo arm. */
+    placebo?: boolean;
+    promptMode?: "mention" | "none";
+    skillLayout?: "single" | "skills-dir";
     tasks: string;
     repo: string;
     runs: number;
@@ -144,6 +152,15 @@ export async function runBenchmark(opts: BenchmarkOptions): Promise<{ results: R
       model: run.model ?? "local",
       apiKeyEnv: run.apiKeyEnv,
     });
+  } else if (run.agent === "opencode") {
+    if (!run.model) throw new Error("Manifest run.agent is opencode but run.model is missing");
+    agent = opencodeAdapter({
+      model: run.model,
+      baseUrl: run.baseUrl,
+      apiKeyEnv: run.apiKeyEnv,
+      contextLimit: run.contextLimit,
+      outputLimit: run.outputLimit,
+    });
   } else {
     agent = claudeAdapter();
   }
@@ -159,6 +176,9 @@ export async function runBenchmark(opts: BenchmarkOptions): Promise<{ results: R
     checkTimeoutMs: run.checkTimeoutMs ?? 60000,
     outDir: path.join(opts.outDir, `${opts.name}-${run.agent}`),
     quiet: opts.quiet,
+    placebo: run.placebo !== false,
+    promptMode: run.promptMode,
+    skillLayout: run.skillLayout,
     skillSource: { repo: entry.url, commit: entry.commit, license: entry.license },
     claim: { skill: opts.name, sourceCommit: entry.commit, claims: manifest.claims },
   });
@@ -189,18 +209,24 @@ export function renderSummaryMarkdown(results: Results, manifest?: BenchmarkMani
   lines.push(`- Skill: ${e.skill.name}, SKILL.md sha256 \`${e.skill.sha256}\`${e.skill.sourceCommit ? `, commit \`${e.skill.sourceCommit}\`` : ""}`);
   lines.push(`- Agent: ${e.agent.name} (${e.agent.version}), model: ${e.model ?? "n/a"}, temperature: ${e.temperature ?? "n/a"}`);
   lines.push(`- Node: ${e.node}, machine: ${e.machine}, ${e.platform} ${e.release} ${e.arch}, CPU: ${e.cpuModel}`);
-  lines.push(`- Design: ${e.runs} run(s) per arm per task, seed ${e.seed}, ${results.tasks.length} task(s), ${s.pairs} pairs`);
+  lines.push(`- Design: ${e.runs} run(s) per arm per task, arms: ${(e.arms ?? ["skill", "none"]).join(", ")}, seed ${e.seed}, ${results.tasks.length} task(s), ${s.pairs} pairs`);
   if (manifest) lines.push(`- Reproduce: \`${manifest.reproduce}\``);
   lines.push("");
   lines.push("## Pass rate");
   lines.push("");
-  lines.push("| Task | Pairs | Pass without | Pass with | Diff | 95% CI |");
-  lines.push("| --- | ---: | ---: | ---: | ---: | --- |");
+  const hasPlacebo = !!s.placebo;
+  lines.push(`| Task | Pairs | Pass none |${hasPlacebo ? " Pass placebo |" : ""} Pass skill | Skill vs none |${hasPlacebo ? " Skill vs placebo |" : ""} 95% CI |`);
+  lines.push(`| --- | ---: | ---: |${hasPlacebo ? " ---: |" : ""} ---: | ---: |${hasPlacebo ? " --- |" : ""} --- |`);
+  const ci = (v: [number, number] | null) => (v ? `[${pct(v[0])}, ${pct(v[1])}]` : "n/a");
   for (const t of s.perTask) {
-    lines.push(`| ${t.taskId} | ${t.pairs} | ${t.withoutPass}/${t.pairs} | ${t.withPass}/${t.pairs} | ${signed(t.diff * 100)} | ${t.ci95 ? `[${pct(t.ci95[0])}, ${pct(t.ci95[1])}]` : "n/a"} |`);
+    lines.push(`| ${t.taskId} | ${t.pairs} | ${t.withoutPass}/${t.pairs} |${hasPlacebo ? ` ${t.placeboPass}/${t.placeboPairs} |` : ""} ${t.withPass}/${t.pairs} | ${signed(t.diff * 100)} |${hasPlacebo ? ` ${t.skillVsPlacebo ? `${signed(t.skillVsPlacebo.diff * 100)} ${ci(t.skillVsPlacebo.ci95)}` : "n/a"} |` : ""} ${ci(t.ci95)} |`);
   }
-  lines.push(`| ALL | ${s.pairs} | ${s.passes.withoutSkill}/${s.pairs} | ${s.passes.withSkill}/${s.pairs} | ${signed(s.passRate.diff * 100)} | ${s.passRate.ci95 ? `[${pct(s.passRate.ci95[0])}, ${pct(s.passRate.ci95[1])}]` : "n/a"} |`);
+  lines.push(`| ALL | ${s.pairs} | ${s.passes.withoutSkill}/${s.pairs} |${hasPlacebo ? ` ${s.placebo!.passes}/${s.placebo!.pairs} |` : ""} ${s.passes.withSkill}/${s.pairs} | ${signed(s.passRate.diff * 100)} |${hasPlacebo ? ` ${signed(s.placebo!.skillVsPlacebo.diff * 100)} ${ci(s.placebo!.skillVsPlacebo.ci95)} |` : ""} ${ci(s.passRate.ci95)} |`);
   lines.push("");
+  if (hasPlacebo) {
+    lines.push(`Placebo control: an empty skill folder (no SKILL.md, no scripts) ran with the same prompt and tasks. Placebo pass rate ${pct(s.placebo!.passRate)} (${s.placebo!.passes}/${s.placebo!.pairs}); skill vs placebo diff ${signed(s.placebo!.skillVsPlacebo.diff * 100)} ${ci(s.placebo!.skillVsPlacebo.ci95)}, interval ${s.placebo!.skillVsPlacebo.ci95 && s.placebo!.skillVsPlacebo.ci95[0] > 0 ? "above" : s.placebo!.skillVsPlacebo.ci95 && s.placebo!.skillVsPlacebo.ci95[1] < 0 ? "below" : "including"} zero.`);
+    lines.push("");
+  }
   const completedRuns = results.runsData.filter((r) => r.agentExitCode === 0);
   if (results.runsData.length > 0 && completedRuns.length === 0) {
     const firstError = results.runsData.find((r) => r.error)?.error ?? "unknown error";
@@ -233,7 +259,7 @@ export function renderSummaryMarkdown(results: Results, manifest?: BenchmarkMani
   lines.push("| Task | Run | Arm | Pass | Wall ms | Tokens in | Tokens out | Cost USD |");
   lines.push("| --- | ---: | --- | --- | ---: | ---: | ---: | ---: |");
   for (const r of results.runsData) {
-    lines.push(`| ${r.taskId} | ${r.run} | ${r.withSkill ? "with" : "without"} | ${r.passed ? "pass" : "fail"} | ${r.durationMs} | ${r.tokensIn ?? "-"} | ${r.tokensOut ?? "-"} | ${r.costUsd === null ? "-" : r.costUsd.toFixed(4)} |`);
+    lines.push(`| ${r.taskId} | ${r.run} | ${r.arm === "skill" ? "skill" : r.arm === "placebo" ? "placebo" : "none"} | ${r.passed ? "pass" : "fail"} | ${r.durationMs} | ${r.tokensIn ?? "-"} | ${r.tokensOut ?? "-"} | ${r.costUsd === null ? "-" : r.costUsd.toFixed(4)} |`);
   }
   lines.push("");
 

@@ -1,6 +1,6 @@
 import { evaluateClaims } from "./claims.js";
-import { summarize } from "./runner.js";
-import type { ClaimBlock, Environment, Results, RunResult, Task } from "./types.js";
+import { armOf, summarize } from "./runner.js";
+import type { Arm, ClaimBlock, Environment, Results, RunResult, Task } from "./types.js";
 
 const EPS = 1e-9;
 
@@ -14,12 +14,18 @@ function ciEq(a: [number, number] | null | undefined, b: [number, number] | null
   return numEq(a[0], b[0]) && numEq(a[1], b[1]);
 }
 
-function metricEq(
-  a: { pairs: number; withMean: number; withoutMean: number; diff: number; ci95: [number, number] | null } | null,
-  b: { pairs: number; withMean: number; withoutMean: number; diff: number; ci95: [number, number] | null } | null,
-): boolean {
+type Metric = { pairs: number; withMean: number; withoutMean: number; diff: number; ci95: [number, number] | null } | null;
+
+function metricEq(a: Metric, b: Metric): boolean {
   if (!a || !b) return !a && !b;
   return a.pairs === b.pairs && numEq(a.withMean, b.withMean) && numEq(a.withoutMean, b.withoutMean) && numEq(a.diff, b.diff) && ciEq(a.ci95, b.ci95);
+}
+
+type Diff = { pairs: number; aPass: number; bPass: number; passRateA: number; passRateB: number; diff: number; ci95: [number, number] | null } | null;
+
+function diffEq(a: Diff, b: Diff): boolean {
+  if (!a || !b) return !a && !b;
+  return a.pairs === b.pairs && a.aPass === b.aPass && a.bPass === b.bPass && numEq(a.passRateA, b.passRateA) && numEq(a.passRateB, b.passRateB) && numEq(a.diff, b.diff) && ciEq(a.ci95, b.ci95);
 }
 
 /** Re-check stored numbers against the raw runs. Returns a list of problems (empty = ok). */
@@ -29,7 +35,7 @@ export function verifyResults(input: unknown): string[] {
   const r = input as Partial<Results>;
 
   if (r.tool !== "skillclaim") problems.push(`tool is ${JSON.stringify(r.tool)}, expected "skillclaim"`);
-  if (r.schema !== 1) problems.push(`schema is ${JSON.stringify(r.schema)}, expected 1`);
+  if (r.schema !== 2) problems.push(`schema is ${JSON.stringify(r.schema)}, expected 2`);
   if (!Array.isArray(r.runsData)) {
     problems.push("runsData is missing or not an array");
     return problems;
@@ -55,6 +61,7 @@ export function verifyResults(input: unknown): string[] {
     if (typeof env.seed !== "number" || typeof env.runs !== "number") {
       problems.push("environment.seed or environment.runs is missing");
     }
+    if (!Array.isArray(env.arms) || env.arms.length < 2) problems.push("environment.arms is missing");
     if (!env.skill || typeof env.skill.sha256 !== "string" || env.skill.sha256 === "") {
       problems.push("environment.skill.sha256 is missing");
     }
@@ -64,17 +71,23 @@ export function verifyResults(input: unknown): string[] {
   }
 
   const runs = r.runsData as RunResult[];
-  if (typeof r.runs === "number" && runs.length !== r.tasks.length * r.runs * 2) {
-    problems.push(`runsData has ${runs.length} runs, expected ${r.tasks.length * r.runs * 2} (tasks x runs x 2 arms)`);
+  const arms: Arm[] = Array.isArray(env?.arms) ? env!.arms! : ["skill", "none"];
+  if (typeof r.runs === "number" && runs.length !== r.tasks.length * r.runs * arms.length) {
+    problems.push(`runsData has ${runs.length} runs, expected ${r.tasks.length * r.runs * arms.length} (tasks x runs x arms)`);
   }
   for (const run of runs) {
-    if (run.withSkill !== true && run.withSkill !== false) problems.push(`run ${run.taskId}#${run.run} has no arm`);
+    if (run.arm !== "skill" && run.arm !== "placebo" && run.arm !== "none") {
+      problems.push(`run ${run.taskId}#${run.run} has no arm`);
+    } else if ((run.arm === "skill") !== run.withSkill) {
+      problems.push(`run ${run.taskId}#${run.run} arm and withSkill disagree`);
+    }
   }
   for (const task of r.tasks) {
     for (let run = 1; run <= (r.runs ?? 0); run++) {
-      const pair = runs.filter((x) => x.taskId === task.id && x.run === run);
-      if (pair.length !== 2 || pair.filter((x) => x.withSkill).length !== 1) {
-        problems.push(`task ${task.id} run ${run} is not a complete pair`);
+      const group = runs.filter((x) => x.taskId === task.id && x.run === run);
+      const got = new Set(group.map((x) => armOf(x)));
+      if (group.length !== arms.length || arms.some((a) => !got.has(a))) {
+        problems.push(`task ${task.id} run ${run} does not have one run per arm (${arms.join(", ")})`);
       }
     }
   }
@@ -106,18 +119,38 @@ export function verifyResults(input: unknown): string[] {
   for (const key of ["durationMs", "tokensIn", "tokensOut", "costUsd"] as const) {
     check(`metrics.${key}`, metricEq(s.metrics?.[key] ?? null, recomputed.metrics[key]));
   }
-  check("perTask", Array.isArray(s.perTask) && s.perTask.length === recomputed.perTask.length && recomputed.perTask.every((t, i) => {
-    const a = s.perTask[i];
-    return (
-      a.taskId === t.taskId &&
-      a.pairs === t.pairs &&
-      a.withPass === t.withPass &&
-      a.withoutPass === t.withoutPass &&
-      numEq(a.diff, t.diff) &&
-      ciEq(a.ci95, t.ci95) &&
-      metricEq(a.durationMs ?? null, t.durationMs ?? null)
-    );
-  }));
+  if (!recomputed.placebo) {
+    check("placebo", (s.placebo ?? null) === null);
+  } else if (!s.placebo) {
+    problems.push("summary.placebo is missing (the raw runs have a placebo arm)");
+  } else {
+    check("placebo.passes", s.placebo.passes === recomputed.placebo.passes && s.placebo.pairs === recomputed.placebo.pairs && numEq(s.placebo.passRate, recomputed.placebo.passRate));
+    check("placebo.skillVsPlacebo", diffEq(s.placebo.skillVsPlacebo ?? null, recomputed.placebo.skillVsPlacebo));
+    for (const key of ["durationMs", "tokensIn", "tokensOut", "costUsd"] as const) {
+      check(`placebo.metrics.${key}`, metricEq(s.placebo.metrics?.[key] ?? null, recomputed.placebo.metrics[key]));
+    }
+  }
+  check(
+    "perTask",
+    Array.isArray(s.perTask) &&
+      s.perTask.length === recomputed.perTask.length &&
+      recomputed.perTask.every((t, i) => {
+        const a = s.perTask[i];
+        return (
+          a.taskId === t.taskId &&
+          a.pairs === t.pairs &&
+          a.withPass === t.withPass &&
+          a.withoutPass === t.withoutPass &&
+          numEq(a.diff, t.diff) &&
+          ciEq(a.ci95, t.ci95) &&
+          metricEq(a.durationMs ?? null, t.durationMs ?? null) &&
+          a.placeboPass === t.placeboPass &&
+          a.placeboPairs === t.placeboPairs &&
+          numEq(a.passRatePlacebo, t.passRatePlacebo) &&
+          diffEq(a.skillVsPlacebo ?? null, t.skillVsPlacebo ?? null)
+        );
+      }),
+  );
   check("verdict", s.verdict === recomputed.verdict && s.verdictNote === recomputed.verdictNote);
 
   // Recompute claim verdicts, when the results file has a claim block.
@@ -150,9 +183,12 @@ export function verifyResultFile(input: unknown): { ok: boolean; message: string
     const claimNote = r.claim
       ? `, claims: ${r.claim.verdicts.map((v) => `${v.id}=${v.verdict}`).join(", ")}`
       : "";
+    const placeboNote = r.summary?.placebo
+      ? `, placebo pass ${r.summary.placebo.passes}/${r.summary.placebo.pairs}, skill vs placebo ${(r.summary.placebo.skillVsPlacebo.diff * 100).toFixed(1)}%`
+      : "";
     return {
       ok: true,
-      message: `OK: ${r.runsData!.length} raw runs, ${r.summary!.pairs} pairs, verdict "${r.summary!.verdict}"${claimNote}`,
+      message: `OK: ${r.runsData!.length} raw runs, ${r.summary!.pairs} pairs, verdict "${r.summary!.verdict}"${placeboNote}${claimNote}`,
       problems,
     };
   }

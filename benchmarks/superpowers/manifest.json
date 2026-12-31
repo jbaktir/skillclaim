@@ -1,6 +1,6 @@
 {
   "skill": "superpowers",
-  "description": "obra/superpowers: a software development methodology plugin made of 15 composable skills plus session hooks. This manifest pins the whole plugin and names the bootstrap skill (skills/using-superpowers) as the skill directory.",
+  "description": "obra/superpowers: a software development methodology plugin made of 15 composable skills plus session hooks. This manifest pins the whole plugin and installs every folder under skills/ into .claude/skills/ (opencode discovers skills from there).",
   "source": {
     "url": "https://github.com/obra/superpowers",
     "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
@@ -9,12 +9,28 @@
     "readAt": "2026-12-31",
     "skillPath": "skills/using-superpowers"
   },
-  "reproduce": "Not run: every claim below is untestable with free local resources right now. See results/summary.md.",
-  "run": null,
+  "reproduce": "VLLM_API_KEY=<local endpoint key> node dist/cli.js benchmark superpowers --out results --cache .skillclaim-cache",
+  "run": {
+    "agent": "opencode",
+    "model": "qwen4",
+    "baseUrl": "http://127.0.0.1:18020/v1",
+    "apiKeyEnv": "VLLM_API_KEY",
+    "contextLimit": 16384,
+    "outputLimit": 4096,
+    "promptMode": "none",
+    "skillLayout": "skills-dir",
+    "tasks": "{benchmarks}/superpowers/tasks",
+    "repo": "{benchmarks}/superpowers/repo",
+    "runs": 1,
+    "seed": 42,
+    "timeoutMs": 600000,
+    "checkTimeoutMs": 60000
+  },
   "notes": [
-    "Superpowers claims are about plugin behavior: automatic skill triggering through session hooks, multi-step workflows, subagents, git worktrees, and long autonomous sessions.",
-    "Testing them needs a real coding agent with plugin/hook support and a multi-turn session. No such agent is logged in on this box, the local model endpoint is down, and the openai adapter is single-turn with no tool use.",
-    "No task was run, so there is no results JSON for superpowers yet. The claims and test designs are ready for when an agent is available."
+    "OpenCode (opencode 2.6.4) is the tool-using agent. The adapter runs `opencode run --standalone --format json --auto --model local/qwen4 <prompt>` with a generated config (OpenAI-compatible provider local, base URL http://127.0.0.1:18020/v1). Each arm works in a copy of benchmarks/superpowers/repo with .claude/skills/ populated: skill = all 15 skills from the pinned repo, placebo = 15 empty skill folders, none = empty.",
+    "The prompt never names a skill (promptMode: none). The prompt is the same for skill, placebo and none arms.",
+    "The local qwen4 endpoint is text-only with a 16k context on this box because the vision tower and 32k KV cache do not fit next to other GPU users. Every step's tokens and cost come from the opencode event stream (part.tokens, part.cost); the local endpoint has no price, so cost is 0.",
+    "The opencode adapter is single-session, one task per run. Claims that need plugin hooks, multi-hour sessions, subagents or a paid API stay untestable."
   ],
   "claims": [
     {
@@ -22,27 +38,54 @@
       "quote": "The skills trigger automatically, you don't need to do anything special.",
       "source": "https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/README.md (How it works)",
       "dateRead": "2026-12-31",
-      "testable": false,
-      "reason": "Untestable here: needs a coding agent that runs the plugin's SessionStart hook and supports the Skill tool (Claude Code, Codex, Gemini CLI and others). No agent CLI on this box is logged in, and the local model endpoint is down.",
-      "proposedTest": "For N fresh sessions, send a build request without naming any skill; pass when the session transcript shows the using-superpowers skill loaded before the first code edit. Compare against the same agent without the plugin."
+      "testable": true,
+      "proposedTest": "Task 01: fix a bug without any skill named in the prompt; pass when opencode loads a superpowers skill (a skill tool call or a .claude/skills/ read) and the bug is fixed and node --test passes. Compared with the placebo arm (empty skill folders).",
+      "test": {
+        "metric": "passRateDiff",
+        "op": ">=",
+        "expected": 1,
+        "tolerance": 0,
+        "tasks": [
+          "01-auto-trigger"
+        ],
+        "minPassRateWith": 1
+      }
     },
     {
       "id": "superpowers-checks-skills-first",
       "quote": "The agent checks for relevant skills before any task. Mandatory workflows, not suggestions.",
       "source": "https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/README.md (The Basic Workflow)",
       "dateRead": "2026-12-31",
-      "testable": false,
-      "reason": "Untestable here: needs a multi-turn, tool-using coding agent with the plugin installed. The local openai adapter is single-turn with no tool use, and no agent CLI is logged in.",
-      "proposedTest": "Run the same task set with and without the plugin; the check reads the session transcript and passes when a relevant skill is read before the first file edit."
+      "testable": true,
+      "proposedTest": "Task 01: pass when the first superpowers skill load happens before the first file edit and the bug is fixed.",
+      "test": {
+        "metric": "passRateDiff",
+        "op": ">=",
+        "expected": 1,
+        "tolerance": 0,
+        "tasks": [
+          "01-auto-trigger"
+        ],
+        "minPassRateWith": 1
+      }
     },
     {
       "id": "superpowers-tdd-enforced",
       "quote": "Enforces RED-GREEN-REFACTOR: write failing test, watch it fail, write minimal code, watch it pass, commit. Deletes code written before tests.",
       "source": "https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/README.md (The Basic Workflow, test-driven-development)",
       "dateRead": "2026-12-31",
-      "testable": false,
-      "reason": "Untestable here: needs a coding agent that can edit files, run tests and commit, plus the skill loaded. Free local resources on this box cannot run that agent now (no login, local model endpoint down).",
-      "proposedTest": "Small bug-fix tasks with a git repo and tests; check the transcript and git log for: test file changed before src file, at least one failing test run before the fix, a commit."
+      "testable": true,
+      "proposedTest": "Task 02: the prompt only reports the bug; pass when node --test passes, a test for average([]) exists, and the transcript shows the first edit to tests/ before the first edit to src/.",
+      "test": {
+        "metric": "passRateDiff",
+        "op": ">=",
+        "expected": 1,
+        "tolerance": 0,
+        "tasks": [
+          "02-tdd"
+        ],
+        "minPassRateWith": 1
+      }
     },
     {
       "id": "superpowers-autonomous-hours",
@@ -50,7 +93,7 @@
       "source": "https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/README.md (How it works)",
       "dateRead": "2026-12-31",
       "testable": false,
-      "reason": "Untestable here: needs long multi-hour sessions on a tool-using coding agent with subagents, which means a logged-in agent or a paid API. Neither is available for free locally, and the local model endpoint is down.",
+      "reason": "Untestable here: needs a long multi-hour or multi-turn session, subagents, or a live network capture of the visual companion behind a logged-in coding agent. The opencode adapter runs one short single-session task on a local model with no network telemetry and no subagents.",
       "proposedTest": "Run a multi-task plan with the plugin on a real coding agent; measure plan-task completion rate and time without human input."
     },
     {
@@ -59,7 +102,7 @@
       "source": "https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/README.md (Visual companion telemetry)",
       "dateRead": "2026-12-31",
       "testable": false,
-      "reason": "Untestable here: needs a real brainstorming session with the visual companion running behind a network capture, which needs a logged-in coding agent. The local model endpoint is down.",
+      "reason": "Untestable here: needs a long multi-hour or multi-turn session, subagents, or a live network capture of the visual companion behind a logged-in coding agent. The opencode adapter runs one short single-session task on a local model with no network telemetry and no subagents.",
       "proposedTest": "Run brainstorming with the visual companion in a fresh session behind a local proxy; pass when requests to the Prime Radiant host carry only a version string."
     }
   ]

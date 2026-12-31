@@ -27,6 +27,7 @@ const tasks = [
   { id: "search", match: /grep\.out/, fixture: "grep.out", script: ["scripts/search_compressor.py", "grep.out", "--query", "auth token refresh"] },
   { id: "json", match: /results\.json/, fixture: "results.json", script: ["scripts/smart_crusher.py", "results.json", "--query", "user signup error"] },
   { id: "code", match: /module\.py/, fixture: "module.py", script: ["scripts/code_compressor.py", "module.py", "--max-body-lines", "3"] },
+  { id: "context", match: /transcript\.jsonl/, fixture: "transcript.jsonl", script: ["scripts/context_manager.py", "transcript.jsonl", "--max-tokens", "1200", "--keep-last-turns", "5"] },
 ];
 
 const task = tasks.find((t) => t.match.test(prompt));

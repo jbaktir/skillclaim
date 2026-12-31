@@ -51,14 +51,18 @@ function table(rows: string[][]): string {
 
 export function renderTerminal(results: Results): string {
   const s = results.summary;
-  const rows: string[][] = [["Task", "Pairs", "Pass without", "Pass with", "Diff", "95% CI"]];
+  const hasPlacebo = s.placebo !== null && s.placebo !== undefined;
+  const header = ["Task", "Pairs", "Pass none", ...(hasPlacebo ? ["Pass placebo"] : []), "Pass skill", "Skill vs none", ...(hasPlacebo ? ["Skill vs placebo"] : []), "95% CI"];
+  const rows: string[][] = [header];
   for (const t of s.perTask) {
     rows.push([
       t.taskId,
       String(t.pairs),
       `${t.withoutPass}/${t.pairs}`,
+      ...(hasPlacebo ? [`${t.placeboPass}/${t.placeboPairs}`] : []),
       `${t.withPass}/${t.pairs}`,
       signedPct(t.diff),
+      ...(hasPlacebo ? [t.skillVsPlacebo ? signedPct(t.skillVsPlacebo.diff) : "n/a"] : []),
       ciPct(t.ci95),
     ]);
   }
@@ -66,13 +70,15 @@ export function renderTerminal(results: Results): string {
     "ALL",
     String(s.pairs),
     `${s.passes.withoutSkill}/${s.pairs}`,
+    ...(hasPlacebo ? [`${s.placebo!.passes}/${s.placebo!.pairs}`] : []),
     `${s.passes.withSkill}/${s.pairs}`,
     signedPct(s.passRate.diff),
+    ...(hasPlacebo ? [signedPct(s.placebo!.skillVsPlacebo.diff)] : []),
     ciPct(s.passRate.ci95),
   ]);
 
   const lines: string[] = [];
-  lines.push(`skillclaim ${results.version} - skill: ${results.skill.name} - agent: ${results.agent} - ${results.runs} run(s)/arm - seed ${results.seed}`);
+  lines.push(`skillclaim ${results.version} - skill: ${results.skill.name} - agent: ${results.agent} - ${results.runs} run(s)/arm - arms: ${results.environment?.arms?.join(", ") ?? "skill, none"} - seed ${results.seed}`);
   lines.push(`repo: ${results.repo}`);
   if (results.environment) {
     const e = results.environment;
@@ -82,6 +88,10 @@ export function renderTerminal(results: Results): string {
   lines.push(table(rows));
   lines.push("");
   lines.push(`Pass rate: ${pct(s.passRate.withSkill)} with skill vs ${pct(s.passRate.withoutSkill)} without, diff ${signedPct(s.passRate.diff)} ${ciPct(s.passRate.ci95)}`);
+  if (hasPlacebo) {
+    const p = s.placebo!;
+    lines.push(`Placebo: ${pct(p.passRate)} pass (${p.passes}/${p.pairs}) with an empty skill folder; skill vs placebo diff ${signedPct(p.skillVsPlacebo.diff)} ${ciPct(p.skillVsPlacebo.ci95)}`);
+  }
   lines.push(`Verdict: ${s.verdict} (${s.verdictNote})`);
   lines.push("");
 
@@ -120,20 +130,22 @@ function metricRow(label: string, stat: MetricStats | null, fmt: (v: number) => 
 
 function runRow(r: RunResult): string {
   const status = r.passed ? `<span class="pill pass">PASS</span>` : `<span class="pill fail">FAIL</span>`;
-  return `<tr><td>${escapeHtml(r.taskId)}</td><td>${r.run}</td><td>${r.withSkill ? "with" : "without"}</td><td>${status}</td><td>${escapeHtml(ms(r.durationMs))}</td><td>${r.tokensIn === null ? "-" : r.tokensIn}</td><td>${r.tokensOut === null ? "-" : r.tokensOut}</td><td>${r.costUsd === null ? "-" : "$" + r.costUsd.toFixed(4)}</td><td class="err">${r.error ? escapeHtml(r.error) : ""}</td></tr>`;
+  const arm = r.arm === "skill" ? "skill" : r.arm === "placebo" ? "placebo" : "none";
+  return `<tr><td>${escapeHtml(r.taskId)}</td><td>${r.run}</td><td>${arm}</td><td>${status}</td><td>${escapeHtml(ms(r.durationMs))}</td><td>${r.tokensIn === null ? "-" : r.tokensIn}</td><td>${r.tokensOut === null ? "-" : r.tokensOut}</td><td>${r.costUsd === null ? "-" : "$" + r.costUsd.toFixed(4)}</td><td class="err">${r.error ? escapeHtml(r.error) : ""}</td></tr>`;
 }
 
 export function renderHtml(results: Results): string {
   const s: Summary = results.summary;
   const diff = s.passRate.diff;
-  const maxRate = Math.max(s.passRate.withSkill, s.passRate.withoutSkill, 0.0001);
+  const hasPlacebo = !!s.placebo;
+  const maxRate = Math.max(s.passRate.withSkill, s.passRate.withoutSkill, s.placebo?.passRate ?? 0, 0.0001);
   const bar = (label: string, value: number) =>
     `<div class="bar-row"><span class="bar-label">${escapeHtml(label)}</span><div class="bar-track"><div class="bar-fill" style="width:${((value / maxRate) * 100).toFixed(1)}%"></div></div><span class="bar-value">${pct(value)}</span></div>`;
 
   const taskRows = s.perTask
     .map(
       (t) =>
-        `<tr><td>${escapeHtml(t.taskId)}</td><td>${t.pairs}</td><td>${t.withoutPass}/${t.pairs}</td><td>${t.withPass}/${t.pairs}</td><td class="${t.diff > 0 ? "good" : t.diff < 0 ? "bad" : ""}">${escapeHtml(signedPct(t.diff))}</td><td>${escapeHtml(ciPct(t.ci95))}</td></tr>`,
+        `<tr><td>${escapeHtml(t.taskId)}</td><td>${t.pairs}</td><td>${t.withoutPass}/${t.pairs}</td>${hasPlacebo ? `<td>${t.placeboPass}/${t.placeboPairs}</td>` : ""}<td>${t.withPass}/${t.pairs}</td><td class="${t.diff > 0 ? "good" : t.diff < 0 ? "bad" : ""}">${escapeHtml(signedPct(t.diff))}</td>${hasPlacebo ? `<td>${t.skillVsPlacebo ? escapeHtml(signedPct(t.skillVsPlacebo.diff) + " " + ciPct(t.skillVsPlacebo.ci95)) : "n/a"}</td>` : ""}<td>${escapeHtml(ciPct(t.ci95))}</td></tr>`,
     )
     .join("\n");
 
@@ -191,17 +203,20 @@ export function renderHtml(results: Results): string {
     <div class="card"><div class="k">Pass rate with skill</div><div class="v">${pct(s.passRate.withSkill)}</div><div class="s">${s.passes.withSkill} of ${s.pairs} paired runs</div></div>
     <div class="card"><div class="k">Pass rate without skill</div><div class="v">${pct(s.passRate.withoutSkill)}</div><div class="s">${s.passes.withoutSkill} of ${s.pairs} paired runs</div></div>
     <div class="card"><div class="k">Difference</div><div class="v ${diff > 0 ? "good" : diff < 0 ? "bad" : ""}">${escapeHtml(signedPct(diff))}</div><div class="s">95% CI ${escapeHtml(ciPct(s.passRate.ci95))}</div></div>
+    ${hasPlacebo ? `<div class="card"><div class="k">Placebo pass rate</div><div class="v">${pct(s.placebo!.passRate)}</div><div class="s">${s.placebo!.passes} of ${s.placebo!.pairs} pairs with an empty skill folder</div></div>
+    <div class="card"><div class="k">Skill vs placebo</div><div class="v ${s.placebo!.skillVsPlacebo.diff > 0 ? "good" : s.placebo!.skillVsPlacebo.diff < 0 ? "bad" : ""}">${escapeHtml(signedPct(s.placebo!.skillVsPlacebo.diff))}</div><div class="s">95% CI ${escapeHtml(ciPct(s.placebo!.skillVsPlacebo.ci95))}</div></div>` : ""}
   </div>
 
   <h2>Pass rate</h2>
   <div class="panel">
     ${bar("without", s.passRate.withoutSkill)}
+    ${hasPlacebo ? bar("placebo", s.placebo!.passRate) : ""}
     ${bar("with skill", s.passRate.withSkill)}
   </div>
 
   <h2>Per task</h2>
   <table>
-    <thead><tr><th>Task</th><th>Pairs</th><th>Pass without</th><th>Pass with</th><th>Diff</th><th>95% CI</th></tr></thead>
+    <thead><tr><th>Task</th><th>Pairs</th><th>Pass none</th>${hasPlacebo ? "<th>Pass placebo</th>" : ""}<th>Pass skill</th><th>Skill vs none</th>${hasPlacebo ? "<th>Skill vs placebo</th>" : ""}<th>95% CI</th></tr></thead>
     <tbody>
 ${taskRows}
     </tbody>
@@ -220,7 +235,7 @@ ${metricRow("Cost (USD)", s.metrics.costUsd, (v) => v.toFixed(4))}
 
   <h2>What was measured</h2>
   <div class="panel">
-    <p>Each task ran once with the skill installed at <code>.claude/skills/${escapeHtml(results.skill.name)}/</code> and once without it. The order of each pair was shuffled with seed ${results.seed}. Each run used a fresh copy of the repository and was scored by the task's own check command (exit code 0 = pass). No LLM judge was used.</p>
+    <p>Each task ran with the skill installed at <code>.claude/skills/${escapeHtml(results.skill.name)}/</code>, without a skill folder (none), ${hasPlacebo ? "and with an empty skill folder and the same prompt (placebo), " : ""}in an order shuffled with seed ${results.seed}. Each run used a fresh copy of the repository and was scored by the task's own check command (exit code 0 = pass). No LLM judge was used. The placebo arm shows how much lift comes from task noise, prompt framing and ordering alone.</p>
     <p class="muted">The 95% interval for the pass-rate difference uses Newcombe's paired hybrid score method. Intervals for time, tokens and cost use a paired bootstrap (2000 samples). Small sample sizes (few tasks or few runs) give wide intervals. Treat the result as a signal, not proof.</p>
   </div>
 

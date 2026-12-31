@@ -49,8 +49,8 @@ test("paired run: skill helps on the fixture repo, writes results.json and repor
       quiet: true,
     });
 
-    // 2 tasks x 4 runs x 2 arms = 16 runs, 8 pairs
-    assert.equal(results.runsData.length, 16);
+    // 2 tasks x 4 runs x 3 arms = 24 runs, 8 pairs (skill vs none)
+    assert.equal(results.runsData.length, 24);
     assert.equal(results.summary.pairs, 8);
     assert.equal(results.summary.passes.withSkill, 8);
     assert.equal(results.summary.passes.withoutSkill, 4);
@@ -58,6 +58,14 @@ test("paired run: skill helps on the fixture repo, writes results.json and repor
     assert.ok(results.summary.passRate.ci95);
     assert.ok(results.summary.passRate.ci95![0] > 0);
     assert.equal(results.summary.verdict, "helped");
+
+    // placebo arm: empty skill folder, same prompt and tasks
+    assert.ok(results.summary.placebo);
+    assert.equal(results.summary.placebo!.pairs, 8);
+    assert.equal(results.summary.placebo!.passes, 4);
+    assert.equal(results.summary.placebo!.skillVsPlacebo.diff, 0.5);
+    assert.ok(results.summary.placebo!.skillVsPlacebo.ci95![0] > 0);
+    assert.equal(results.summary.perTask[0].placeboPass, 4);
 
     const byTask = Object.fromEntries(results.summary.perTask.map((t) => [t.taskId, t]));
     assert.equal(byTask["task-01-csv-escape"].withPass, 4);
@@ -72,12 +80,13 @@ test("paired run: skill helps on the fixture repo, writes results.json and repor
     assert.equal(results.summary.metrics.tokensIn!.withoutMean, 130);
     assert.ok(results.summary.metrics.costUsd!.diff > 0);
 
-    // each task/run pair has exactly one run per arm
+    // each task/run group has exactly one run per arm
     for (const task of results.tasks) {
       for (let run = 1; run <= 4; run++) {
-        const pair = results.runsData.filter((r) => r.taskId === task.id && r.run === run);
-        assert.equal(pair.length, 2);
-        assert.deepEqual(pair.map((r) => r.withSkill).sort(), [false, true]);
+        const group = results.runsData.filter((r) => r.taskId === task.id && r.run === run);
+        assert.equal(group.length, 3);
+        assert.deepEqual(group.map((r) => r.arm).sort(), ["none", "placebo", "skill"]);
+        assert.deepEqual(group.filter((r) => r.withSkill).map((r) => r.arm), ["skill"]);
       }
     }
 
@@ -87,7 +96,7 @@ test("paired run: skill helps on the fixture repo, writes results.json and repor
     assert.ok(existsSync(reportPath));
     const saved = JSON.parse(await readFile(resultsPath, "utf8")) as Results;
     assert.equal(saved.tool, "skillclaim");
-    assert.equal(saved.schema, 1);
+    assert.equal(saved.schema, 2);
     assert.match(saved.environment.skill.sha256, /^[0-9a-f]{64}$/);
     assert.equal(saved.summary.verdict, "helped");
     const html = await readFile(reportPath, "utf8");
@@ -112,8 +121,8 @@ test("pair order is deterministic for a fixed seed", async () => {
     };
     const a = await runSuite(base);
     const b = await runSuite(base);
-    const orderA = a.runsData.map((r) => `${r.taskId}:${r.withSkill}`);
-    const orderB = b.runsData.map((r) => `${r.taskId}:${r.withSkill}`);
+    const orderA = a.runsData.map((r) => `${r.taskId}:${r.arm}`);
+    const orderB = b.runsData.map((r) => `${r.taskId}:${r.arm}`);
     assert.deepEqual(orderA, orderB);
     // order counter stays sequential
     assert.deepEqual(

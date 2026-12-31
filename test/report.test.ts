@@ -21,6 +21,9 @@ function sampleResults(): Results {
       temperature: null,
       seed: 42,
       runs: 3,
+      arms: ["skill", "placebo", "none"],
+      promptMode: "mention",
+      skillLayout: "single",
       skill: { name: "demo-skill", sha256: "b".repeat(64), sourceRepo: null, sourceCommit: null, license: null },
     },
     skill: { name: "demo-skill", dir: "/tmp/demo-skill" },
@@ -34,6 +37,7 @@ function sampleResults(): Results {
       {
         taskId: "task-a",
         run: 1,
+        arm: "skill",
         withSkill: true,
         order: 1,
         passed: true,
@@ -48,6 +52,7 @@ function sampleResults(): Results {
       {
         taskId: "task-a",
         run: 1,
+        arm: "none",
         withSkill: false,
         order: 2,
         passed: false,
@@ -82,8 +87,24 @@ function sampleResults(): Results {
           diff: 2 / 3,
           ci95: [0.1, 0.95],
           durationMs: { pairs: 3, withMean: 1200, withoutMean: 900, diff: 300, ci95: [10, 500] },
+          placeboPairs: 3,
+          placeboPass: 1,
+          passRatePlacebo: 1 / 3,
+          skillVsPlacebo: { pairs: 3, aPass: 3, bPass: 1, passRateA: 1, passRateB: 1 / 3, diff: 2 / 3, ci95: [0.1, 0.95] },
         },
       ],
+      placebo: {
+        pairs: 3,
+        passes: 1,
+        passRate: 1 / 3,
+        skillVsPlacebo: { pairs: 3, aPass: 3, bPass: 1, passRateA: 1, passRateB: 1 / 3, diff: 2 / 3, ci95: [0.1, 0.95] },
+        metrics: {
+          durationMs: { pairs: 3, withMean: 1200, withoutMean: 1100, diff: 100, ci95: [0, 200] },
+          tokensIn: null,
+          tokensOut: null,
+          costUsd: null,
+        },
+      },
       verdict: "helped",
       verdictNote: "The 95% interval for the pass-rate difference is above zero.",
     },
@@ -95,6 +116,8 @@ test("terminal report shows the table, metrics and verdict", () => {
   assert.match(out, /task-a/);
   assert.match(out, /Pass rate:/);
   assert.match(out, /Verdict: helped/);
+  assert.match(out, /Placebo: 33.3% pass/);
+  assert.match(out, /Skill vs placebo|skill vs placebo/i);
   assert.match(out, /tokens out\s+n\/a/);
   assert.match(out, /wall time/);
   assert.match(out, /cost USD/);
@@ -111,6 +134,7 @@ test("HTML report is self-contained and escapes content", () => {
   assert.doesNotMatch(html, /<link /);
   assert.match(html, /demo &lt;script&gt; &quot;skill&quot;/);
   assert.match(html, /helped/);
+  assert.match(html, /Placebo pass rate/);
   assert.match(html, /task-a/);
   assert.match(html, /No telemetry/);
 });

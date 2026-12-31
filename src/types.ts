@@ -35,9 +35,14 @@ export interface AgentAdapter {
   run(req: AgentRequest): Promise<AgentResponse>;
 }
 
+export type Arm = "skill" | "placebo" | "none";
+
 export interface RunResult {
   taskId: string;
   run: number;
+  /** Which arm this run belongs to. */
+  arm: Arm;
+  /** True only for the skill arm. */
   withSkill: boolean;
   order: number;
   passed: boolean;
@@ -69,9 +74,38 @@ export interface MetricStats {
   ci95: [number, number] | null;
 }
 
+export interface DiffStats {
+  pairs: number;
+  aPass: number;
+  bPass: number;
+  passRateA: number;
+  passRateB: number;
+  diff: number;
+  ci95: [number, number] | null;
+}
+
 export interface TaskSummary extends PairStats {
   taskId: string;
   durationMs: MetricStats | null;
+  /** Passes in the placebo arm (0 if the run had no placebo arm). */
+  placeboPairs: number;
+  placeboPass: number;
+  passRatePlacebo: number;
+  skillVsPlacebo: DiffStats | null;
+}
+
+export interface PlaceboSummary {
+  pairs: number;
+  passes: number;
+  passRate: number;
+  /** Skill arm compared with the placebo arm (empty skill folder, same prompt). */
+  skillVsPlacebo: DiffStats;
+  metrics: {
+    durationMs: MetricStats | null;
+    tokensIn: MetricStats | null;
+    tokensOut: MetricStats | null;
+    costUsd: MetricStats | null;
+  };
 }
 
 export interface Summary {
@@ -84,6 +118,8 @@ export interface Summary {
     tokensOut: MetricStats | null;
     costUsd: MetricStats | null;
   };
+  /** Placebo control: an empty skill folder run through the same harness and tasks. */
+  placebo: PlaceboSummary | null;
   perTask: TaskSummary[];
   verdict: "helped" | "hurt" | "no clear pass-rate difference";
   verdictNote: string;
@@ -103,6 +139,12 @@ export interface Environment {
   temperature: number | null;
   seed: number;
   runs: number;
+  /** Arms run for every task and run index. */
+  arms: Arm[];
+  /** "mention": the prompt names the skill. "none": the prompt never mentions a skill. */
+  promptMode?: "mention" | "none";
+  /** "single": one skill folder. "skills-dir": every folder under skills/ is installed. */
+  skillLayout?: "single" | "skills-dir";
   skill: {
     name: string;
     /** SHA-256 of the skill's SKILL.md. */
@@ -138,6 +180,8 @@ export interface ClaimTest {
   minPassRateWith?: number;
   /** One-line description of the test. */
   description: string;
+  /** Which arm the skill is compared with. Default: placebo when the run has one, else the no-skill baseline. */
+  baseline?: "placebo" | "none";
 }
 
 export interface ClaimDef {
@@ -184,7 +228,7 @@ export interface ClaimBlock {
 
 export interface Results {
   tool: "skillclaim";
-  schema: 1;
+  schema: 2;
   version: string;
   generatedAt: string;
   environment: Environment;

@@ -4,6 +4,8 @@ import type {
   ClaimResult,
   ClaimTest,
   ClaimVerdict,
+  DiffStats,
+  MetricStats,
   Results,
   Summary,
 } from "./types.js";
@@ -17,41 +19,64 @@ function roundOrNull(value: number | null | undefined): number | null {
   return typeof value === "number" && Number.isFinite(value) ? round(value) : null;
 }
 
-/** Measure one claim metric from a summary. Returns null if the data is missing. */
-export function measureClaim(metric: ClaimMetric, summary: Summary, tasks?: string[]): number | null {
-  if (metric === "passRateWith" || metric === "passRateWithout" || metric === "passRateDiff") {
-    let withPass: number;
-    let withoutPass: number;
-    let pairs: number;
-    if (tasks && tasks.length > 0) {
-      const rows = summary.perTask.filter((t) => tasks.includes(t.taskId));
-      if (rows.length === 0) return null;
-      withPass = rows.reduce((s, t) => s + t.withPass, 0);
-      withoutPass = rows.reduce((s, t) => s + t.withoutPass, 0);
-      pairs = rows.reduce((s, t) => s + t.pairs, 0);
+function filteredStats(summary: Summary, metric: "passRateWith" | "passRateWithout" | "passRateDiff", tasks: string[] | undefined, usePlacebo: boolean): number | null {
+  const restrict = tasks && tasks.length > 0;
+  let aPass: number;
+  let bPass: number;
+  let pairs: number;
+  if (restrict) {
+    const rows = summary.perTask.filter((t) => tasks.includes(t.taskId));
+    if (rows.length === 0) return null;
+    aPass = rows.reduce((s, t) => s + t.withPass, 0);
+    if (usePlacebo) {
+      if (rows.some((t) => !t.skillVsPlacebo)) return null;
+      bPass = rows.reduce((s, t) => s + (t.skillVsPlacebo?.bPass ?? 0), 0);
     } else {
-      withPass = summary.passes.withSkill;
-      withoutPass = summary.passes.withoutSkill;
-      pairs = summary.pairs;
+      bPass = rows.reduce((s, t) => s + t.withoutPass, 0);
     }
-    if (pairs === 0) return null;
-    if (metric === "passRateWith") return round(withPass / pairs);
-    if (metric === "passRateWithout") return round(withoutPass / pairs);
-    return round((withPass - withoutPass) / pairs);
+    pairs = rows.reduce((s, t) => s + t.pairs, 0);
+  } else if (usePlacebo) {
+    const vs = summary.placebo?.skillVsPlacebo;
+    if (!vs) return null;
+    aPass = vs.aPass;
+    bPass = vs.bPass;
+    pairs = vs.pairs;
+  } else {
+    aPass = summary.passes.withSkill;
+    bPass = summary.passes.withoutSkill;
+    pairs = summary.pairs;
   }
+  if (pairs === 0) return null;
+  if (metric === "passRateWith") return round(aPass / pairs);
+  if (metric === "passRateWithout") return round(bPass / pairs);
+  return round((aPass - bPass) / pairs);
+}
 
-  let stat: Summary["metrics"]["tokensOut"];
-  if (metric === "tokensOutReductionPct") stat = summary.metrics.tokensOut;
-  else if (metric === "tokensInReductionPct") stat = summary.metrics.tokensIn;
-  else if (metric === "wallTimeReductionPct") stat = summary.metrics.durationMs;
-  else stat = summary.metrics.costUsd;
+function metricStat(summary: Summary, metric: Exclude<ClaimMetric, "passRateWith" | "passRateWithout" | "passRateDiff">, usePlacebo: boolean): MetricStats | null {
+  const m = usePlacebo && summary.placebo ? summary.placebo.metrics : summary.metrics;
+  if (metric === "tokensOutReductionPct") return m.tokensOut;
+  if (metric === "tokensInReductionPct") return m.tokensIn;
+  if (metric === "wallTimeReductionPct") return m.durationMs;
+  return m.costUsd;
+}
+
+/**
+ * Measure one claim metric from a summary.
+ * Pass-rate metrics and reductions compare the skill arm with the placebo arm
+ * when the run has one (unless test.baseline is "none"), else with the no-skill baseline.
+ */
+export function measureClaim(metric: ClaimMetric, summary: Summary, tasks?: string[], baseline?: "placebo" | "none"): number | null {
+  const usePlacebo = baseline !== "none" && summary.placebo !== null;
+  if (metric === "passRateWith" || metric === "passRateWithout" || metric === "passRateDiff") {
+    return filteredStats(summary, metric, tasks, usePlacebo);
+  }
+  const stat = metricStat(summary, metric, usePlacebo);
   if (!stat || stat.withoutMean <= 0) return null;
-
   const reduction = ((stat.withoutMean - stat.withMean) / stat.withoutMean) * 100;
   return round(reduction, 2);
 }
 
-function meets(metric: MetricName, test: ClaimTest, observed: number | null): boolean {
+function meets(test: ClaimTest, observed: number | null): boolean {
   if (observed === null) return false;
   const target = test.expected;
   const tol = test.tolerance ?? 0;
@@ -60,8 +85,6 @@ function meets(metric: MetricName, test: ClaimTest, observed: number | null): bo
   if (test.op === ">") return observed > target - tol;
   return observed < target + tol;
 }
-
-type MetricName = string;
 
 export function evaluateClaim(claim: ClaimDef, results: Results): ClaimResult {
   const base = {
@@ -100,14 +123,14 @@ export function evaluateClaim(claim: ClaimDef, results: Results): ClaimResult {
   }
   let observed: number | null;
   try {
-    observed = measureClaim(test.metric, results.summary, test.tasks);
+    observed = measureClaim(test.metric, results.summary, test.tasks, test.baseline);
   } catch {
     observed = null;
   }
   const observedPassRateWith =
     test.metric === "passRateWith"
       ? observed
-      : measureClaim("passRateWith", results.summary, test.tasks);
+      : measureClaim("passRateWith", results.summary, test.tasks, test.baseline);
 
   if (observed === null) {
     return {
@@ -125,7 +148,7 @@ export function evaluateClaim(claim: ClaimDef, results: Results): ClaimResult {
     };
   }
 
-  let ok = meets(test.metric, test, observed);
+  let ok = meets(test, observed);
   let reason: string | undefined;
   if (!ok) {
     reason = `Measured ${observed} compared with expected ${test.op} ${test.expected} (tolerance ${test.tolerance}).`;
@@ -150,7 +173,7 @@ export function evaluateClaim(claim: ClaimDef, results: Results): ClaimResult {
     ...(test.minPassRateWith !== undefined
       ? { minPassRateWith: test.minPassRateWith, observedPassRateWith }
       : {}),
-    pairs: results.summary.pairs,
+    pairs: results.summary.placebo?.pairs ?? results.summary.pairs,
     ...(reason ? { reason } : {}),
   };
 }
@@ -165,4 +188,5 @@ export function summarizeVerdicts(verdicts: ClaimResult[]): Record<ClaimVerdict,
   return counts;
 }
 
+export type { DiffStats };
 export { roundOrNull };

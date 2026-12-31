@@ -15,7 +15,7 @@
     "agentCmd": "node {benchmarks}/headroom/agent.mjs",
     "tasks": "{benchmarks}/headroom/tasks",
     "repo": "{benchmarks}/headroom/repo",
-    "runs": 3,
+    "runs": 5,
     "seed": 42,
     "timeoutMs": 60000,
     "checkTimeoutMs": 30000
@@ -23,7 +23,8 @@
   "notes": [
     "The agent is a fixed local script, not a model. Without the skill it copies the tool output; with the skill it runs the skill's helper script for that content type. This tests the helper scripts, not whether a model chooses to use them.",
     "Tokens are whitespace-split words, a neutral proxy. The skill estimates tokens as chars/4; that estimator is not used here.",
-    "The fixtures are synthetic (120 grep lines, 200 JSON rows, an 80-test pytest log, a 9-function Python file). They are not the upstream Headroom benchmark datasets."
+    "The fixtures are synthetic (120 grep lines, 200 JSON rows, an 80-test pytest log, a 9-function Python file, a 61-message transcript). They are not the upstream Headroom benchmark datasets.",
+    "5 tasks x 5 runs per arm, plus a placebo arm (empty skill folder, same prompt and tasks)."
   ],
   "claims": [
     {
@@ -37,7 +38,7 @@
         "op": ">=",
         "expected": 60,
         "tolerance": 0,
-        "description": "Output words with the skill scripts must be at least 60% lower than the raw tool output across the 4 fixture tasks."
+        "description": "Output words with the skill scripts must be at least 60% lower than the raw tool output across the 5 fixture tasks."
       }
     },
     {
@@ -51,7 +52,9 @@
         "op": ">=",
         "expected": 1,
         "tolerance": 0,
-        "tasks": ["03-json-compress"],
+        "tasks": [
+          "03-json-compress"
+        ],
         "description": "Given 200 JSON rows, the check passes when out.txt is valid JSON with at most 60 rows, all 4 error rows kept, and at least 60% fewer words. The fixture is 200 rows, not 1000, so the row cap is the claim's ~50 plus slack."
       }
     },
@@ -66,7 +69,9 @@
         "op": ">=",
         "expected": 1,
         "tolerance": 0,
-        "tasks": ["01-log-compress"],
+        "tasks": [
+          "01-log-compress"
+        ],
         "description": "Check passes when out.txt keeps both failing test names, the AssertionError and ValueError traceback lines, the summary line, has no PASSED lines, and is at least 40% smaller in words."
       }
     },
@@ -81,7 +86,9 @@
         "op": ">=",
         "expected": 1,
         "tolerance": 0,
-        "tasks": ["02-search-compress"],
+        "tasks": [
+          "02-search-compress"
+        ],
         "description": "Check passes when out.txt keeps all 8 lines relevant to the query, has at most 60 lines, and is at least 50% smaller in words."
       }
     },
@@ -96,8 +103,27 @@
         "op": ">=",
         "expected": 1,
         "tolerance": 0,
-        "tasks": ["04-code-compress"],
+        "tasks": [
+          "04-code-compress"
+        ],
         "description": "Check passes when out.txt keeps the 4 imports and all 9 function signatures, drops function body statements, and is at least 40% smaller in words."
+      }
+    },
+    {
+      "id": "headroom-context-window",
+      "quote": "Drop oldest tool outputs first, keep system + recent turns",
+      "source": "https://github.com/roman-ryzenadvanced/headroom-skill/blob/118466d7737ebc42806c331e44bd251b5222d59b/README.md (six Headroom transforms table, RollingWindow / IntelligentContext)",
+      "dateRead": "2026-12-31",
+      "testable": true,
+      "test": {
+        "metric": "passRateWith",
+        "op": ">=",
+        "expected": 1,
+        "tolerance": 0,
+        "tasks": [
+          "05-context-window"
+        ],
+        "description": "Given a 61-message JSONL transcript (10 turns), the check passes when out.txt is valid JSONL that keeps the system message and the latest turn, drops the oldest tool output, and is at least 50% smaller in words."
       }
     },
     {
@@ -106,7 +132,7 @@
       "source": "https://github.com/roman-ryzenadvanced/headroom-skill/blob/118466d7737ebc42806c331e44bd251b5222d59b/README.md (What you get table)",
       "dateRead": "2026-12-31",
       "testable": false,
-      "reason": "Untestable here: needs a live LLM answering prompts with and without the verbosity prompt. The local model endpoint at 127.0.0.1:18020 is down (the qwen4 container exits with a CUDA out-of-memory error), and no paid API is used.",
+      "reason": "Untestable here in this benchmark: it needs a live LLM answering the same prompts with and without the verbosity prompt, and the headroom benchmark uses a deterministic command agent that does not call a model. No paid API is used.",
       "proposedTest": "Ask the same N prompts with and without prompts/verbosity_steering.md at level 2, compare output tokens."
     },
     {

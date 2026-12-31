@@ -25,3 +25,4 @@ jobs:
         run: |
           node dist/cli.js verify results/headroom-command.json
           node dist/cli.js verify results/caveman-openai.json
+          node dist/cli.js verify results/superpowers-opencode.json

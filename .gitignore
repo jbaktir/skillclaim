@@ -3,3 +3,4 @@ dist/
 skillclaim-results/
 .skillclaim-cache/
 *.log
+results/*/results.json

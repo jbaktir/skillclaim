@@ -4,6 +4,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { commandAdapter } from "./agents/command.js";
 import { claudeAdapter } from "./agents/claude.js";
+import { opencodeAdapter } from "./agents/opencode.js";
 import { openaiAdapter } from "./agents/openai.js";
 import { runBenchmark } from "./benchmark.js";
 import { runSuite } from "./runner.js";
@@ -62,14 +63,14 @@ function num(flags: Record<string, string | boolean>, key: string, fallback: num
 const USAGE = `skillclaim ${VERSION} - test the public claims of agent skills with repeatable runs
 
 Usage:
-  skillclaim run <skillDir> --tasks <tasksDir> --agent <command|claude|openai> [options]
+  skillclaim run <skillDir> --tasks <tasksDir> --agent <command|claude|openai|opencode> [options]
   skillclaim benchmark <name> [--benchmarks <dir>] [--out <dir>] [--cache <dir>]
   skillclaim verify <results.json>
 
 Required for run:
   <skillDir>              Directory with a SKILL.md
   --tasks <dir>           Directory of task folders (prompt.md + check.sh|check|task.json)
-  --agent <name>          command | claude | openai
+  --agent <name>          command | claude | openai | opencode
 
 Options for run:
   --agent-cmd <cmd>       Shell command for the "command" adapter (placeholders: {prompt}, {prompt_file}, {workdir}, {skill_dir})
@@ -84,6 +85,7 @@ Options for run:
   --api-key-env <VAR>     Env var that holds the model API key (default: none for local)
   --input-price <usd>     Price per 1M input tokens for cost estimate (openai adapter)
   --output-price <usd>    Price per 1M output tokens for cost estimate (openai adapter)
+  --no-placebo            Skip the placebo arm (an empty skill folder run through the same tasks)
   --quiet                 Do not print the live run log or table
   -h, --help              Show this help
   -v, --version           Show the version
@@ -177,6 +179,14 @@ async function main(): Promise<void> {
     agent = commandAdapter(cmd);
   } else if (agentName === "claude") {
     agent = claudeAdapter();
+  } else if (agentName === "opencode") {
+    const model = str(parsed.flags, "model");
+    if (!model) throw new Error('The "opencode" adapter needs --model <provider/model>.');
+    agent = opencodeAdapter({
+      model,
+      baseUrl: str(parsed.flags, "base-url"),
+      apiKeyEnv: str(parsed.flags, "api-key-env"),
+    });
   } else if (agentName === "openai") {
     const baseUrl = str(parsed.flags, "base-url") ?? "http://127.0.0.1:18020/v1";
     const model = str(parsed.flags, "model") ?? "local";
@@ -203,6 +213,7 @@ async function main(): Promise<void> {
     timeoutMs: num(parsed.flags, "timeout", 300000),
     checkTimeoutMs: num(parsed.flags, "check-timeout", 60000),
     outDir: path.resolve(str(parsed.flags, "out") ?? path.join(process.cwd(), "skillclaim-results")),
+    placebo: parsed.flags["no-placebo"] !== true,
     quiet: parsed.flags.quiet === true,
   });
 }

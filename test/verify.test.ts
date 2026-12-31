@@ -37,7 +37,9 @@ async function demoResults(): Promise<Results> {
 
 test("results carry an environment block with skill hash, agent version and seed", async () => {
   const r = await demoResults();
-  assert.equal(r.schema, 1);
+  assert.equal(r.schema, 2);
+  assert.deepEqual(r.environment.arms, ["skill", "placebo", "none"]);
+  assert.equal(r.environment.promptMode, "mention");
   assert.equal(r.environment.date, r.generatedAt);
   assert.equal(r.environment.seed, 42);
   assert.equal(r.environment.runs, 2);
@@ -56,7 +58,7 @@ test("verify passes on a fresh results file and reports the verdict", async () =
   assert.deepEqual(verifyResults(r), []);
   const check = verifyResultFile(r);
   assert.equal(check.ok, true);
-  assert.match(check.message, /OK: 8 raw runs, 4 pairs/);
+  assert.match(check.message, /OK: 12 raw runs, 4 pairs/);
 });
 
 test("verify fails when a stored number or a raw run does not match", async () => {
@@ -79,7 +81,7 @@ test("verify fails when a stored number or a raw run does not match", async () =
 
   const missingPair = JSON.parse(JSON.stringify(r)) as Results;
   missingPair.runsData.pop();
-  assert.ok(verifyResults(missingPair).some((p) => p.includes("is not a complete pair")));
+  assert.ok(verifyResults(missingPair).some((p) => p.includes("one run per arm")));
 });
 
 test("claims are evaluated from summary numbers and verified against raw runs", async () => {

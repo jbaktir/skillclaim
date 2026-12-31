@@ -1,4 +1,4 @@
-import { cp, mkdir, readFile, writeFile } from "node:fs/promises";
+import { cp, mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { evaluateClaims } from "./claims.js";
@@ -6,10 +6,13 @@ import { expandCheck, loadTasks } from "./tasks.js";
 import { pairedBootstrapCI, pairedPassDiffCI } from "./stats.js";
 import type {
   AgentAdapter,
+  Arm,
   ClaimDef,
+  DiffStats,
   Environment,
   MetricStats,
   PairStats,
+  PlaceboSummary,
   Results,
   RunResult,
   Summary,
@@ -43,6 +46,12 @@ export interface RunOptions {
   checkTimeoutMs: number;
   outDir: string;
   quiet?: boolean;
+  /** Run the placebo arm (empty skill folder). Default: true. */
+  placebo?: boolean;
+  /** "mention" (default): the with-skill prompt names the skill. "none": the prompt never mentions a skill. */
+  promptMode?: "mention" | "none";
+  /** "single" (default): skillDir holds one SKILL.md. "skills-dir": every folder under skillDir/skills/ is installed. */
+  skillLayout?: "single" | "skills-dir";
   /** Pinned source of a third-party skill; recorded in the environment block. */
   skillSource?: SkillSource;
   /** Claims to evaluate against the run; verdicts are stored in the results file. */
@@ -54,6 +63,9 @@ export function buildEnvironment(input: {
   agent: AgentAdapter;
   seed: number;
   runs: number;
+  arms: Arm[];
+  promptMode?: "mention" | "none";
+  skillLayout?: "single" | "skills-dir";
   skillName: string;
   skillSha256: string;
   skillSource?: SkillSource;
@@ -72,6 +84,9 @@ export function buildEnvironment(input: {
     temperature: input.agent.temperature ?? null,
     seed: input.seed,
     runs: input.runs,
+    arms: input.arms,
+    promptMode: input.promptMode ?? "mention",
+    skillLayout: input.skillLayout ?? "single",
     skill: {
       name: input.skillName,
       sha256: input.skillSha256,
@@ -82,8 +97,8 @@ export function buildEnvironment(input: {
   };
 }
 
-export function buildPrompt(taskPrompt: string, withSkill: boolean, skillName: string): string {
-  if (!withSkill) return taskPrompt;
+export function buildPrompt(taskPrompt: string, withSkillPrompt: boolean, skillName: string, promptMode: "mention" | "none" = "mention"): string {
+  if (!withSkillPrompt || promptMode === "none") return taskPrompt;
   return [
     `A skill named "${skillName}" is installed in this repository at .claude/skills/${skillName}/SKILL.md.`,
     "Read it and follow it while you complete the task.",
@@ -93,97 +108,181 @@ export function buildPrompt(taskPrompt: string, withSkill: boolean, skillName: s
   ].join("\n");
 }
 
-interface PairedRecord {
+export function armOf(run: RunResult): Arm {
+  if (run.arm === "skill" || run.arm === "placebo" || run.arm === "none") return run.arm;
+  return run.withSkill ? "skill" : "none";
+}
+
+interface TripleRecord {
   taskId: string;
   run: number;
-  withSkill: RunResult;
-  withoutSkill: RunResult;
+  skill?: RunResult;
+  placebo?: RunResult;
+  none?: RunResult;
 }
 
-function pairRecords(runsData: RunResult[]): PairedRecord[] {
-  const map = new Map<string, { withSkill?: RunResult; withoutSkill?: RunResult }>();
+function tripleRecords(runsData: RunResult[]): TripleRecord[] {
+  const map = new Map<string, TripleRecord>();
   for (const r of runsData) {
     const key = `${r.taskId}#${r.run}`;
-    const entry = map.get(key) ?? {};
-    if (r.withSkill) entry.withSkill = r;
-    else entry.withoutSkill = r;
+    const entry = map.get(key) ?? { taskId: r.taskId, run: r.run };
+    entry[armOf(r)] = r;
     map.set(key, entry);
   }
-  const out: PairedRecord[] = [];
-  for (const [key, entry] of map) {
-    if (entry.withSkill && entry.withoutSkill) {
-      const [taskId, run] = key.split("#");
-      out.push({ taskId, run: Number(run), withSkill: entry.withSkill, withoutSkill: entry.withoutSkill });
-    }
-  }
-  return out;
+  return [...map.values()];
 }
 
-function computePairStats(pairs: PairedRecord[]): { stats: PairStats; a: number; b: number; c: number; d: number } {
-  let a = 0;
-  let b = 0;
-  let c = 0;
-  let d = 0;
-  for (const p of pairs) {
-    const w = p.withSkill.passed;
-    const wo = p.withoutSkill.passed;
-    if (w && wo) a++;
-    else if (w && !wo) b++;
-    else if (!w && wo) c++;
-    else d++;
+/** Paired pass-rate difference of arm a minus arm b (Newcombe method 10). */
+export function comparePassRates(a: boolean[], b: boolean[]): DiffStats {
+  let aa = 0;
+  let ab = 0;
+  let ba = 0;
+  let bb = 0;
+  for (let i = 0; i < a.length; i++) {
+    if (a[i] && b[i]) aa++;
+    else if (a[i] && !b[i]) ab++;
+    else if (!a[i] && b[i]) ba++;
+    else bb++;
   }
-  const n = pairs.length;
-  const ci = pairedPassDiffCI(a, b, c, d);
-  const stats: PairStats = {
+  const n = a.length;
+  if (n === 0) {
+    return { pairs: 0, aPass: 0, bPass: 0, passRateA: 0, passRateB: 0, diff: 0, ci95: null };
+  }
+  const ci = pairedPassDiffCI(aa, ab, ba, bb);
+  return {
     pairs: n,
-    withPass: a + b,
-    withoutPass: a + c,
-    passRateWith: n ? (a + b) / n : 0,
-    passRateWithout: n ? (a + c) / n : 0,
-    diff: n ? (a + b - (a + c)) / n : 0,
+    aPass: aa + ab,
+    bPass: aa + ba,
+    passRateA: (aa + ab) / n,
+    passRateB: (aa + ba) / n,
+    diff: (aa + ab - (aa + ba)) / n,
     ci95: ci ? [ci.lower, ci.upper] : null,
   };
-  return { stats, a, b, c, d };
 }
 
-function computeMetric(pairs: PairedRecord[], getter: (r: RunResult) => number | null, seed: number): MetricStats | null {
-  const withValues: number[] = [];
-  const withoutValues: number[] = [];
+function toPairStats(d: DiffStats): PairStats {
+  return {
+    pairs: d.pairs,
+    withPass: d.aPass,
+    withoutPass: d.bPass,
+    passRateWith: d.passRateA,
+    passRateWithout: d.passRateB,
+    diff: d.diff,
+    ci95: d.ci95,
+  };
+}
+
+/** Paired metric difference of arm a minus arm b, with a paired bootstrap interval. */
+export function compareMetric(
+  aRuns: RunResult[],
+  bRuns: RunResult[],
+  getter: (r: RunResult) => number | null,
+  seed: number,
+): MetricStats | null {
+  const aValues: number[] = [];
+  const bValues: number[] = [];
   const diffs: number[] = [];
-  for (const p of pairs) {
-    const w = getter(p.withSkill);
-    const wo = getter(p.withoutSkill);
-    if (w === null || wo === null || !Number.isFinite(w) || !Number.isFinite(wo)) continue;
-    withValues.push(w);
-    withoutValues.push(wo);
-    diffs.push(w - wo);
+  for (let i = 0; i < aRuns.length; i++) {
+    const va = getter(aRuns[i]);
+    const vb = getter(bRuns[i]);
+    if (va === null || vb === null || !Number.isFinite(va) || !Number.isFinite(vb)) continue;
+    aValues.push(va);
+    bValues.push(vb);
+    diffs.push(va - vb);
   }
   if (diffs.length === 0) return null;
   const ci = pairedBootstrapCI(diffs, seed);
   return {
     pairs: diffs.length,
-    withMean: mean(withValues),
-    withoutMean: mean(withoutValues),
+    withMean: mean(aValues),
+    withoutMean: mean(bValues),
     diff: mean(diffs),
     ci95: ci ? [ci.lower, ci.upper] : null,
   };
 }
 
+function alignedMetric(
+  triples: TripleRecord[],
+  armA: Arm,
+  armB: Arm,
+  getter: (r: RunResult) => number | null,
+  seed: number,
+): MetricStats | null {
+  const a: RunResult[] = [];
+  const b: RunResult[] = [];
+  for (const t of triples) {
+    const ra = t[armA];
+    const rb = t[armB];
+    if (ra && rb) {
+      a.push(ra);
+      b.push(rb);
+    }
+  }
+  return compareMetric(a, b, getter, seed);
+}
+
+function pairChecks(triples: TripleRecord[], armA: Arm, armB: Arm): { a: boolean[]; b: boolean[] } {
+  const a: boolean[] = [];
+  const b: boolean[] = [];
+  for (const t of triples) {
+    const ra = t[armA];
+    const rb = t[armB];
+    if (ra && rb) {
+      a.push(ra.passed);
+      b.push(rb.passed);
+    }
+  }
+  return { a, b };
+}
+
 export function summarize(tasks: Task[], runsData: RunResult[], seed: number): Summary {
-  const pairs = pairRecords(runsData);
-  const overall = computePairStats(pairs).stats;
+  const triples = tripleRecords(runsData);
+  const base = pairChecks(triples, "skill", "none");
+  const overall = comparePassRates(base.a, base.b);
+
+  const placeboRuns = triples.filter((t) => t.skill && t.placebo);
+  const hasPlacebo = placeboRuns.length > 0;
+  let placebo: PlaceboSummary | null = null;
+  if (hasPlacebo) {
+    const vs = pairChecks(triples, "skill", "placebo");
+    const vsStats = comparePassRates(vs.a, vs.b);
+    placebo = {
+      pairs: vsStats.pairs,
+      passes: vsStats.bPass,
+      passRate: vsStats.passRateB,
+      skillVsPlacebo: vsStats,
+      metrics: {
+        durationMs: alignedMetric(triples, "skill", "placebo", (r) => r.durationMs, seed),
+        tokensIn: alignedMetric(triples, "skill", "placebo", (r) => r.tokensIn, seed),
+        tokensOut: alignedMetric(triples, "skill", "placebo", (r) => r.tokensOut, seed),
+        costUsd: alignedMetric(triples, "skill", "placebo", (r) => r.costUsd, seed),
+      },
+    };
+  }
+
   const perTask: TaskSummary[] = tasks.map((task) => {
-    const taskPairs = pairs.filter((p) => p.taskId === task.id);
-    const { stats } = computePairStats(taskPairs);
-    const durationMs = computeMetric(taskPairs, (r) => r.durationMs, seed);
-    return { taskId: task.id, ...stats, durationMs };
+    const taskTriples = triples.filter((t) => t.taskId === task.id);
+    const b = pairChecks(taskTriples, "skill", "none");
+    const stats = comparePassRates(b.a, b.b);
+    const p = pairChecks(taskTriples, "skill", "placebo");
+    const pStats = p.a.length > 0 ? comparePassRates(p.a, p.b) : null;
+    const durationMs = alignedMetric(taskTriples, "skill", "none", (r) => r.durationMs, seed);
+    return {
+      taskId: task.id,
+      ...toPairStats(stats),
+      durationMs,
+      placeboPairs: pStats?.pairs ?? 0,
+      placeboPass: pStats?.bPass ?? 0,
+      passRatePlacebo: pStats?.passRateB ?? 0,
+      skillVsPlacebo: pStats,
+    };
   });
 
   const metrics = {
-    durationMs: computeMetric(pairs, (r) => r.durationMs, seed),
-    tokensIn: computeMetric(pairs, (r) => r.tokensIn, seed),
-    tokensOut: computeMetric(pairs, (r) => r.tokensOut, seed),
-    costUsd: computeMetric(pairs, (r) => r.costUsd, seed),
+    durationMs: alignedMetric(triples, "skill", "none", (r) => r.durationMs, seed),
+    tokensIn: alignedMetric(triples, "skill", "none", (r) => r.tokensIn, seed),
+    tokensOut: alignedMetric(triples, "skill", "none", (r) => r.tokensOut, seed),
+    costUsd: alignedMetric(triples, "skill", "none", (r) => r.costUsd, seed),
   };
 
   let verdict: Summary["verdict"] = "no clear pass-rate difference";
@@ -202,14 +301,15 @@ export function summarize(tasks: Task[], runsData: RunResult[], seed: number): S
 
   return {
     pairs: overall.pairs,
-    passes: { withSkill: overall.withPass, withoutSkill: overall.withoutPass },
+    passes: { withSkill: overall.aPass, withoutSkill: overall.bPass },
     passRate: {
-      withSkill: overall.passRateWith,
-      withoutSkill: overall.passRateWithout,
+      withSkill: overall.passRateA,
+      withoutSkill: overall.passRateB,
       diff: overall.diff,
       ci95: overall.ci95,
     },
     metrics,
+    placebo,
     perTask,
     verdict,
     verdictNote,
@@ -224,10 +324,27 @@ export async function runSuite(opts: RunOptions): Promise<Results> {
   const outDir = path.resolve(opts.outDir);
   const skillName = path.basename(skillDir);
 
-  // Fail early if the skill directory has no SKILL.md.
-  const skillText = await readFile(path.join(skillDir, "SKILL.md"), "utf8");
-  const skillSha256 = sha256Hex(skillText);
+  const skillLayout = opts.skillLayout ?? "single";
+  const promptMode = opts.promptMode ?? "mention";
+  // Fail early if the skill has no SKILL.md.
+  let skillSha256: string;
+  let bundleSkillDirs: string[] = [];
+  if (skillLayout === "skills-dir") {
+    const bundleRoot = path.join(skillDir, "skills");
+    const entries = await readdir(bundleRoot, { withFileTypes: true });
+    bundleSkillDirs = entries.filter((e) => e.isDirectory()).map((e) => e.name).sort();
+    const texts: string[] = [];
+    for (const name of bundleSkillDirs) {
+      texts.push(await readFile(path.join(bundleRoot, name, "SKILL.md"), "utf8"));
+    }
+    if (texts.length === 0) throw new Error(`No skills found under ${bundleRoot}`);
+    skillSha256 = sha256Hex(texts.join("\n---\n"));
+  } else {
+    const skillText = await readFile(path.join(skillDir, "SKILL.md"), "utf8");
+    skillSha256 = sha256Hex(skillText);
+  }
 
+  const arms: Arm[] = opts.placebo === false ? ["skill", "none"] : ["skill", "placebo", "none"];
   const tasks = loadTasks(tasksDir);
   const rng = mulberry32(opts.seed);
   const runsData: RunResult[] = [];
@@ -235,21 +352,39 @@ export async function runSuite(opts: RunOptions): Promise<Results> {
 
   for (const task of tasks) {
     for (let run = 1; run <= opts.runs; run++) {
-      const pairOrder = shuffle([true, false], rng);
-      for (const withSkill of pairOrder) {
+      const armOrder = shuffle(arms, rng);
+      for (const arm of armOrder) {
         order++;
+        const withSkill = arm === "skill";
         const workdir = await copyWorkspace(repoDir, {
           excludeAbs: [outDir],
           skipNames: [".git", "node_modules"],
         });
         const sandbox = path.dirname(workdir);
         try {
-          if (withSkill) {
-            const dest = path.join(workdir, ".claude", "skills", skillName);
+          let armSkillDir = skillDir;
+          const skillsRoot = path.join(workdir, ".claude", "skills");
+          if (skillLayout === "skills-dir") {
+            await mkdir(skillsRoot, { recursive: true });
+            for (const name of bundleSkillDirs) {
+              if (arm === "skill") {
+                await cp(path.join(skillDir, "skills", name), path.join(skillsRoot, name), { recursive: true });
+              } else if (arm === "placebo") {
+                await mkdir(path.join(skillsRoot, name), { recursive: true });
+              }
+            }
+            armSkillDir = arm === "skill" ? path.join(skillDir, "skills") : skillsRoot;
+          } else if (arm === "skill") {
+            const dest = path.join(skillsRoot, skillName);
             await mkdir(path.dirname(dest), { recursive: true });
             await cp(skillDir, dest, { recursive: true });
+          } else if (arm === "placebo") {
+            // Empty skill folder: same path and prompt, no instructions and no scripts.
+            const dest = path.join(skillsRoot, skillName);
+            await mkdir(dest, { recursive: true });
+            armSkillDir = dest;
           }
-          const prompt = buildPrompt(task.prompt, withSkill, skillName);
+          const prompt = buildPrompt(task.prompt, arm !== "none", skillName, promptMode);
           const started = Date.now();
           let agentResult;
           try {
@@ -257,7 +392,7 @@ export async function runSuite(opts: RunOptions): Promise<Results> {
               prompt,
               workdir,
               withSkill,
-              skillDir,
+              skillDir: armSkillDir,
               skillName,
               timeoutMs: opts.timeoutMs,
             });
@@ -284,8 +419,7 @@ export async function runSuite(opts: RunOptions): Promise<Results> {
               SKILLCLAIM_TASK_DIR: task.dir,
             },
           });
-          const passed =
-            check.code === 0 && !check.timedOut && !agentResult.timedOut;
+          const passed = check.code === 0 && !check.timedOut && !agentResult.timedOut;
 
           let error = agentResult.error;
           if (!error && !passed) {
@@ -297,6 +431,7 @@ export async function runSuite(opts: RunOptions): Promise<Results> {
           const result: RunResult = {
             taskId: task.id,
             run,
+            arm,
             withSkill,
             order,
             passed,
@@ -312,9 +447,8 @@ export async function runSuite(opts: RunOptions): Promise<Results> {
           runsData.push(result);
           if (!opts.quiet) {
             const mark = passed ? "PASS" : "FAIL";
-            process.stderr.write(
-              `[skillclaim] ${task.id} run ${run} ${withSkill ? "with   " : "without"} ${mark} (${durationMs} ms)\n`,
-            );
+            const label = arm === "skill" ? "with   " : arm === "placebo" ? "placebo" : "without";
+            process.stderr.write(`[skillclaim] ${task.id} run ${run} ${label} ${mark} (${durationMs} ms)\n`);
           }
         } finally {
           await removeDir(sandbox);
@@ -327,7 +461,7 @@ export async function runSuite(opts: RunOptions): Promise<Results> {
   const generatedAt = new Date().toISOString();
   const results: Results = {
     tool: "skillclaim",
-    schema: 1,
+    schema: 2,
     version: VERSION,
     generatedAt,
     environment: buildEnvironment({
@@ -335,6 +469,9 @@ export async function runSuite(opts: RunOptions): Promise<Results> {
       agent: opts.agent,
       seed: opts.seed,
       runs: opts.runs,
+      arms,
+      promptMode,
+      skillLayout,
       skillName,
       skillSha256,
       skillSource: opts.skillSource,
@@ -369,4 +506,3 @@ export async function runSuite(opts: RunOptions): Promise<Results> {
   }
   return results;
 }
-

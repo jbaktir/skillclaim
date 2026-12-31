@@ -9,7 +9,7 @@
     "readAt": "2026-12-31",
     "skillPath": "skills/caveman"
   },
-  "reproduce": "node dist/cli.js benchmark caveman",
+  "reproduce": "bash scripts/run-caveman-when-gpu-free.sh",
   "run": {
     "agent": "openai",
     "model": "qwen4",
@@ -19,12 +19,15 @@
     "runs": 1,
     "seed": 42,
     "timeoutMs": 180000,
-    "checkTimeoutMs": 30000
+    "checkTimeoutMs": 30000,
+    "apiKeyEnv": "VLLM_API_KEY"
   },
   "notes": [
     "The skill in scope is skills/caveman (the /caveman voice skill), not the caveman CLI, proxy, Blocks, trim-2 or Auto. Claims about those parts are marked untestable here.",
     "The paired design compares with-skill against no instruction. The README's '3% shorter than Answer concisely' claim uses a third arm (a concise-instruction baseline) that this harness does not have, so that claim is listed as untestable here.",
-    "Small run: 2 tasks, 1 run per arm. The local model endpoint was down when this benchmark was first attempted; see results/summary.md."
+    "Small run: 2 tasks, 1 run per arm. The local model endpoint was down when this benchmark was first attempted; see results/summary.md.",
+    "The local endpoint ran text-only (VISION=0) with an 8k context and 0.92 GPU budget because the vision tower and 32k KV cache did not fit next to other GPU users. This does not change the two text tasks.",
+    "Every run has three arms: skill, placebo (empty skill folder, same prompt) and none. Claim metrics compare skill with placebo."
   ],
   "claims": [
     {
@@ -53,7 +56,10 @@
         "op": ">=",
         "expected": 1,
         "tolerance": 0,
-        "tasks": ["01-explain-failure", "02-fix-sql"],
+        "tasks": [
+          "01-explain-failure",
+          "02-fix-sql"
+        ],
         "description": "With the skill, both task checks pass: agent-output.md keeps the exact error string, exact file path, exact command and exact table/column names from the prompt."
       }
     },
@@ -63,7 +69,7 @@
       "source": "https://github.com/JuliusBrussee/caveman/blob/95227c7c981aa64e97c2398cb3d704e2612fe4b7/README.md (Six rocks table, Say less)",
       "dateRead": "2026-12-31",
       "testable": false,
-      "reason": "Untestable here: the claim is measured against a third arm ('Answer concisely.'), and skillclaim pairs only with-skill against without-skill. It also needs a live model; the local endpoint is down.",
+      "reason": "Untestable here: the claim is measured against a third 'Answer concisely.' baseline arm, and skillclaim only compares skill, a placebo skill folder and no skill.",
       "proposedTest": "Three arms: no instruction, 'Answer concisely.', and the /caveman skill; n=10 prompts; compare median output tokens."
     },
     {

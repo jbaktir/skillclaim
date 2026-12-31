@@ -32,13 +32,16 @@ test -s "$OUT/report.html"
 node -e '
 const r = require(process.argv[1]);
 if (r.tool !== "skillclaim") throw new Error("bad tool field");
-if (r.schema !== 1) throw new Error("bad schema field");
+if (r.schema !== 2) throw new Error("bad schema field");
 if (!r.environment || !r.environment.skill.sha256) throw new Error("missing environment block");
-if (r.runsData.length !== 8) throw new Error("expected 8 runs, got " + r.runsData.length);
+if (r.environment.arms.join(",") !== "skill,placebo,none") throw new Error("missing placebo arm");
+if (r.runsData.length !== 12) throw new Error("expected 12 runs (2 tasks x 2 runs x 3 arms), got " + r.runsData.length);
 if (r.summary.pairs !== 4) throw new Error("expected 4 pairs");
 if (r.summary.passRate.diff !== 0.5) throw new Error("expected diff 0.5, got " + r.summary.passRate.diff);
 if (!r.summary.passRate.ci95) throw new Error("missing CI");
-console.log("dry run ok: pairs=" + r.summary.pairs + " diff=" + r.summary.passRate.diff + " verdict=" + r.summary.verdict);
+if (!r.summary.placebo || r.summary.placebo.pairs !== 4) throw new Error("missing placebo summary");
+if (r.summary.placebo.skillVsPlacebo.diff !== 0.5) throw new Error("expected skill vs placebo diff 0.5");
+console.log("dry run ok: pairs=" + r.summary.pairs + " diff=" + r.summary.passRate.diff + " placebo diff=" + r.summary.placebo.skillVsPlacebo.diff + " verdict=" + r.summary.verdict);
 ' "$OUT/results.json"
 
 echo "== headroom benchmark =="
@@ -53,10 +56,16 @@ if (v["headroom-json-rows"] !== "supported") throw new Error("json claim: " + v[
 if (v["headroom-log-errors"] !== "not_supported") throw new Error("log claim: " + v["headroom-log-errors"]);
 if (v["headroom-search-bm25"] !== "supported") throw new Error("search claim: " + v["headroom-search-bm25"]);
 if (v["headroom-code-signatures"] !== "supported") throw new Error("code claim: " + v["headroom-code-signatures"]);
+if (v["headroom-context-window"] !== "supported") throw new Error("context claim: " + v["headroom-context-window"]);
 if (v["headroom-verbosity-output"] !== "untestable") throw new Error("verbosity claim: " + v["headroom-verbosity-output"]);
 if (v["headroom-upstream-ratios"] !== "untestable") throw new Error("upstream claim: " + v["headroom-upstream-ratios"]);
 if (r.environment.skill.sourceCommit !== "118466d7737ebc42806c331e44bd251b5222d59b") throw new Error("bad pinned commit");
-console.log("benchmark ok: 12 pairs, claims=" + JSON.stringify(v));
+if (r.runsData.length !== 75) throw new Error("expected 75 runs (5 tasks x 5 runs x 3 arms), got " + r.runsData.length);
+if (r.summary.pairs !== 25) throw new Error("expected 25 pairs, got " + r.summary.pairs);
+if (!r.summary.placebo || r.summary.placebo.pairs !== 25) throw new Error("missing placebo pairs");
+if (r.summary.placebo.passes !== 0) throw new Error("placebo should pass 0 tasks, got " + r.summary.placebo.passes);
+if (r.summary.placebo.skillVsPlacebo.diff !== r.summary.passRate.diff) throw new Error("skill vs placebo diff should equal skill vs none diff");
+console.log("benchmark ok: 25 pairs, placebo pass=" + r.summary.placebo.passes + "/" + r.summary.placebo.pairs + ", claims=" + JSON.stringify(v));
 ' "$OUT/results/headroom-command.json"
 
 echo "GATE PASS"
