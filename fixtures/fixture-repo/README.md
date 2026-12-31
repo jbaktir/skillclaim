@@ -1,3 +1,3 @@
 # fixture-repo
 
-Small repository used by skilllift's demo and tests.
+Small repository used by skillclaim's demo and tests.

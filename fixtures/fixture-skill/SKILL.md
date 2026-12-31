@@ -1,6 +1,6 @@
 ---
 name: fixture-skill
-description: Example skill used by skilllift tests and demos.
+description: Example skill used by skillclaim tests and demos.
 ---
 
 # Fixture skill

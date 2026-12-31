@@ -23,6 +23,9 @@ interface ChatCompletion {
 export function openaiAdapter(opts: OpenAIOptions): AgentAdapter {
   return {
     name: "openai",
+    version: "openai-compat/1 (single-turn, temperature 0)",
+    model: opts.model,
+    temperature: 0,
     async run(req: AgentRequest): Promise<AgentResponse> {
       let skillText = "";
       if (req.withSkill) {

@@ -1,9 +1,13 @@
 import { cp, mkdir, readFile, writeFile } from "node:fs/promises";
+import os from "node:os";
 import path from "node:path";
+import { evaluateClaims } from "./claims.js";
 import { expandCheck, loadTasks } from "./tasks.js";
 import { pairedBootstrapCI, pairedPassDiffCI } from "./stats.js";
 import type {
   AgentAdapter,
+  ClaimDef,
+  Environment,
   MetricStats,
   PairStats,
   Results,
@@ -12,9 +16,21 @@ import type {
   Task,
   TaskSummary,
 } from "./types.js";
-import { copyWorkspace, mean, mulberry32, removeDir, runProcess, shuffle } from "./util.js";
+import { copyWorkspace, mean, mulberry32, removeDir, runProcess, sha256Hex, shuffle } from "./util.js";
 import { renderHtml, renderTerminal } from "./report.js";
 import { VERSION } from "./version.js";
+
+export interface SkillSource {
+  repo: string | null;
+  commit: string | null;
+  license: string | null;
+}
+
+export interface ClaimOptions {
+  skill: string;
+  sourceCommit: string | null;
+  claims: ClaimDef[];
+}
 
 export interface RunOptions {
   skillDir: string;
@@ -27,6 +43,43 @@ export interface RunOptions {
   checkTimeoutMs: number;
   outDir: string;
   quiet?: boolean;
+  /** Pinned source of a third-party skill; recorded in the environment block. */
+  skillSource?: SkillSource;
+  /** Claims to evaluate against the run; verdicts are stored in the results file. */
+  claim?: ClaimOptions;
+}
+
+export function buildEnvironment(input: {
+  date: string;
+  agent: AgentAdapter;
+  seed: number;
+  runs: number;
+  skillName: string;
+  skillSha256: string;
+  skillSource?: SkillSource;
+}): Environment {
+  const cpus = os.cpus();
+  return {
+    date: input.date,
+    node: process.version,
+    platform: os.platform(),
+    release: os.release(),
+    arch: os.arch(),
+    machine: os.hostname(),
+    cpuModel: cpus[0]?.model ?? "unknown",
+    agent: { name: input.agent.name, version: input.agent.version },
+    model: input.agent.model,
+    temperature: input.agent.temperature ?? null,
+    seed: input.seed,
+    runs: input.runs,
+    skill: {
+      name: input.skillName,
+      sha256: input.skillSha256,
+      sourceRepo: input.skillSource?.repo ?? null,
+      sourceCommit: input.skillSource?.commit ?? null,
+      license: input.skillSource?.license ?? null,
+    },
+  };
 }
 
 export function buildPrompt(taskPrompt: string, withSkill: boolean, skillName: string): string {
@@ -172,7 +225,8 @@ export async function runSuite(opts: RunOptions): Promise<Results> {
   const skillName = path.basename(skillDir);
 
   // Fail early if the skill directory has no SKILL.md.
-  await readFile(path.join(skillDir, "SKILL.md"), "utf8");
+  const skillText = await readFile(path.join(skillDir, "SKILL.md"), "utf8");
+  const skillSha256 = sha256Hex(skillText);
 
   const tasks = loadTasks(tasksDir);
   const rng = mulberry32(opts.seed);
@@ -226,8 +280,8 @@ export async function runSuite(opts: RunOptions): Promise<Results> {
             timeoutMs: opts.checkTimeoutMs,
             env: {
               ...process.env,
-              SKILLLIFT_WORKDIR: workdir,
-              SKILLLIFT_TASK_DIR: task.dir,
+              SKILLCLAIM_WORKDIR: workdir,
+              SKILLCLAIM_TASK_DIR: task.dir,
             },
           });
           const passed =
@@ -259,7 +313,7 @@ export async function runSuite(opts: RunOptions): Promise<Results> {
           if (!opts.quiet) {
             const mark = passed ? "PASS" : "FAIL";
             process.stderr.write(
-              `[skilllift] ${task.id} run ${run} ${withSkill ? "with   " : "without"} ${mark} (${durationMs} ms)\n`,
+              `[skillclaim] ${task.id} run ${run} ${withSkill ? "with   " : "without"} ${mark} (${durationMs} ms)\n`,
             );
           }
         } finally {
@@ -270,10 +324,21 @@ export async function runSuite(opts: RunOptions): Promise<Results> {
   }
 
   const summary = summarize(tasks, runsData, opts.seed);
+  const generatedAt = new Date().toISOString();
   const results: Results = {
-    tool: "skilllift",
+    tool: "skillclaim",
+    schema: 1,
     version: VERSION,
-    generatedAt: new Date().toISOString(),
+    generatedAt,
+    environment: buildEnvironment({
+      date: generatedAt,
+      agent: opts.agent,
+      seed: opts.seed,
+      runs: opts.runs,
+      skillName,
+      skillSha256,
+      skillSource: opts.skillSource,
+    }),
     skill: { name: skillName, dir: skillDir },
     repo: repoDir,
     tasksDir,
@@ -284,6 +349,14 @@ export async function runSuite(opts: RunOptions): Promise<Results> {
     runsData,
     summary,
   };
+  if (opts.claim) {
+    results.claim = {
+      skill: opts.claim.skill,
+      sourceCommit: opts.claim.sourceCommit,
+      claims: opts.claim.claims,
+      verdicts: evaluateClaims(opts.claim.claims, results),
+    };
+  }
 
   await mkdir(outDir, { recursive: true });
   await writeFile(path.join(outDir, "results.json"), JSON.stringify(results, null, 2) + "\n", "utf8");

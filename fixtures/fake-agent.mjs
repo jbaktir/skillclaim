@@ -1,11 +1,11 @@
 #!/usr/bin/env node
-// Deterministic fake agent for skilllift tests and demos.
+// Deterministic fake agent for skillclaim tests and demos.
 // It does not call any model. It writes code based on the task prompt and on
-// SKILLLIFT_WITH_SKILL, then prints a SKILLLIFT_USAGE line.
+// SKILLCLAIM_WITH_SKILL, then prints a SKILLCLAIM_USAGE line.
 import { mkdirSync, writeFileSync } from "node:fs";
 
-const prompt = process.env.SKILLLIFT_PROMPT ?? "";
-const withSkill = process.env.SKILLLIFT_WITH_SKILL === "1";
+const prompt = process.env.SKILLCLAIM_PROMPT ?? "";
+const withSkill = process.env.SKILLCLAIM_WITH_SKILL === "1";
 const mode = process.env.FAKE_AGENT_MODE ?? "default"; // default | hurt | none
 
 const csvGood = `export function csvEscape(value) {
@@ -71,4 +71,4 @@ await new Promise((resolve) => setTimeout(resolve, withSkill ? 18 : 12));
 const usage = withSkill
   ? { tokensIn: 320, tokensOut: 140, costUsd: 0.0021 }
   : { tokensIn: 130, tokensOut: 70, costUsd: 0.0009 };
-console.log(`SKILLLIFT_USAGE ${JSON.stringify(usage)}`);
+console.log(`SKILLCLAIM_USAGE ${JSON.stringify(usage)}`);

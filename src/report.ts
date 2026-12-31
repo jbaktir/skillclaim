@@ -72,8 +72,12 @@ export function renderTerminal(results: Results): string {
   ]);
 
   const lines: string[] = [];
-  lines.push(`skilllift ${results.version} - skill: ${results.skill.name} - agent: ${results.agent} - ${results.runs} run(s)/arm - seed ${results.seed}`);
+  lines.push(`skillclaim ${results.version} - skill: ${results.skill.name} - agent: ${results.agent} - ${results.runs} run(s)/arm - seed ${results.seed}`);
   lines.push(`repo: ${results.repo}`);
+  if (results.environment) {
+    const e = results.environment;
+    lines.push(`env: node ${e.node}, ${e.platform} ${e.arch}, model ${e.model ?? "n/a"}, skill sha256 ${e.skill.sha256.slice(0, 12)}${e.skill.sourceCommit ? `, commit ${e.skill.sourceCommit.slice(0, 12)}` : ""}`);
+  }
   lines.push("");
   lines.push(table(rows));
   lines.push("");
@@ -140,7 +144,7 @@ export function renderHtml(results: Results): string {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>skilllift report - ${escapeHtml(results.skill.name)}</title>
+<title>skillclaim report - ${escapeHtml(results.skill.name)}</title>
 <style>
   :root { color-scheme: light; }
   * { box-sizing: border-box; }
@@ -179,7 +183,7 @@ export function renderHtml(results: Results): string {
 </head>
 <body>
 <main>
-  <h1>skilllift report</h1>
+  <h1>skillclaim report</h1>
   <p class="sub">Skill <strong>${escapeHtml(results.skill.name)}</strong> &middot; agent <code>${escapeHtml(results.agent)}</code> &middot; ${results.runs} run(s) per arm per task &middot; seed ${results.seed} &middot; ${escapeHtml(results.generatedAt)}<br>repo <code>${escapeHtml(results.repo)}</code></p>
 
   <div class="cards">
@@ -220,6 +224,13 @@ ${metricRow("Cost (USD)", s.metrics.costUsd, (v) => v.toFixed(4))}
     <p class="muted">The 95% interval for the pass-rate difference uses Newcombe's paired hybrid score method. Intervals for time, tokens and cost use a paired bootstrap (2000 samples). Small sample sizes (few tasks or few runs) give wide intervals. Treat the result as a signal, not proof.</p>
   </div>
 
+  <h2>Environment</h2>
+  <div class="panel">
+    <p>Date <code>${escapeHtml(results.environment?.date ?? results.generatedAt)}</code> &middot; node <code>${escapeHtml(results.environment?.node ?? "n/a")}</code> &middot; ${escapeHtml(results.environment?.platform ?? "n/a")} ${escapeHtml(results.environment?.release ?? "")} ${escapeHtml(results.environment?.arch ?? "")} &middot; machine <code>${escapeHtml(results.environment?.machine ?? "n/a")}</code></p>
+    <p>Agent <code>${escapeHtml(results.environment?.agent?.name ?? results.agent)}</code> (${escapeHtml(results.environment?.agent?.version ?? "n/a")}) &middot; model <code>${escapeHtml(results.environment?.model ?? "n/a")}</code> &middot; temperature ${results.environment?.temperature ?? "n/a"} &middot; seed ${results.seed} &middot; ${results.runs} run(s)/arm</p>
+    <p>Skill <code>${escapeHtml(results.skill.name)}</code> &middot; SKILL.md sha256 <code>${escapeHtml(results.environment?.skill?.sha256 ?? "n/a")}</code>${results.environment?.skill?.sourceCommit ? ` &middot; source commit <code>${escapeHtml(results.environment.skill.sourceCommit)}</code>` : ""}${results.environment?.skill?.license ? ` &middot; license ${escapeHtml(results.environment.skill.license)}` : ""}</p>
+  </div>
+
   <h2>All runs (${results.runsData.length})</h2>
   <details>
     <summary>Show run details</summary>
@@ -231,7 +242,7 @@ ${results.runsData.map(runRow).join("\n")}
     </table>
   </details>
 
-  <footer>Generated locally by skilllift ${escapeHtml(results.version)}. No telemetry. No network calls except the configured agent and model.</footer>
+  <footer>Generated locally by skillclaim ${escapeHtml(results.version)}. No telemetry. No network calls except the configured agent and model.</footer>
 </main>
 </body>
 </html>

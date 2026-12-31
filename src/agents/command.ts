@@ -6,14 +6,16 @@ import { runProcess, shellQuote } from "../util.js";
 /**
  * Generic adapter: run any CLI that takes a prompt as a shell command.
  * Placeholders: {prompt}, {prompt_file}, {workdir}, {skill_dir}.
- * The prompt is also passed on stdin and in SKILLLIFT_PROMPT.
- * A command may print a line `SKILLLIFT_USAGE {"tokensIn":..,"tokensOut":..,"costUsd":..}`.
+ * The prompt is also passed on stdin and in SKILLCLAIM_PROMPT.
+ * A command may print a line `SKILLCLAIM_USAGE {"tokensIn":..,"tokensOut":..,"costUsd":..}`.
  */
 export function commandAdapter(command: string): AgentAdapter {
   return {
     name: "command",
+    version: "command: " + command,
+    model: null,
     async run(req: AgentRequest): Promise<AgentResponse> {
-      const promptFile = path.join(req.workdir, ".skilllift-prompt.md");
+      const promptFile = path.join(req.workdir, ".skillclaim-prompt.md");
       await writeFile(promptFile, req.prompt, "utf8");
       const expanded = command
         .replaceAll("{prompt_file}", shellQuote(promptFile))
@@ -23,12 +25,12 @@ export function commandAdapter(command: string): AgentAdapter {
 
       const env: NodeJS.ProcessEnv = {
         ...process.env,
-        SKILLLIFT_PROMPT: req.prompt,
-        SKILLLIFT_PROMPT_FILE: promptFile,
-        SKILLLIFT_WORKDIR: req.workdir,
-        SKILLLIFT_SKILL_DIR: req.skillDir,
-        SKILLLIFT_SKILL_NAME: req.skillName,
-        SKILLLIFT_WITH_SKILL: req.withSkill ? "1" : "0",
+        SKILLCLAIM_PROMPT: req.prompt,
+        SKILLCLAIM_PROMPT_FILE: promptFile,
+        SKILLCLAIM_WORKDIR: req.workdir,
+        SKILLCLAIM_SKILL_DIR: req.skillDir,
+        SKILLCLAIM_SKILL_NAME: req.skillName,
+        SKILLCLAIM_WITH_SKILL: req.withSkill ? "1" : "0",
       };
 
       const res = await runProcess(expanded, [], {
@@ -44,9 +46,9 @@ export function commandAdapter(command: string): AgentAdapter {
       let costUsd: number | null = null;
       for (const line of res.stdout.split(/\r?\n/)) {
         const trimmed = line.trim();
-        if (!trimmed.startsWith("SKILLLIFT_USAGE ")) continue;
+        if (!trimmed.startsWith("SKILLCLAIM_USAGE ")) continue;
         try {
-          const usage = JSON.parse(trimmed.slice("SKILLLIFT_USAGE ".length)) as {
+          const usage = JSON.parse(trimmed.slice("SKILLCLAIM_USAGE ".length)) as {
             tokensIn?: number;
             tokensOut?: number;
             costUsd?: number;

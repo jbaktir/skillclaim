@@ -36,6 +36,8 @@ function parseClaudeJson(stdout: string): ClaudeJson | null {
 export function claudeAdapter(): AgentAdapter {
   return {
     name: "claude",
+    version: "claude-cli -p --output-format json",
+    model: null,
     async run(req: AgentRequest): Promise<AgentResponse> {
       const res = await runProcess(
         "claude",

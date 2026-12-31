@@ -16,7 +16,7 @@ const fakeAgent = path.join(fixtures, "fake-agent.mjs");
 const agentCmd = `node ${JSON.stringify(fakeAgent)}`;
 
 async function withTempDir<T>(fn: (dir: string) => Promise<T>): Promise<T> {
-  const dir = await mkdtemp(path.join(tmpdir(), "skilllift-test-"));
+  const dir = await mkdtemp(path.join(tmpdir(), "skillclaim-test-"));
   try {
     return await fn(dir);
   } finally {
@@ -65,7 +65,7 @@ test("paired run: skill helps on the fixture repo, writes results.json and repor
     assert.equal(byTask["task-02-average-empty"].withPass, 4);
     assert.equal(byTask["task-02-average-empty"].withoutPass, 0);
 
-    // metric extraction from the fake agent's SKILLLIFT_USAGE line
+    // metric extraction from the fake agent's SKILLCLAIM_USAGE line
     assert.ok(results.summary.metrics.durationMs);
     assert.equal(results.summary.metrics.durationMs!.pairs, 8);
     assert.equal(results.summary.metrics.tokensIn!.withMean, 320);
@@ -86,7 +86,9 @@ test("paired run: skill helps on the fixture repo, writes results.json and repor
     assert.ok(existsSync(resultsPath));
     assert.ok(existsSync(reportPath));
     const saved = JSON.parse(await readFile(resultsPath, "utf8")) as Results;
-    assert.equal(saved.tool, "skilllift");
+    assert.equal(saved.tool, "skillclaim");
+    assert.equal(saved.schema, 1);
+    assert.match(saved.environment.skill.sha256, /^[0-9a-f]{64}$/);
     assert.equal(saved.summary.verdict, "helped");
     const html = await readFile(reportPath, "utf8");
     assert.match(html, /fixture-skill/);

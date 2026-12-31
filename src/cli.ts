@@ -1,12 +1,15 @@
 #!/usr/bin/env node
 import { existsSync } from "node:fs";
+import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { commandAdapter } from "./agents/command.js";
 import { claudeAdapter } from "./agents/claude.js";
 import { openaiAdapter } from "./agents/openai.js";
+import { runBenchmark } from "./benchmark.js";
 import { runSuite } from "./runner.js";
 import type { AgentAdapter } from "./types.js";
 import { VERSION } from "./version.js";
+import { verifyResultFile } from "./verify.js";
 
 interface ParsedArgs {
   command: string;
@@ -56,22 +59,24 @@ function num(flags: Record<string, string | boolean>, key: string, fallback: num
   return n;
 }
 
-const USAGE = `skilllift ${VERSION} - measure the real lift of an agent skill
+const USAGE = `skillclaim ${VERSION} - test the public claims of agent skills with repeatable runs
 
 Usage:
-  skilllift run <skillDir> --tasks <tasksDir> --agent <command|claude|openai> [options]
+  skillclaim run <skillDir> --tasks <tasksDir> --agent <command|claude|openai> [options]
+  skillclaim benchmark <name> [--benchmarks <dir>] [--out <dir>] [--cache <dir>]
+  skillclaim verify <results.json>
 
-Required:
+Required for run:
   <skillDir>              Directory with a SKILL.md
   --tasks <dir>           Directory of task folders (prompt.md + check.sh|check|task.json)
   --agent <name>          command | claude | openai
 
-Options:
+Options for run:
   --agent-cmd <cmd>       Shell command for the "command" adapter (placeholders: {prompt}, {prompt_file}, {workdir}, {skill_dir})
   --repo <dir>            Repository to test on (default: current directory)
   --runs <n>              Runs per task per arm (default: 1)
   --seed <n>              Seed for pair order and bootstrap (default: 42)
-  --out <dir>             Output directory (default: ./skilllift-results)
+  --out <dir>             Output directory (default: ./skillclaim-results)
   --timeout <ms>          Per-run agent timeout (default: 300000)
   --check-timeout <ms>    Per-run check timeout (default: 60000)
   --model <id>            Model id for the "openai" adapter
@@ -83,8 +88,21 @@ Options:
   -h, --help              Show this help
   -v, --version           Show the version
 
+Benchmark:
+  benchmark <name>        Fetch the skill at its pinned commit, run the tasks in
+                          benchmarks/<name>/manifest.json, evaluate each claim,
+                          and write results/<name>-<agent>.json and .md.
+  --benchmarks <dir>      Benchmarks folder (default: ./benchmarks)
+  --out <dir>             Results folder (default: ./results)
+  --cache <dir>           Cache folder for fetched skills (default: ./.skillclaim-cache)
+
+Verify:
+  verify <results.json>   Re-check the stored numbers in a results file against
+                          the raw runs. Exits 1 on a mismatch.
+
 Example:
-  skilllift run ./skills/my-skill --tasks ./evals --agent claude --runs 3
+  skillclaim run ./skills/my-skill --tasks ./evals --agent claude --runs 3
+  skillclaim benchmark headroom
 `;
 
 async function main(): Promise<void> {
@@ -97,8 +115,49 @@ async function main(): Promise<void> {
     console.log(USAGE);
     return;
   }
+
+  if (parsed.command === "verify") {
+    const file = parsed.positional[0];
+    if (!file) throw new Error("Missing <results.json>.");
+    const abs = path.resolve(file);
+    if (!existsSync(abs)) throw new Error(`Results file not found: ${abs}`);
+    const data: unknown = JSON.parse(await readFile(abs, "utf8"));
+    const check = verifyResultFile(data);
+    if (check.ok) {
+      console.log(check.message);
+      return;
+    }
+    process.stderr.write(`skillclaim verify: ${check.message} in ${file}\n`);
+    for (const p of check.problems) process.stderr.write(`  - ${p}\n`);
+    process.exit(1);
+  }
+
+  if (parsed.command === "benchmark") {
+    const name = parsed.positional[0];
+    if (!name) throw new Error("Missing <name>.");
+    const outDir = path.resolve(str(parsed.flags, "out") ?? "results");
+    const { results, jsonPath, mdPath } = await runBenchmark({
+      benchmarksDir: path.resolve(str(parsed.flags, "benchmarks") ?? "benchmarks"),
+      cacheDir: path.resolve(str(parsed.flags, "cache") ?? ".skillclaim-cache"),
+      outDir,
+      name,
+      quiet: parsed.flags.quiet === true,
+    });
+    if (results.claim) {
+      process.stdout.write("\nClaims:\n");
+      for (const v of results.claim.verdicts) {
+        const measured = v.observed === null || v.observed === undefined ? "" : ` measured=${v.observed}`;
+        process.stdout.write(
+          `  ${v.id}: ${v.verdict}${measured}${v.op ? ` (expected ${v.op} ${v.expected}, tolerance ${v.tolerance})` : ""}${v.reason ? ` - ${v.reason}` : ""}\n`,
+        );
+      }
+    }
+    process.stdout.write(`Wrote ${jsonPath}\nWrote ${mdPath}\n`);
+    return;
+  }
+
   if (parsed.command !== "run") {
-    throw new Error(`Unknown command "${parsed.command}". Use "skilllift run ...".`);
+    throw new Error(`Unknown command "${parsed.command}". Use "skillclaim run ...", "skillclaim benchmark <name>" or "skillclaim verify <file>".`);
   }
 
   const skillDir = parsed.positional[0];
@@ -143,12 +202,12 @@ async function main(): Promise<void> {
     seed: num(parsed.flags, "seed", 42),
     timeoutMs: num(parsed.flags, "timeout", 300000),
     checkTimeoutMs: num(parsed.flags, "check-timeout", 60000),
-    outDir: path.resolve(str(parsed.flags, "out") ?? path.join(process.cwd(), "skilllift-results")),
+    outDir: path.resolve(str(parsed.flags, "out") ?? path.join(process.cwd(), "skillclaim-results")),
     quiet: parsed.flags.quiet === true,
   });
 }
 
 main().catch((err) => {
-  process.stderr.write(`skilllift: ${err instanceof Error ? err.message : String(err)}\n`);
+  process.stderr.write(`skillclaim: ${err instanceof Error ? err.message : String(err)}\n`);
   process.exit(1);
 });

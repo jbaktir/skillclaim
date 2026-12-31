@@ -1,11 +1,11 @@
 {
-  "name": "skilllift",
-  "version": "0.1.0",
-  "description": "Measure the real lift of an agent skill on your repository with paired runs.",
+  "name": "skillclaim",
+  "version": "0.2.0",
+  "description": "Test the public claims of agent skills with repeatable paired runs.",
   "license": "MIT",
   "type": "module",
   "bin": {
-    "skilllift": "dist/cli.js"
+    "skillclaim": "dist/cli.js"
   },
   "files": [
     "dist"

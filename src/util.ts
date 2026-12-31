@@ -1,7 +1,12 @@
 import { spawn } from "node:child_process";
+import { createHash } from "node:crypto";
 import { cp, mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
+
+export function sha256Hex(text: string | Buffer): string {
+  return createHash("sha256").update(text).digest("hex");
+}
 
 /** Small deterministic PRNG (mulberry32). */
 export function mulberry32(seed: number): () => number {
@@ -93,7 +98,7 @@ export async function copyWorkspace(
   repoDir: string,
   options: { excludeAbs?: string[]; skipNames?: string[] },
 ): Promise<string> {
-  const sandbox = await mkdtemp(path.join(tmpdir(), "skilllift-"));
+  const sandbox = await mkdtemp(path.join(tmpdir(), "skillclaim-"));
   const target = path.join(sandbox, "repo");
   const repoAbs = path.resolve(repoDir);
   const exclude = (options.excludeAbs ?? []).map((p) => path.resolve(p));
@@ -129,4 +134,9 @@ export function mean(values: number[]): number {
 export function round(value: number, digits = 4): number {
   const f = 10 ** digits;
   return Math.round(value * f) / f;
+}
+
+export function words(text: string): number {
+  const trimmed = text.trim();
+  return trimmed === "" ? 0 : trimmed.split(/\s+/).length;
 }

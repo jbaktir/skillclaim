@@ -5,9 +5,24 @@ import type { Results } from "../src/types.js";
 
 function sampleResults(): Results {
   return {
-    tool: "skilllift",
+    tool: "skillclaim",
     version: "0.1.0",
     generatedAt: "2026-01-01T00:00:00.000Z",
+    environment: {
+      date: "2026-01-01T00:00:00.000Z",
+      node: "v22.0.0",
+      platform: "linux",
+      release: "6.0.0",
+      arch: "x64",
+      machine: "test-box",
+      cpuModel: "test cpu",
+      agent: { name: "command", version: "command: test" },
+      model: null,
+      temperature: null,
+      seed: 42,
+      runs: 3,
+      skill: { name: "demo-skill", sha256: "b".repeat(64), sourceRepo: null, sourceCommit: null, license: null },
+    },
     skill: { name: "demo-skill", dir: "/tmp/demo-skill" },
     repo: "/tmp/repo",
     tasksDir: "/tmp/tasks",
