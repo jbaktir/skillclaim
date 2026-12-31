@@ -1,0 +1,26 @@
+{
+  "name": "skilllift",
+  "version": "0.1.0",
+  "description": "Measure the real lift of an agent skill on your repository with paired runs.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "skilllift": "dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "tsx --test test/*.test.ts",
+    "gate": "bash scripts/gate.sh"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}
