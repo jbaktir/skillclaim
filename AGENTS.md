@@ -7,3 +7,11 @@
 - No LLM judge, no telemetry, no paid models. Network calls only go to the configured agent/model and the pinned skill fetch.
 - Optional manifest `run` values have defaults in `src/config.ts` and a table in README; a bad value warns once and falls back.
 - Commit and push to main in small commits. Do not publish to npm.
+
+## Going-forward rules (public repos)
+
+- Small commits over time; one concern per commit.
+- Avoid same-day multi-repo bursts when possible.
+- Every public number needs a reproducible command in the repo.
+- No personal data in public repos; run the gate check before commit.
+- README first screen has what it is, a quickstart, and the honest limits link.
