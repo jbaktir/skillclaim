@@ -66,6 +66,16 @@ Placebo pass rates (token-matched neutral text for headroom and superpowers; too
 
 Trigger rate and loaded: serena 35/35 skill runs called a Serena tool (100%); superpowers 1/30 skill runs loaded a skill (3.3%). DCP's check is **loaded**, not triggered: 3/3 skill runs loaded the plugin (100%), but it did not prune anything. The old results files from before 2026-12-31 have no trigger data: their trigger rate is unknown, not zero. New runs record a prompt leak check (`summary.promptLeak`). The full claim table with `n` and `tasks` is in `RESULTS.md`; the ledger with quotes and reasons is in `docs/CLAIMS.md`. Skill vs token-matched placebo pass-rate lift (bootstrap 95% interval): headroom +100.0% [100.0%, 100.0%], superpowers 0.0% [−13.3%, 13.3%], rtk +76.9% [66.2%, 86.2%], serena +85.7% [74.3%, 97.1%]. Old edition 1 files keep their verdicts; the edition 2 report is in `docs/EDITION2.md`; the edition 3 task and token-placebo rerun report is in `docs/EDITION3.md`.
 
+## Top findings
+
+Read [docs/LIMITS.md](docs/LIMITS.md) first: local qwen4, small n — read LIMITS before quoting.
+
+- superpowers: a skill loaded on 1/30 skill runs (3.3%); the trigger claims are inconclusive (n=15, 3 tasks).
+- dcp: the plugin loads on opencode 2.6.4 (3/3 skill runs) but does not prune; three claims are not supported (n=3, 1 task).
+- caveman: the exact error text changed in task 01 (1/2 vs placebo 1/2); not supported as tested (n=2, 2 tasks).
+- headroom: the five fixture claims are supported, skill 75/75 vs token-matched placebo 0/75 (n=75, 15 tasks).
+- serena: 35/35 skill runs called a Serena tool (trigger rate 100%, n=35); the lookup and rename claims are untestable here because runs hit the step budget.
+
 Each claim, its exact quote, and its test are in `benchmarks/<skill>/manifest.json`. Current verdicts:
 
 | Claim | Skill | Verdict |
